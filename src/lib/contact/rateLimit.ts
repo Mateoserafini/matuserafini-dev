@@ -1,4 +1,4 @@
-export const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 } as const;
+export const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000, maxKeys: 5_000 } as const;
 
 const hits = new Map<string, number[]>();
 
@@ -13,6 +13,12 @@ function prune(now: number) {
 /** Sliding window. Returns true if the request is allowed (and counts it). */
 export function consume(key: string, now = Date.now()): boolean {
   prune(now);
+  // Map iterates in insertion order, so this evicts the oldest tracked clients first.
+  while (hits.size >= RATE_LIMIT.maxKeys && !hits.has(key)) {
+    const oldest = hits.keys().next().value;
+    if (oldest === undefined) break;
+    hits.delete(oldest);
+  }
   const times = hits.get(key) ?? [];
   if (times.length >= RATE_LIMIT.max) return false;
   times.push(now);

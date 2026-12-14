@@ -14,17 +14,43 @@ function reply(status: number, body: { ok: boolean; error?: ErrorCode; fields?: 
   });
 }
 
-function clientIp(request: Request, clientAddress?: string): string {
-  if (clientAddress) return clientAddress;
-  return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+// clientAddress comes from the platform; x-forwarded-for is client-controlled, so
+// without a platform address every request shares one bucket instead of trusting it.
+function clientKey(clientAddress?: string): string {
+  return clientAddress || 'unknown';
+}
+
+// Reads at most LIMITS.body bytes, aborting the stream as soon as it grows past it.
+async function readLimited(request: Request): Promise<string | undefined> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > LIMITS.body) {
+      await reader.cancel();
+      return undefined;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const c of chunks) {
+    bytes.set(c, offset);
+    offset += c.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
 }
 
 async function readJson(request: Request): Promise<unknown | undefined> {
   if (!request.headers.get('content-type')?.toLowerCase().includes('application/json')) return undefined;
-  const declared = Number(request.headers.get('content-length') ?? 0);
-  if (declared > LIMITS.body) return undefined;
-  const text = await request.text();
-  if (new TextEncoder().encode(text).length > LIMITS.body) return undefined;
+  const declared = Number(request.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > LIMITS.body) return undefined;
+  const text = await readLimited(request);
+  if (text === undefined) return undefined;
   try {
     return JSON.parse(text);
   } catch {
@@ -51,8 +77,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const env = readEnv();
   if (!env) return reply(503, { ok: false, error: 'not_configured' });
 
-  if (!consume(clientIp(request, ip))) return reply(429, { ok: false, error: 'rate_limited' });
+  if (!consume(clientKey(ip))) return reply(429, { ok: false, error: 'rate_limited' });
 
   const sent = await sendContactEmail(parsed.data, env);
+  if (!sent) console.error('contact: Resend did not accept the message');
   return sent ? reply(200, { ok: true }) : reply(500, { ok: false, error: 'send_failed' });
 };
