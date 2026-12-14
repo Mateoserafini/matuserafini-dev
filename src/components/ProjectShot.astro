@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// Renders the production screenshot for a project when one exists in src/assets/shots/<id>.png.
+interface Props { id: string; alt: string }
+const { id, alt } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.png', { eager: true });
+const shot = shots[`../assets/shots/${id}.png`]?.default;
+---
+{shot && (
+  <figure class="shot">
+    <Image src={shot} alt={alt} widths={[480, 720, 1080]} sizes="(max-width: 959px) 100vw, 540px" loading="lazy" />
+  </figure>
+)}

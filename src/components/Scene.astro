@@ -1,0 +1,38 @@
+---
+import FallbackMate from './FallbackMate.astro';
+import { dict, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+---
+<div class="world-stage" id="world-stage" role="img" aria-label={t.sceneLabel}>
+  <canvas id="world-canvas" hidden></canvas>
+  <div class="world-fallback" id="world-fallback" aria-hidden="true">
+    <FallbackMate />
+  </div>
+</div>
+
+<div class="scene-hud" id="scene-hud">
+  <div class="scene-nav" role="group" aria-label={t.hud.label}>
+    <button type="button" data-jump="inicio" data-chapter-btn="hero" aria-pressed="true">{t.hud.desk}</button>
+    <button type="button" data-jump="proyectos" data-chapter-btn="projects" aria-pressed="false">{t.hud.laptop}</button>
+    <button type="button" data-jump="sobre" data-chapter-btn="about" aria-pressed="false">{t.hud.mate}</button>
+    <button type="button" data-jump="trayectoria" data-chapter-btn="background" aria-pressed="false">{t.hud.cat}</button>
+    <button type="button" data-jump="contacto" data-chapter-btn="contact" aria-pressed="false">{t.hud.hi}</button>
+  </div>
+  <span class="scene-tip" id="scene-tip">{t.hud.tip}</span>
+</div>
+
+<script>
+  // Section jumps from the HUD also move keyboard focus to the target section.
+  document.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const target = document.getElementById(b.dataset.jump ?? '');
+      if (!target) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      target.focus({ preventScroll: true });
+    });
+  });
+</script>

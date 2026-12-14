@@ -1,0 +1,17 @@
+---
+import Iso from './Iso.astro';
+import { dict, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+---
+<footer class="foot">
+  <div class="foot-in">
+    <a class="sig" href="https://matuserafini.com">
+      <Iso />
+      <span>{t.footer.sig}</span>
+    </a>
+    <span class="foot-loc">Córdoba, Argentina</span>
+  </div>
+</footer>

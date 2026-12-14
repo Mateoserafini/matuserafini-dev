@@ -1,0 +1,40 @@
+---
+import Iso from './Iso.astro';
+import { dict, LANGS, pathFor, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+const home = pathFor(lang);
+---
+<header class="top" id="site-header">
+  <a class="brand" href={`${home}#inicio`} aria-label={t.brandLabel}>
+    <Iso />
+    <span class="brand-name">Mateo Serafini</span>
+  </a>
+  <div class="top-right">
+    <nav aria-label={t.navLabel}>
+      <a href="#proyectos" data-nav="proyectos">{t.nav.projects}</a>
+      <a href="#sobre" data-nav="sobre">{t.nav.about}</a>
+      <a href="#contacto" data-nav="contacto">{t.nav.contact}</a>
+    </nav>
+    <div class="lang" role="group" aria-label={t.langLabel}>
+      {LANGS.map((l) => (
+        <a
+          href={pathFor(l)}
+          hreflang={l}
+          lang={l}
+          aria-current={l === lang ? 'page' : undefined}
+          aria-label={l === 'es' ? 'Español' : 'English'}
+        >{l.toUpperCase()}</a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

@@ -1,0 +1,26 @@
+---
+import { dict, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+---
+<form class="form" data-contact novalidate aria-label={t.contact.formLabel}>
+  <div class="field">
+    <label for="c-name">{t.contact.name}</label>
+    <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err" />
+    <p class="err" id="c-name-err" hidden></p>
+  </div>
+  <div class="field">
+    <label for="c-email">{t.contact.email}</label>
+    <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err" />
+    <p class="err" id="c-email-err" hidden></p>
+  </div>
+  <div class="field">
+    <label for="c-msg">{t.contact.message}</label>
+    <textarea id="c-msg" name="message" rows="4" required aria-describedby="c-msg-err"></textarea>
+    <p class="err" id="c-msg-err" hidden></p>
+  </div>
+  <button class="btn" type="submit"><span>{t.contact.send}</span></button>
+  <p class="status" id="form-status" role="status"></p>
+</form>

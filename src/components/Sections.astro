@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+import VoxRule from './VoxRule.astro';
+import ExtLink from './ExtLink.astro';
+import ProjectShot from './ProjectShot.astro';
+import ContactForm from './ContactForm.astro';
+import { dict, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+---
+<main id="main" tabindex="-1">
+  <section class="chapter chapter-hero align-left" id="inicio" data-chapter="hero" aria-labelledby="h1" tabindex="-1">
+    <div class="mobile-stage-spacer" aria-hidden="true"></div>
+    <div class="panel">
+      <h1 class="hero-name" id="h1"><span>Mateo</span><span>Serafini</span></h1>
+      <p class="hero-role">{t.hero.role}</p>
+      <p class="hero-vp">{t.hero.vp}</p>
+      <div class="ctas">
+        <a class="btn" href="#proyectos">{t.hero.ctaProjects}</a>
+        <a class="btn alt" href="#contacto">{t.hero.ctaContact}</a>
+      </div>
+      <div class="social">
+        <ExtLink class="slink" href="https://github.com/Mateoserafini" lang={lang}><Icon name="github" /><span>GitHub</span></ExtLink>
+        <ExtLink class="slink" href="https://www.linkedin.com/in/mateo-serafini/" lang={lang}><Icon name="linkedin" /><span>LinkedIn</span></ExtLink>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-sec align-right" id="proyectos" data-chapter="projects" aria-labelledby="h-proy" tabindex="-1">
+    <div class="panel">
+      <VoxRule />
+      <h2 id="h-proy">{t.projects.title}</h2>
+      {t.projects.items.map((p, i) => (
+        <article class:list={['proj', { 'proj-main': i === 0 }]} id={p.id}>
+          <div class="proj-head">
+            <h3>{p.name}</h3>
+            {p.badge && <span class="badge">{p.badge}</span>}
+          </div>
+          <ProjectShot id={p.id} alt={p.shot.alt} />
+          <p class="lead">{p.lead}</p>
+          <dl class="facts">
+            {p.facts.map((f) => (
+              <div>
+                <dt>{f.dt}</dt>
+                <dd set:html={f.dd} />
+              </div>
+            ))}
+          </dl>
+          <div class="links">
+            {p.links.map((l) => (
+              <ExtLink class="lnk" href={l.href} lang={lang} context={p.name}><span>{l.label}</span><Icon name="ext" /></ExtLink>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="chapter chapter-sec align-left" id="sobre" data-chapter="about" aria-labelledby="h-sobre" tabindex="-1">
+    <div class="panel">
+      <VoxRule />
+      <h2 id="h-sobre">{t.about.title}</h2>
+      <div class="bio">
+        <p class="intro">{t.about.intro}</p>
+        <p>{t.about.body}</p>
+      </div>
+      <div class="stack">
+        {t.about.stack.map((g) => (
+          <div class="sg">
+            <h3><span class="sq" style={`background:${g.color}`} aria-hidden="true"></span><span>{g.name}</span></h3>
+            <p>{g.items}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-sec align-right" id="trayectoria" data-chapter="background" aria-labelledby="h-tray" tabindex="-1">
+    <div class="panel">
+      <VoxRule />
+      <h2 id="h-tray">{t.background.title}</h2>
+      <ol class="tl">
+        {t.background.items.map((b) => (
+          <li>
+            <h3>{b.title}</h3>
+            <p class="org">{b.org}</p>
+            <p>{b.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="chapter chapter-contact align-left" id="contacto" data-chapter="contact" aria-labelledby="h-cont" tabindex="-1">
+    <div class="panel">
+      <VoxRule />
+      <h2 id="h-cont">{t.contact.title}</h2>
+      <p class="contact-lead">{t.contact.lead}</p>
+      <ul class="clinks">
+        <li><a class="slink" href="mailto:matuserafini@gmail.com"><Icon name="mail" /><span>matuserafini@gmail.com</span></a></li>
+        <li><ExtLink class="slink" href="https://wa.me/5493515497398" lang={lang} ariaLabel={t.contact.phoneLabel}><Icon name="phone" /><span>+54 9 351 5497398</span></ExtLink></li>
+        <li><ExtLink class="slink" href="https://www.linkedin.com/in/mateo-serafini/" lang={lang}><Icon name="linkedin" /><span>LinkedIn</span></ExtLink></li>
+        <li><ExtLink class="slink" href="https://github.com/Mateoserafini" lang={lang}><Icon name="github" /><span>GitHub</span></ExtLink></li>
+      </ul>
+      <ContactForm lang={lang} />
+    </div>
+  </section>
+</main>

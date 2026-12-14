@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Scene from './Scene.astro';
+import Sections from './Sections.astro';
+import Footer from './Footer.astro';
+import { dict, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+---
+<Base lang={lang}>
+  <a class="skip" href="#main">{t.skip}</a>
+  <Scene lang={lang} />
+  <Header lang={lang} />
+  <Sections lang={lang} />
+  <Footer lang={lang} />
+</Base>

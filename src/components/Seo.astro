@@ -1,0 +1,10 @@
+---
+import { dict, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dict[lang];
+---
+<title>{t.title}</title>
+<meta name="description" content={t.description} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />

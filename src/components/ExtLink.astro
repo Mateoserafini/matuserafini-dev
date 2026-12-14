@@ -1,0 +1,13 @@
+---
+import { dict, type Lang } from '../i18n/ui';
+
+// External link that opens in a new tab and says so to assistive tech.
+// `context` names what the link belongs to (for example a project), so repeated
+// labels like "Source code" stay distinct for screen readers.
+interface Props { href: string; lang: Lang; class?: string; context?: string; ariaLabel?: string }
+const { href, lang, class: cls, context, ariaLabel } = Astro.props;
+const t = dict[lang];
+---
+<a class={cls} href={href} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel ? `${ariaLabel} ${t.newTab}` : undefined}>
+  <slot />{!ariaLabel && <span class="sr-only">{context ? ` (${context})` : ''} {t.newTab}</span>}
+</a>
