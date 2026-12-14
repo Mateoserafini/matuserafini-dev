@@ -35,4 +35,27 @@ const t = dict[lang];
       target.focus({ preventScroll: true });
     });
   });
+
+  // Load the 3D scene once the page is idle; keep the SVG fallback if WebGL is unavailable.
+  const stage = document.getElementById('world-stage');
+  const canvas = document.getElementById('world-canvas') as HTMLCanvasElement | null;
+  const fallback = document.getElementById('world-fallback');
+
+  const showFallback = () => {
+    if (canvas) canvas.hidden = true;
+    if (fallback) fallback.hidden = false;
+  };
+
+  const start = async () => {
+    if (!stage || !canvas) return showFallback();
+    try {
+      const { initScene } = await import('../scene/stage');
+      initScene({ stage, canvas, fallback });
+    } catch {
+      showFallback();
+    }
+  };
+
+  if ('requestIdleCallback' in window) window.requestIdleCallback(() => void start(), { timeout: 2000 });
+  else setTimeout(() => void start(), 200);
 </script>
