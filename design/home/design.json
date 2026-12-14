@@ -1,0 +1,34 @@
+{
+  "title": "Home — matuserafini.com",
+  "brief": "Home del portafolio de Mateo Serafini: diorama voxel de su rincón (avatar de Mateo, mate, termo, notebook, gato) + Product Engineer, proyectos, sobre mí, trayectoria y contacto",
+  "artboards": [
+    {
+      "file": "04-rincon-abierto.html",
+      "title": "Rincón abierto (pantalla completa + avatar)",
+      "tradeoff": "Escena voxel a pantalla completa sin recuadro (canvas fijo transparente con sombras sobre el fondo crema), avatar voxel de Mateo incluido, coreografía continua ligada al scroll alternando texto y cámara, e interacciones directas al clic sobre Mateo, el gato y el mate.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "01-escritorio-en-vivo.html",
+      "title": "Escritorio en vivo",
+      "tradeoff": "La más inmersiva: el diorama queda fijo a la derecha y la cámara viaja notebook → mate → gato mientras se lee; también la más pesada. En pantallas angostas el diorama va arriba y el viaje de cámara se apaga.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-vitrina.html",
+      "title": "Vitrina",
+      "tradeoff": "Primera impresión fuerte con el diorama a pantalla completa y el nombre sobre el escritorio; el 3D vive solo en el hero, así que es la más simple de construir y la más rápida debajo del pliegue.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-cuaderno-pixel.html",
+      "title": "Cuaderno pixel",
+      "tradeoff": "Editorial y guiada por la tipografía: el diorama es una ventana chica y el motivo pixel lleva la página. La más liviana y legible para reclutadores; menos efecto wow.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

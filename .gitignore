@@ -1,0 +1,24 @@
+# Personal reference material (public repo: never commit)
+img/
+Info-vieja/
+
+# Local agent tooling and runtime state
+.agents/
+.pi/
+.atl/
+.impeccable/
+
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# Environment (secrets live only in Vercel)
+.env
+.env.*
+!.env.example
+
+# Test artifacts
+test-results/
+playwright-report/

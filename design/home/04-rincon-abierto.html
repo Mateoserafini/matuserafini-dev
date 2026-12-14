@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="es" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portafolio de Mateo Serafini, Product Engineer en Córdoba, Argentina. Proyectos full-stack en producción, arquitectura web y flujos de trabajo con IA.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cpath d='M36 22L46 8.5C47.2 7 49 6.5 51.5 7' stroke='%238F98A1' stroke-width='4.5' stroke-linecap='round'/%3E%3Cellipse cx='31' cy='22.5' rx='13.5' ry='3.6' fill='%235D8C42'/%3E%3Cpath d='M17.5 27C12.5 32 12.8 44.5 19.5 50.8C22.8 53.8 26.8 55 31 55C35.2 55 39.2 53.8 42.5 50.8C49.2 44.5 49.5 32 44.5 27H17.5Z' fill='%231E1E1C'/%3E%3Crect x='16' y='21' width='30' height='7.5' rx='3.5' fill='%23CBD1D8'/%3E%3Ccircle cx='31' cy='24.8' r='2.7' fill='%23E5B842'/%3E%3Cpath d='M23.5 36.5L29 40.5L23.5 44.5' stroke='%2385D66B' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32.5 44.5H39.5' stroke='%2385D66B' stroke-width='3.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<title data-en="Mateo Serafini, Product Engineer">Mateo Serafini, Product Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Hallmark · v2.0.0 · theme: custom (by request) · genre: editorial · shape: scrolly-stage · signature: full-viewport interactive voxel corner of Mateo, cat, mate and laptop */
+/* critique: unboxed daylight canvas with real-scale voxel proportions and humanized Spanish/English copy */
+:root{
+  --cream:#F4EEE3;
+  --cream-hi:#FBF7EE;
+  --cream-deep:#EAE1D1;
+  --paper:#FAF6ED;
+  --paper-soft:#F7F2E7;
+  --paper-foot:#ECE4D5;
+  --scrim-core:rgba(244,238,227,.92);
+  --scrim-mid:rgba(244,238,227,.64);
+  --scrim-edge:rgba(244,238,227,0);
+  --ink:#1E211C;
+  --ink-soft:#4B5046;
+  --ink-faint:rgba(30,33,28,.07);
+  --shadow-btn:rgba(30,33,28,.14);
+  --shadow-hud:rgba(30,33,28,.08);
+  --verde:#2D5A36;
+  --yerba:#477A44;
+  --yerba-tint:rgba(45,90,54,.09);
+  --yerba-underline:rgba(45,90,54,.38);
+  --yerba-ring:rgba(45,90,54,.18);
+  --line:rgba(30,33,28,.13);
+  --line-strong:rgba(30,33,28,.26);
+  --amber:#EAB844;
+  --amber-ink:#241E11;
+  --orange:#DF6C36;
+  --pink:#D9628A;
+  --teal:#2F9689;
+  --blue:#5A7DD8;
+  --err:#A1231A;
+  --disabled-bg:#E2DACB;
+  --disabled-ink:#474A43;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Bricolage Grotesque","Segoe UI Variable Display",system-ui,sans-serif;
+  --body:"Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --hdr:72px;
+}
+
+*{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-padding-top:calc(var(--hdr) + 24px);
+  scrollbar-color:var(--verde) var(--cream);
+  background:var(--cream);
+  overflow-x:clip;
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 68% 58% at 70% 42%, var(--cream-hi) 0%, var(--cream) 58%, var(--cream-deep) 100%) fixed;
+  color:var(--ink);
+  font:400 1.0625rem/1.65 var(--body);
+  caret-color:var(--verde);
+  overflow-x:clip;
+}
+::selection{background:var(--amber);color:var(--ink)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;color:var(--ink);overflow-wrap:break-word;min-width:0}
+h1{font-weight:800;font-size:clamp(3.15rem,6.2vw,5.25rem);letter-spacing:-.035em;line-height:.95}
+h2{font-weight:800;font-size:clamp(2.1rem,3.8vw,3.05rem);letter-spacing:-.03em;line-height:1.05}
+h3{font-weight:700;letter-spacing:-.02em;line-height:1.2}
+p{margin:0;max-width:66ch}
+a{color:var(--verde);text-underline-offset:.22em;text-decoration-thickness:1.5px;transition:color .18s var(--ease)}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:4px}
+code{
+  font-family:var(--mono);
+  font-size:.86em;
+  background:var(--yerba-tint);
+  color:var(--ink);
+  padding:4px 8px;
+  border-radius:4px;
+}
+
+.skip{
+  position:fixed;left:16px;top:-96px;z-index:100;
+  background:var(--cream-hi);color:var(--ink);
+  border:2px solid var(--verde);border-radius:8px;
+  padding:12px 16px;font-weight:700;text-decoration:none;
+}
+.skip:focus{top:16px}
+
+/* Full-viewport unboxed 3D canvas */
+.world-stage{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  transition:opacity .4s var(--ease);
+}
+.world-stage canvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.world-stage canvas[hidden]{display:none}
+.world-fallback{
+  position:absolute;
+  right:clamp(24px,8vw,120px);
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--verde);
+  opacity:.18;
+  width:min(36vw,340px);
+}
+.world-fallback[hidden]{display:none}
+
+body.scene-hover{cursor:pointer}
+
+/* Header */
+.top{
+  position:fixed;
+  inset:0 0 auto 0;
+  height:var(--hdr);
+  z-index:40;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-inline:clamp(20px,4.5vw,64px);
+  transition:background-color .24s var(--ease), border-color .24s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.top.scrolled{
+  background:var(--cream);
+  border-bottom-color:var(--line);
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:var(--verde);
+  text-decoration:none;
+  min-height:44px;
+  font-family:var(--display);
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+.brand:hover{color:var(--ink)}
+.brand-name{
+  font-size:1rem;
+  color:var(--ink);
+  transition:opacity .24s var(--ease), transform .24s var(--ease);
+}
+.js .brand-name{
+  opacity:0;
+  transform:translateY(4px);
+}
+.js .top.scrolled .brand-name{
+  opacity:1;
+  transform:none;
+}
+.iso{width:34px;height:34px;display:block;flex:none}
+.top-right{display:flex;align-items:center;gap:clamp(8px,2vw,24px)}
+.top nav{display:flex;align-items:center;gap:4px}
+.top nav a{
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.95rem;
+  white-space:nowrap;
+  padding:8px 12px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  border-radius:8px;
+  transition:background-color .18s var(--ease), color .18s var(--ease);
+}
+.top nav a:hover{background:var(--yerba-tint);color:var(--verde)}
+.top nav a[aria-current="true"]{color:var(--verde)}
+
+.lang{
+  display:inline-flex;
+  padding:4px;
+  border-radius:999px;
+  background:var(--ink-faint);
+  border:1px solid var(--line);
+}
+.lang button{
+  font:700 .8125rem var(--body);
+  min-width:36px;
+  min-height:36px;
+  padding:0 12px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:background-color .2s var(--ease), color .2s var(--ease);
+}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--cream-hi)}
+
+/* Content layer floating naturally over the shared canvas */
+main{position:relative;z-index:2}
+
+.chapter{
+  position:relative;
+  width:100%;
+  max-width:1360px;
+  margin-inline:auto;
+  padding-inline:clamp(20px,5vw,72px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(24px,4vw,64px);
+}
+.chapter-hero{
+  min-height:100svh;
+  padding-top:calc(var(--hdr) + 32px);
+  padding-bottom:64px;
+}
+.chapter-sec{
+  min-height:92svh;
+  padding-top:clamp(80px,10vh,128px);
+  padding-bottom:clamp(108px,13vh,152px);
+}
+.chapter-contact{
+  min-height:88svh;
+  padding-top:clamp(76px,8vh,96px);
+  padding-bottom:clamp(80px,10vh,112px);
+}
+
+.panel{
+  position:relative;
+  max-width:540px;
+  min-width:0;
+}
+.align-left .panel{grid-column:1;justify-self:start}
+.align-right .panel{grid-column:2;justify-self:end}
+
+.panel::before{
+  content:"";
+  position:absolute;
+  inset:-40px -48px;
+  z-index:-1;
+  background:radial-gradient(ellipse 80% 76% at 50% 50%, var(--scrim-core) 0%, var(--scrim-mid) 56%, var(--scrim-edge) 86%);
+  pointer-events:none;
+}
+
+/* Hero typography & actions */
+.hero-name span{display:block}
+.hero-role{
+  margin-top:16px;
+  font:700 clamp(1.35rem,2.3vw,1.85rem)/1.15 var(--display);
+  letter-spacing:-.02em;
+  color:var(--verde);
+}
+.hero-vp{
+  margin-top:20px;
+  font-size:clamp(1.08rem,1.45vw,1.22rem);
+  line-height:1.58;
+  color:var(--ink-soft);
+  max-width:44ch;
+}
+.ctas{
+  margin-top:32px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 16px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:0 24px;
+  border-radius:10px;
+  font:700 .98rem var(--body);
+  text-decoration:none;
+  border:1.5px solid var(--verde);
+  background:var(--verde);
+  color:var(--cream-hi);
+  cursor:pointer;
+  transition:transform .18s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.btn:hover{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--cream-hi);
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px var(--shadow-btn);
+}
+.btn:active{transform:translateY(0)}
+.btn:disabled{
+  background:var(--disabled-bg);
+  border-color:var(--line);
+  color:var(--disabled-ink);
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+.btn.alt{
+  background:transparent;
+  border-color:var(--line-strong);
+  color:var(--ink);
+}
+.btn.alt:hover{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--cream-hi);
+}
+.social{
+  margin-top:24px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 24px;
+}
+.slink{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  font-weight:600;
+  font-size:.97rem;
+  color:var(--ink);
+  text-decoration:none;
+}
+.slink span{border-bottom:1.5px solid var(--line-strong);padding-bottom:2px;transition:border-color .18s var(--ease)}
+.slink:hover{color:var(--verde)}
+.slink:hover span{border-bottom-color:var(--verde)}
+.icon{width:20px;height:20px;flex:none;display:block}
+
+/* Interactive scene cue — sits cleanly beneath the 3D scene side so it never overlaps text */
+.scene-hud{
+  position:fixed;
+  right:clamp(20px,4.5vw,64px);
+  bottom:20px;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  pointer-events:auto;
+  transition:opacity .28s var(--ease), transform .28s var(--ease);
+}
+.scene-hud.hud-left{
+  right:auto;
+  left:clamp(20px,4.5vw,64px);
+}
+.js .scene-hud.hud-hidden{
+  opacity:0;
+  transform:translateY(12px);
+  pointer-events:none;
+}
+.js .scene-tip.tip-hidden{
+  display:none;
+}
+.scene-nav{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px;
+  border-radius:999px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:0 6px 20px var(--shadow-hud);
+}
+.scene-nav button{
+  font:600 .8125rem var(--body);
+  min-height:36px;
+  padding:0 12px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:background-color .2s var(--ease), color .2s var(--ease);
+}
+.scene-nav button:hover{color:var(--ink)}
+.scene-nav button[aria-pressed="true"]{background:var(--verde);color:var(--cream-hi)}
+
+.scene-tip{
+  font-size:.82rem;
+  font-weight:500;
+  color:var(--ink-soft);
+  background:var(--paper-soft);
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  transition:opacity .3s var(--ease);
+}
+
+.vox-rule{
+  display:block;
+  width:48px;
+  height:8px;
+  margin-bottom:16px;
+  color:var(--verde);
+}
+
+/* Projects */
+.proj{margin-top:40px}
+.proj+.proj{
+  margin-top:48px;
+  padding-top:44px;
+  border-top:1px solid var(--line-strong);
+}
+.proj-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px 12px;
+}
+.proj h3{
+  font-size:clamp(1.75rem,3vw,2.4rem);
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+.proj-main h3{font-size:clamp(2.05rem,3.6vw,2.75rem)}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  font:700 .75rem var(--body);
+  background:var(--amber);
+  color:var(--amber-ink);
+  padding:4px 12px;
+  border-radius:999px;
+}
+.lead{
+  margin-top:12px;
+  font-size:1.08rem;
+  line-height:1.58;
+  color:var(--ink);
+}
+.facts{margin:24px 0 0}
+.facts>div{
+  display:grid;
+  grid-template-columns:8.5rem minmax(0,1fr);
+  gap:4px 16px;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+}
+.facts dt{font-weight:700;font-size:.94rem;color:var(--ink)}
+.facts dd{margin:0;font-size:.96rem;color:var(--ink-soft)}
+.links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 24px;
+  margin-top:16px;
+}
+.lnk{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  font-weight:700;
+  font-size:.96rem;
+  color:var(--verde);
+  text-decoration:none;
+}
+.lnk span{border-bottom:1.5px solid var(--yerba-underline);padding-bottom:2px;transition:border-color .18s var(--ease)}
+.lnk:hover{color:var(--ink)}
+.lnk:hover span{border-bottom-color:var(--ink)}
+
+/* About & Stack */
+.bio{margin-top:24px;display:grid;gap:16px}
+.bio .intro{font-size:1.14rem;line-height:1.58;color:var(--ink);font-weight:500}
+.bio p:not(.intro){color:var(--ink-soft)}
+
+.stack{margin-top:32px}
+.sg{
+  display:grid;
+  grid-template-columns:11.5rem minmax(0,1fr);
+  gap:4px 20px;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+}
+.sg h3{
+  font-family:var(--body);
+  font-size:.96rem;
+  font-weight:700;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  letter-spacing:0;
+}
+.sg p{font-size:.95rem;color:var(--ink-soft);line-height:1.55}
+.sq{width:10px;height:10px;border-radius:2px;flex:none;margin-top:.38em}
+
+/* Background / Timeline */
+.tl{
+  list-style:none;
+  margin:32px 0 0;
+  padding:0;
+  display:grid;
+  gap:32px;
+}
+.tl li{
+  padding-top:24px;
+  border-top:1px solid var(--line-strong);
+}
+.tl h3{font-size:1.45rem;font-weight:700;letter-spacing:-.02em}
+.tl .org{font-weight:600;color:var(--verde);margin:8px 0 12px;font-size:.96rem}
+.tl p:last-child{color:var(--ink-soft)}
+
+/* Contact */
+.contact-lead{margin-top:16px;color:var(--ink-soft);font-size:1.06rem}
+.clinks{
+  list-style:none;
+  margin:16px 0 24px;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 16px;
+}
+.form{display:grid;gap:12px;max-width:480px}
+.field{display:grid;gap:8px}
+.field label{font-weight:700;font-size:.94rem;color:var(--ink)}
+.field input,.field textarea{
+  font:inherit;
+  color:var(--ink);
+  background:var(--paper);
+  border:1.5px solid var(--line-strong);
+  border-radius:10px;
+  padding:12px 16px;
+  min-height:48px;
+  width:100%;
+  caret-color:var(--verde);
+  transition:border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.field input:focus,.field textarea:focus{
+  outline:none;
+  border-color:var(--verde);
+  background:var(--cream-hi);
+  box-shadow:0 0 0 3px var(--yerba-ring);
+}
+.field input:disabled,.field textarea:disabled{
+  background:var(--disabled-bg);
+  color:var(--disabled-ink);
+  cursor:not-allowed;
+}
+.field textarea{min-height:108px;resize:vertical}
+.field [aria-invalid="true"]{border-color:var(--err)}
+.err{color:var(--err);font-weight:600;font-size:.9rem}
+.err[hidden]{display:none}
+.form .btn{justify-self:start}
+.status{font-weight:600;font-size:.95rem;color:var(--verde);font-variant-numeric:tabular-nums}
+.status[data-state="error"]{color:var(--err)}
+.status:not(:empty){
+  border:1.5px solid currentColor;
+  border-radius:10px;
+  background:var(--paper);
+  padding:12px 16px;
+}
+
+/* Footer */
+.foot{
+  position:relative;
+  z-index:2;
+  background:var(--paper-foot);
+  border-top:1px solid var(--line);
+  padding:28px clamp(20px,5vw,72px) 44px;
+}
+.foot-in{
+  max-width:1360px;
+  margin-inline:auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.sig{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  font-weight:600;
+  color:var(--ink);
+  text-decoration:none;
+  min-height:44px;
+}
+.sig .iso{color:var(--verde);width:28px;height:28px}
+.sig:hover{color:var(--verde)}
+.foot-loc{font-size:.9rem;color:var(--ink-soft)}
+
+.mobile-stage-spacer{display:none}
+
+@media (max-width:959px){
+  .world-stage{
+    position:fixed;
+    inset:0;
+  }
+  .chapter{
+    grid-template-columns:1fr;
+    min-height:0;
+  }
+  .chapter-hero{
+    padding-top:calc(var(--hdr) + 8px);
+    padding-bottom:48px;
+    gap:8px;
+  }
+  .mobile-stage-spacer{
+    display:block;
+    height:clamp(310px,46svh,420px);
+    pointer-events:none;
+  }
+  .align-left .panel,.align-right .panel{
+    grid-column:1;
+    justify-self:start;
+    max-width:100%;
+  }
+  .panel::before{inset:-20px -16px}
+  .chapter-sec,.chapter-contact{
+    padding-block:64px;
+  }
+  .scene-hud{display:none}
+  .facts>div,.sg{grid-template-columns:1fr}
+}
+
+@media (max-width:520px){
+  .top{padding-inline:16px;gap:8px}
+  .top-right{gap:8px}
+  .top nav{gap:0}
+  .top nav a{padding:8px 8px;font-size:.84rem}
+  .brand-name{display:none}
+  .lang button{min-width:32px;min-height:32px;padding:0 8px;font-size:.78rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#proyectos" data-en="Skip to content">Saltar al contenido</a>
+
+<!-- Full-viewport integrated 3D canvas -->
+<div class="world-stage" id="world-stage" role="img" aria-label="Escena voxel integrada del rincón de Mateo: Mateo con buzo verde bosque, su gato gris, mate imperial, termo Stanley con stickers y notebook con código" data-en-label="Integrated voxel scene of Mateo's corner: Mateo in a forest-green hoodie, his grey tabby cat, imperial mate, Stanley thermos with stickers and laptop with code">
+  <canvas id="world-canvas" hidden></canvas>
+  <div class="world-fallback" id="world-fallback" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><rect x="13" y="1" width="3" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="1" y="8" width="11" height="1"/><rect x="2" y="9" width="9" height="1"/><rect x="1" y="10" width="11" height="1"/><rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="8" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="4" y="12" width="7" height="1"/><rect x="3" y="13" width="7" height="1"/><rect x="3" y="14" width="7" height="1"/><rect x="4" y="15" width="5" height="1"/></svg>
+  </div>
+</div>
+
+<header class="top" id="site-header">
+  <a class="brand" href="#inicio" aria-label="Mateo Serafini, inicio" data-en-label="Mateo Serafini, home">
+    <svg class="iso" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><path d="M14 17C10.8 17 9.8 19.5 9.8 23V29C9.8 31.8 8.3 33.5 6 34.5C8.3 35.5 9.8 37.2 9.8 40V46C9.8 49.5 10.8 52 14 52" stroke="#2D5A36" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 17C53.2 17 54.2 19.5 54.2 23V29C54.2 31.8 55.7 33.5 58 34.5C55.7 35.5 54.2 37.2 54.2 40V46C54.2 49.5 53.2 52 50 52" stroke="#2D5A36" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 24.5L43 12C44 10.6 45.5 10.2 47.5 10.5" stroke="#8F98A1" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="32" cy="25.5" rx="10" ry="2.8" fill="#5D8C42"/><path d="M20.8 29.2C17.2 32.8 17.4 43 22.8 48.2C25.2 50.5 28.4 51.5 32 51.5C35.6 51.5 38.8 50.5 41.2 48.2C46.6 43 46.8 32.8 43.2 29.2H20.8Z" fill="#1E1E1C"/><rect x="20" y="24.5" width="24" height="6.2" rx="3" fill="#CBD1D8"/><circle cx="32" cy="27.6" r="2.3" fill="#E5B842"/><path d="M26 36.8L30.2 40L26 43.2" stroke="#85D66B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 43.2H38.2" stroke="#85D66B" stroke-width="2.8" stroke-linecap="round"/></svg>
+    <span class="brand-name">Mateo Serafini</span>
+  </a>
+  <div class="top-right">
+    <nav aria-label="Principal" data-en-label="Main">
+      <a href="#proyectos" data-nav="proyectos" data-en="Projects">Proyectos</a>
+      <a href="#sobre" data-nav="sobre" data-en="About">Sobre mí</a>
+      <a href="#contacto" data-nav="contacto" data-en="Contact">Contacto</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma" data-en-label="Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HERO (Text Left · Full Open Scene Right) -->
+  <section class="chapter chapter-hero align-left" id="inicio" data-chapter="hero" aria-labelledby="h1">
+    <div class="mobile-stage-spacer" aria-hidden="true"></div>
+    <div class="panel">
+      <h1 class="hero-name" id="h1"><span>Mateo</span><span>Serafini</span></h1>
+      <p class="hero-role">Product Engineer</p>
+      <p class="hero-vp" data-en="I design, build, and ship full-stack web applications end to end, combining software engineering, product thinking, and AI-assisted workflows.">Diseño, construyo y llevo a producción aplicaciones web completas, combinando ingeniería de software, criterio de producto y flujos de trabajo con IA.</p>
+      <div class="ctas">
+        <a class="btn" href="#proyectos" data-en="View projects">Ver proyectos</a>
+        <a class="btn alt" href="#contacto" data-en="Get in touch">Contactame</a>
+      </div>
+      <div class="social">
+        <a class="slink" href="https://github.com/Mateoserafini" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="slink" href="https://www.linkedin.com/in/mateo-serafini/" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17V10.67H6.23V17H8.34M7.29 9.81A1.22 1.22 0 1 0 7.29 7.37A1.22 1.22 0 1 0 7.29 9.81M17.77 17V13.52C17.77 11.66 16.78 10.51 15.14 10.51C14.13 10.51 13.48 11.07 13.19 11.57H13.15V10.67H11.13C11.16 11.27 11.13 17 11.13 17H13.24V13.46C13.24 13.27 13.25 13.08 13.31 12.94C13.46 12.57 13.81 12.19 14.39 12.19C15.16 12.19 15.66 12.78 15.66 13.64V17H17.77Z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROJECTS (Scene Left · Text Right) -->
+  <section class="chapter chapter-sec align-right" id="proyectos" data-chapter="projects" aria-labelledby="h-proy">
+    <div class="panel">
+      <svg class="vox-rule" viewBox="0 0 24 4" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="4" height="2"/><rect x="4" y="2" width="4" height="2" opacity=".6"/><rect x="8" y="0" width="4" height="2"/><rect x="12" y="2" width="4" height="2" opacity=".6"/><rect x="16" y="0" width="4" height="2"/><rect x="20" y="2" width="4" height="2" opacity=".6"/></svg>
+      <h2 id="h-proy" data-en="Projects">Proyectos</h2>
+
+      <article class="proj proj-main" id="modular-hub">
+        <div class="proj-head">
+          <h3>Modular Hub</h3>
+          <span class="badge" data-en="Featured">Destacado</span>
+        </div>
+        <p class="lead" data-en="Multi-user PWA with an expense manager (USD rate and card taxes), a habit tracker, and calculators for splitting bills or choosing how to pay.">App web multiusuario (PWA) con gestor de gastos que contempla dólar e impuestos de tarjeta, tracker de hábitos y calculadoras para dividir cuentas o decidir cómo pagar.</p>
+        <dl class="facts">
+          <div>
+            <dt data-en="Architecture">Arquitectura</dt>
+            <dd data-en="pnpm monorepo with &lt;code&gt;@hub/shared&lt;/code&gt; for shared Zod schemas and arithmetic.">Monorepo pnpm con <code>@hub/shared</code> para esquemas Zod y aritmética compartida.</dd>
+          </div>
+          <div>
+            <dt data-en="Stack">Stack</dt>
+            <dd data-en="React 19, TypeScript, Tailwind 4 and Vite on the frontend; Express 5, PostgreSQL and Drizzle on the backend.">React 19, TypeScript, Tailwind 4 y Vite en el frontend; Express 5, PostgreSQL y Drizzle en el backend.</dd>
+          </div>
+          <div>
+            <dt data-en="Auth">Acceso</dt>
+            <dd data-en="JWT, Google OAuth and email verification via Resend.">JWT, Google OAuth y verificación por email con Resend.</dd>
+          </div>
+          <div>
+            <dt data-en="Quality and deploy">Calidad y deploy</dt>
+            <dd data-en="Vitest, Supertest and Playwright; GitHub Actions CI; hosted on Vercel.">Vitest, Supertest y Playwright; CI en GitHub Actions; desplegado en Vercel.</dd>
+          </div>
+        </dl>
+        <div class="links">
+          <a class="lnk" href="https://modular-hub.matuserafini.com" target="_blank" rel="noopener noreferrer"><span data-en="Live app">Ver app en vivo</span><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+          <a class="lnk" href="https://github.com/Mateoserafini/utilities-modular-hub" target="_blank" rel="noopener noreferrer"><span data-en="Source code">Ver código</span><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="proj" id="cumpa">
+        <div class="proj-head">
+          <h3>Cumpa</h3>
+        </div>
+        <p class="lead" data-en="Platform for pet adoption, foster care and 6-month post-adoption photo follow-up. Built with Gonzalo Vega as our UTN final degree project.">Plataforma de adopción, tránsito y seguimiento fotográfico post-adopción durante 6 meses. La armamos con Gonzalo Vega como Trabajo Final Integrador de la UTN.</p>
+        <dl class="facts">
+          <div>
+            <dt data-en="Role">Rol</dt>
+            <dd data-en="Lead on frontend and backend integration.">Rol principal en frontend e integración.</dd>
+          </div>
+          <div>
+            <dt data-en="Includes">Incluye</dt>
+            <dd data-en="Institutional account verification, notifications and scheduled cron jobs.">Validación de cuentas institucionales, notificaciones y cron jobs.</dd>
+          </div>
+          <div>
+            <dt data-en="Data">Datos</dt>
+            <dd data-en="Prisma with PostgreSQL on Neon.">Prisma y PostgreSQL en Neon.</dd>
+          </div>
+          <div>
+            <dt data-en="Testing and docs">Calidad y docs</dt>
+            <dd data-en="Technical documentation and 340 automated tests across 30 files.">Documentación técnica y 340 tests automatizados en 30 archivos.</dd>
+          </div>
+        </dl>
+        <div class="links">
+          <a class="lnk" href="https://cumpa.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-en="Visit site">Ver sitio</span><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+          <a class="lnk" href="https://github.com/Mateoserafini/cumpa" target="_blank" rel="noopener noreferrer"><span data-en="Source code">Ver código</span><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+          <a class="lnk" href="https://youtu.be/pB1uiBZF01Y" target="_blank" rel="noopener noreferrer"><span data-en="Video demo">Ver video demo</span><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT & STACK (Text Left · Scene Right) -->
+  <section class="chapter chapter-sec align-left" id="sobre" data-chapter="about" aria-labelledby="h-sobre">
+    <div class="panel">
+      <svg class="vox-rule" viewBox="0 0 24 4" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="4" height="2"/><rect x="4" y="2" width="4" height="2" opacity=".6"/><rect x="8" y="0" width="4" height="2"/><rect x="12" y="2" width="4" height="2" opacity=".6"/><rect x="16" y="0" width="4" height="2"/><rect x="20" y="2" width="4" height="2" opacity=".6"/></svg>
+      <h2 id="h-sobre" data-en="About me">Sobre mí</h2>
+      <div class="bio">
+        <p class="intro" data-en="I am Mateo, from Córdoba, Argentina. I enjoy taking a product from an early idea to production: shaping the UX, modeling the database, writing the API and polishing the frontend.">Soy Mateo, de Córdoba, Argentina. Me gusta agarrar una idea desde cero y llevarla hasta producción: pensar el producto, modelar la base de datos, armar la API y pulir la interfaz.</p>
+        <p data-en="I finished all coursework for the Higher Technician degree in Programming at UTN and take my final exam in March. I work daily with AI-assisted development workflows, usually with a mate right next to my laptop.">Ya terminé de cursar la carrera de Técnico Superior en Programación en la UTN y en marzo rindo el examen final. Hoy trabajo con flujos de desarrollo asistidos por IA y casi siempre con el mate cerca de la compu.</p>
+      </div>
+      <div class="stack">
+        <div class="sg">
+          <h3><span class="sq" style="background:var(--orange)" aria-hidden="true"></span><span data-en="Frontend">Frontend</span></h3>
+          <p data-en="TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.">TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.</p>
+        </div>
+        <div class="sg">
+          <h3><span class="sq" style="background:var(--amber)" aria-hidden="true"></span><span data-en="Backend and data">Backend y datos</span></h3>
+          <p data-en="Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon, Docker), Drizzle, Prisma, Zod, SQL.">Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon, Docker), Drizzle, Prisma, Zod, SQL.</p>
+        </div>
+        <div class="sg">
+          <h3><span class="sq" style="background:var(--pink)" aria-hidden="true"></span><span data-en="Auth, APIs and AI">Auth, integraciones e IA</span></h3>
+          <p data-en="JWT (access + httpOnly refresh), Google OAuth, Gemini API, Resend, Cloudinary.">JWT (access + refresh httpOnly), Google OAuth, Gemini API, Resend, Cloudinary.</p>
+        </div>
+        <div class="sg">
+          <h3><span class="sq" style="background:var(--teal)" aria-hidden="true"></span><span data-en="Quality and deploy">Calidad y deploy</span></h3>
+          <p data-en="Vitest, Supertest, Testing Library, Playwright, GitHub Actions, pnpm workspaces, Vercel, Docker, Git/GitHub.">Vitest, Supertest, Testing Library, Playwright, GitHub Actions, pnpm workspaces, Vercel, Docker, Git/GitHub.</p>
+        </div>
+        <div class="sg">
+          <h3><span class="sq" style="background:var(--blue)" aria-hidden="true"></span><span data-en="Languages">Idiomas</span></h3>
+          <p data-en="Spanish (native), English (intermediate).">Español (nativo), inglés (intermedio).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BACKGROUND (Scene Left · Text Right) -->
+  <section class="chapter chapter-sec align-right" id="trayectoria" data-chapter="background" aria-labelledby="h-tray">
+    <div class="panel">
+      <svg class="vox-rule" viewBox="0 0 24 4" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="4" height="2"/><rect x="4" y="2" width="4" height="2" opacity=".6"/><rect x="8" y="0" width="4" height="2"/><rect x="12" y="2" width="4" height="2" opacity=".6"/><rect x="16" y="0" width="4" height="2"/><rect x="20" y="2" width="4" height="2" opacity=".6"/></svg>
+      <h2 id="h-tray" data-en="Background">Trayectoria</h2>
+      <ol class="tl">
+        <li>
+          <h3 data-en="Higher Technician in Programming">Técnico Superior en Programación</h3>
+          <p class="org" data-en="UTN, Córdoba">UTN, Córdoba</p>
+          <p data-en="Coursework completed; final exam scheduled for March.">Cursada finalizada. En instancia de examen final, que rindo en marzo.</p>
+        </li>
+        <li>
+          <h3 data-en="Technician in Programming">Técnico en Programación</h3>
+          <p class="org" data-en="Instituto Técnico La Falda (2016 to 2022)">Instituto Técnico La Falda (2016 a 2022)</p>
+          <p data-en="Worked for two months in 2022 as a teaching assistant for Programming 1 and 2, Databases 1, and Applied Computing.">En 2022 trabajé dos meses como profesor ayudante de cátedra en Programación 1 y 2, Base de Datos 1 e Informática Aplicada.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT (Text Left · Full Scene Right) -->
+  <section class="chapter chapter-contact align-left" id="contacto" data-chapter="contact" aria-labelledby="h-cont">
+    <div class="panel">
+      <svg class="vox-rule" viewBox="0 0 24 4" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="4" height="2"/><rect x="4" y="2" width="4" height="2" opacity=".6"/><rect x="8" y="0" width="4" height="2"/><rect x="12" y="2" width="4" height="2" opacity=".6"/><rect x="16" y="0" width="4" height="2"/><rect x="20" y="2" width="4" height="2" opacity=".6"/></svg>
+      <h2 id="h-cont" data-en="Contact">Contacto</h2>
+      <p class="contact-lead" data-en="If you are building a product or looking to add someone to your team, send me a note here or write directly.">Si estás armando un producto o buscás sumar a alguien a tu equipo, escribime por acá o por cualquiera de estos canales.</p>
+      <ul class="clinks">
+        <li>
+          <a class="slink" href="mailto:matuserafini@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>matuserafini@gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <a class="slink" href="https://wa.me/5493515497398" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp o teléfono: +54 9 351 5497398" data-en-label="WhatsApp or phone: +54 9 351 5497398">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+54 9 351 5497398</span>
+          </a>
+        </li>
+        <li>
+          <a class="slink" href="https://www.linkedin.com/in/mateo-serafini/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17V10.67H6.23V17H8.34M7.29 9.81A1.22 1.22 0 1 0 7.29 7.37A1.22 1.22 0 1 0 7.29 9.81M17.77 17V13.52C17.77 11.66 16.78 10.51 15.14 10.51C14.13 10.51 13.48 11.07 13.19 11.57H13.15V10.67H11.13C11.16 11.27 11.13 17 11.13 17H13.24V13.46C13.24 13.27 13.25 13.08 13.31 12.94C13.46 12.57 13.81 12.19 14.39 12.19C15.16 12.19 15.66 12.78 15.66 13.64V17H17.77Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a class="slink" href="https://github.com/Mateoserafini" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+
+      <form class="form" data-contact novalidate aria-label="Formulario de contacto" data-en-label="Contact form">
+        <div class="field">
+          <label for="c-name" data-en="Name">Nombre</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err">
+          <p class="err" id="c-name-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="c-email" data-en="Email">Email</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err">
+          <p class="err" id="c-email-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="c-msg" data-en="Message">Mensaje</label>
+          <textarea id="c-msg" name="message" rows="4" required aria-describedby="c-msg-err"></textarea>
+          <p class="err" id="c-msg-err" hidden></p>
+        </div>
+        <button class="btn" type="submit"><span data-en="Send message">Enviar mensaje</span></button>
+        <p class="status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Quiet floating scene chapter navigation (desktop) -->
+<div class="scene-hud" id="scene-hud">
+  <div class="scene-nav" role="group" aria-label="Recorrido por el escritorio" data-en-label="Desk tour">
+    <button type="button" data-jump="inicio" data-chapter-btn="hero" aria-pressed="true" data-en="Desk">Escritorio</button>
+    <button type="button" data-jump="proyectos" data-chapter-btn="projects" aria-pressed="false">Notebook</button>
+    <button type="button" data-jump="sobre" data-chapter-btn="about" aria-pressed="false">Mate</button>
+    <button type="button" data-jump="trayectoria" data-chapter-btn="background" aria-pressed="false" data-en="Cat">Gato</button>
+    <button type="button" data-jump="contacto" data-chapter-btn="contact" aria-pressed="false" data-en="Say hi">Saludo</button>
+  </div>
+  <span class="scene-tip" id="scene-tip" data-en="Click Mateo, the cat, or the mate">Hacé clic en Mateo, el gato o el mate</span>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="sig" href="https://matuserafini.com">
+      <svg class="iso" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false"><path d="M14 17C10.8 17 9.8 19.5 9.8 23V29C9.8 31.8 8.3 33.5 6 34.5C8.3 35.5 9.8 37.2 9.8 40V46C9.8 49.5 10.8 52 14 52" stroke="#2D5A36" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 17C53.2 17 54.2 19.5 54.2 23V29C54.2 31.8 55.7 33.5 58 34.5C55.7 35.5 54.2 37.2 54.2 40V46C54.2 49.5 53.2 52 50 52" stroke="#2D5A36" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 24.5L43 12C44 10.6 45.5 10.2 47.5 10.5" stroke="#8F98A1" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="32" cy="25.5" rx="10" ry="2.8" fill="#5D8C42"/><path d="M20.8 29.2C17.2 32.8 17.4 43 22.8 48.2C25.2 50.5 28.4 51.5 32 51.5C35.6 51.5 38.8 50.5 41.2 48.2C46.6 43 46.8 32.8 43.2 29.2H20.8Z" fill="#1E1E1C"/><rect x="20" y="24.5" width="24" height="6.2" rx="3" fill="#CBD1D8"/><circle cx="32" cy="27.6" r="2.3" fill="#E5B842"/><path d="M26 36.8L30.2 40L26 43.2" stroke="#85D66B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 43.2H38.2" stroke="#85D66B" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <span data-en="Made with mate and code by Mateo Serafini">Hecho con mate y código por Mateo Serafini</span>
+    </a>
+    <span class="foot-loc">Córdoba, Argentina</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var D = {
+    es: {
+      name: 'Escribí tu nombre.',
+      email: 'Escribí tu email.',
+      emailBad: 'Ese email no parece válido. Revisá que tenga la forma nombre@dominio.com.',
+      message: 'Escribí tu mensaje.',
+      summary: 'Hay campos para corregir. Revisá los mensajes en rojo.',
+      ok: 'Prototipo listo: en producción este formulario envía el mensaje con Resend.'
+    },
+    en: {
+      name: 'Enter your name.',
+      email: 'Enter your email.',
+      emailBad: 'That email does not look valid. Check it has the form name@domain.com.',
+      message: 'Enter your message.',
+      summary: 'Some fields need fixing. Check the messages in red.',
+      ok: 'Prototype ready: in production this form sends your message with Resend.'
+    }
+  };
+  var lang = 'es';
+  var form = document.querySelector('form[data-contact]');
+  var status = document.getElementById('form-status');
+  var header = document.getElementById('site-header');
+
+  function msg(key) { return D[lang][key]; }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+      el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.es;
+    });
+    document.querySelectorAll('[data-en-label]').forEach(function (el) {
+      if (el.dataset.esLabel === undefined) el.dataset.esLabel = el.getAttribute('aria-label');
+      el.setAttribute('aria-label', l === 'en' ? el.dataset.enLabel : el.dataset.esLabel);
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
+    });
+    if (form) {
+      form.querySelectorAll('input,textarea').forEach(function (f) {
+        var err = document.getElementById(f.id + '-err');
+        if (f.dataset.errKey) err.textContent = msg(f.dataset.errKey);
+      });
+      if (status && status.dataset.key) status.textContent = msg(status.dataset.key);
+    }
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+
+  function check(f) {
+    var v = f.value.trim();
+    if (!v) return f.name;
+    if (f.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'emailBad';
+    return '';
+  }
+  function show(f) {
+    var key = check(f), err = document.getElementById(f.id + '-err');
+    f.dataset.errKey = key;
+    f.setAttribute('aria-invalid', key ? 'true' : 'false');
+    err.textContent = key ? msg(key) : '';
+    err.hidden = !key;
+    return !key;
+  }
+  function say(key, state) {
+    status.dataset.key = key;
+    status.dataset.state = state;
+    status.textContent = msg(key);
+  }
+
+  if (form) {
+    var fields = Array.prototype.slice.call(form.querySelectorAll('input,textarea'));
+    fields.forEach(function (f) {
+      f.addEventListener('input', function () { if (f.dataset.errKey) show(f); });
+      f.addEventListener('blur', function () { if (f.value || f.dataset.errKey) show(f); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = fields.filter(function (f) { return !show(f); });
+      if (bad.length) { say('summary', 'error'); bad[0].focus(); return; }
+      say('ok', 'ok');
+    });
+  }
+
+  document.querySelectorAll('[data-jump]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var target = document.getElementById(b.dataset.jump);
+      if (target) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+
+  function onHeaderScroll() {
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', onHeaderScroll, { passive: true });
+  onHeaderScroll();
+})();
+</script>
+
+<script src="./vendor/three.0.159.0.min.js"></script>
+<script>
+(function () {
+  const THREE = window.THREE;
+  const stage = document.getElementById('world-stage');
+  const canvas = document.getElementById('world-canvas');
+  const fallback = document.getElementById('world-fallback');
+  const tipEl = document.getElementById('scene-tip');
+
+  if (!THREE || !canvas) {
+    if (fallback) fallback.hidden = false;
+    return;
+  }
+
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const hash = (x, y, z, s) => {
+    let n = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(z | 0, 1274126177) ^ Math.imul(s | 0, 2246822519);
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    n ^= n >>> 16;
+    return (n >>> 0) / 4294967296;
+  };
+  const tint = (hex, dl) => new THREE.Color(hex).offsetHSL(0, 0, dl);
+
+  class Voxels {
+    constructor(s, seed) { this.s = s; this.seed = seed || 0; this.m = new Map(); }
+    set(i, j, k, c) { this.m.set(i + ',' + j + ',' + k, [i, j, k, c]); }
+    del(i, j, k) { this.m.delete(i + ',' + j + ',' + k); }
+    at(x, y, z, c) { this.set(Math.round(x / this.s), Math.floor(y / this.s + 1e-6), Math.round(z / this.s), c); }
+    box(x0, x1, y0, y1, z0, z1, cFn) {
+      for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) for (let k = z0; k <= z1; k++) {
+        const c = typeof cFn === 'function' ? cFn(i, j, k) : cFn;
+        if (c != null) this.set(i, j, k, c);
+      }
+      return this;
+    }
+    fill(rx, ry, rz, fn) {
+      const s = this.s;
+      for (let i = -rx; i <= rx; i++) for (let j = 0; j <= ry; j++) for (let k = -rz; k <= rz; k++) {
+        const c = fn(i * s, (j + 0.5) * s, k * s, i, j, k);
+        if (c != null) this.set(i, j, k, c);
+      }
+      return this;
+    }
+    build(opts) {
+      const s = this.s, m = this.m;
+      const has = (i, j, k) => m.has(i + ',' + j + ',' + k);
+      const vis = [...m.values()].filter(([i, j, k]) =>
+        !(has(i + 1, j, k) && has(i - 1, j, k) && has(i, j + 1, k) && has(i, j - 1, k) && has(i, j, k + 1) && has(i, j, k - 1)));
+      const mat = new THREE.MeshStandardMaterial({
+        roughness: (opts && opts.roughness != null) ? opts.roughness : 0.78,
+        metalness: (opts && opts.metalness != null) ? opts.metalness : 0.02
+      });
+      const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(s, s, s), mat, vis.length);
+      const d = new THREE.Object3D(), col = new THREE.Color();
+      const variance = (opts && opts.variance != null) ? opts.variance : 0.04;
+      vis.forEach(([i, j, k, c], n) => {
+        d.position.set(i * s, (j + 0.5) * s, k * s);
+        d.updateMatrix();
+        mesh.setMatrixAt(n, d.matrix);
+        if (c && c.isColor) col.copy(c); else col.set(c);
+        if (variance > 0) col.offsetHSL(0, 0, (hash(i, j, k, this.seed) - 0.5) * variance);
+        mesh.setColorAt(n, col);
+      });
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (opts && opts.tag) mesh.userData.hitTag = opts.tag;
+      return mesh;
+    }
+  }
+
+  function place(v, x, y, z, ry, opts) {
+    const g = new THREE.Group();
+    g.add(v.build(opts));
+    g.position.set(x, y, z);
+    g.rotation.y = ry || 0;
+    return g;
+  }
+
+  const FLOOR_Y = -1.04;
+
+  /* 1. SLEEK OPEN WOODEN DESK (physically accurate: open legwell underneath, NO bar crossing shins!) */
+  function buildDesk() {
+    const g = new THREE.Group();
+    const s = 0.055;
+    const top = new Voxels(s, 1);
+    // Width: 48*0.055 = 2.64, Depth: 17*0.055 = 0.935 (z in [-0.4675, +0.4675]), Thickness: 0.11 (y in [-0.11, 0])
+    top.box(-24, 24, 0, 1, -8, 8, (i, j, k) => {
+      if (Math.abs(i) === 24 && Math.abs(k) === 8) return null;
+      const plank = Math.floor((k + 8) / 4);
+      let dl = (hash(plank, 0, 0, 5) - 0.5) * 0.12;
+      if (Math.abs((i + plank * 7) % 17) === 0) dl -= 0.035;
+      if (j === 0) dl -= 0.05;
+      return tint(0xc19664, dl);
+    });
+    g.add(place(top, 0, -2 * s, 0, 0, { variance: 0.03 }));
+
+    // Slim apron directly under tabletop + 4 legs + SIDE stretchers (leaving full open legwell underneath!)
+    const frame = new Voxels(s, 2);
+    frame.box(-22, 22, 16, 16, -7, 7, (i, j, k) => {
+      if (Math.abs(i) < 21 && Math.abs(k) < 6) return null;
+      return 0x7c5937;
+    });
+    for (const sx of [-22, 21]) for (const sz of [-7, 6]) {
+      frame.box(sx, sx + 1, 0, 16, sz, sz + 1, (i, j) => {
+        if (j === 0) return 0x313438;
+        return 0x6e4e30;
+      });
+    }
+    // Side stretchers connecting front & back legs on left/right only (zero bar behind Mateo's legs!)
+    for (const sx of [-22, 21]) {
+      frame.box(sx, sx + 1, 3, 4, -6, 6, 0x63462b);
+    }
+    g.add(place(frame, 0, -19 * s, 0, 0, { variance: 0.03 }));
+    return g;
+  }
+
+  /* 2. MINIMALIST CHAIR BEHIND DESK (positioned cleanly behind desk rear edge z = -0.47!) */
+  function buildChair() {
+    const s = 0.042;
+    const v = new Voxels(s, 9);
+    const wood = 0x5c4430, dark = 0x33363b, cushion = 0x434941;
+    v.box(-6, 6, 11, 12, -6, 6, (i, j, k) => {
+      if (Math.abs(i) === 6 && Math.abs(k) === 6) return null;
+      return j === 12 ? cushion : wood;
+    });
+    for (const sx of [-5, 5]) for (const sz of [-5, 5]) {
+      v.box(sx, sx, 0, 10, sz, sz, (i, j) => j === 0 ? dark : wood);
+    }
+    for (const sx of [-5, 5]) v.box(sx, sx, 13, 25, -6, -6, wood);
+    v.box(-5, 5, 20, 25, -6, -6, (i, j) => j === 25 && Math.abs(i) === 5 ? null : wood);
+    return place(v, -0.02, FLOOR_Y, -0.72, 0.06, { variance: 0.03 });
+  }
+
+  /* 3. HIGH-RESOLUTION MATEO VOXEL AVATAR
+     - Seated physically BEHIND the desk (root z = -0.68): torso stays behind z = -0.47, thighs & shins tuck cleanly UNDER tabletop, forearms reach cleanly OVER tabletop!
+     - Strong, natural masculine neck & clean superellipsoid cheek/jaw sculpt (smooth light, realistic proportions)
+     - Rounded fluffy espresso-dark mullet, arched dark eyebrows, expressive dark eyes, subtle mustache, silver hoop earring */
+  function buildMateo() {
+    const root = new THREE.Group();
+    root.position.set(-0.02, FLOOR_Y, -0.68);
+    root.rotation.y = 0.06;
+
+    const sb = 0.028; // Body voxel scale
+    const sh = 0.024; // High-detail Head voxel scale
+
+    const SKIN = 0xdca984;
+    const SKIN_HI = 0xe4b693;
+    const SKIN_SHADE = 0xc9926d;
+    const NOSE = 0xd19370;
+    const HAIR = 0x1e1815;
+    const HAIR_MID = 0x2a211d;
+    const HAIR_HI = 0x362b25;
+    const FADE1 = 0x4e3c32;
+    const FADE2 = 0x866956;
+    const BROW = 0x181310;
+    const EYE = 0x191411;
+    const SCLERA = 0xf0eae0;
+    const GLINT = 0xffffff;
+    const STACHE = 0x9c7862;
+    const STACHE_LT = 0xb58e75;
+    const LIP = 0xb87562;
+    const SILVER = 0xebeff4;
+    const HOODIE = 0x2d5034;
+    const HOODIE_DK = 0x223e28;
+    const HOODIE_LT = 0x37603f;
+    const STRING = 0xede5d6;
+    const JEANS = 0x2b2f36;
+    const JEANS_DK = 0x22252b;
+    const SHOE = 0xefe7d8;
+    const SOLE = 0xd0c3ac;
+
+    // A. LOWER BODY (hips on chair at z=-0.68, thighs & knees tucked cleanly UNDER the wooden desk!)
+    const lower = new Voxels(sb, 71);
+    lower.box(-8, 8, 19, 24, -5, 4, (i, j, k) => {
+      if (Math.abs(i) === 8 && (k <= -4 || k >= 3)) return null;
+      return j === 19 ? JEANS_DK : JEANS;
+    });
+    for (const side of [-1, 1]) {
+      const cx = side * 4;
+      // Thighs forward under desk (z = -0.68 + 0.36 = -0.32 -> cleanly under tabletop!)
+      lower.box(cx - 3, cx + 3, 18, 23, 3, 13, (i, j, k) => {
+        if (Math.abs(i - cx) === 3 && (j === 18 || j === 23)) return null;
+        return j <= 19 ? JEANS_DK : JEANS;
+      });
+      // Shins down to sneakers cleanly under desk
+      lower.box(cx - 2, cx + 2, 4, 20, 10, 14, (i, j, k) => {
+        if (Math.abs(i - cx) === 2 && (k === 10 || k === 14)) return null;
+        return JEANS;
+      });
+      // Cream sneakers resting flat on FLOOR_Y under the desk
+      lower.box(cx - 2, cx + 2, 0, 4, 9, 18, (i, j, k) => {
+        if (j === 4 && k >= 15) return null;
+        if (j === 3 && k >= 17) return null;
+        if (Math.abs(i - cx) === 2 && k >= 17) return null;
+        if (j <= 1) return SOLE;
+        if (j === 3 && k >= 14 && k <= 16 && Math.abs(i - cx) <= 1) return 0xdad0be;
+        return SHOE;
+      });
+    }
+    root.add(lower.build({ tag: 'mateo', variance: 0.03 }));
+
+    // B. TORSO GROUP (pivoted at waist y = 24*sb = -0.368, torso top reaches y = +0.36 above tabletop)
+    const torsoGroup = new THREE.Group();
+    torsoGroup.position.set(0, 24 * sb, 0);
+    root.add(torsoGroup);
+
+    const torso = new Voxels(sb, 72);
+    // Forest-green hoodie (k in [-6..5] -> behind desk rear edge z = -0.47!)
+    // Smooth rounded shoulder slope (trapezoid dome) so arms blend seamlessly with zero boxy shoulder pads!
+    torso.box(-10, 10, 0, 26, -6, 5, (i, j, k) => {
+      // Natural shoulder taper above j=20
+      const shTaper = j > 20 ? Math.max(0.58, 1 - (j - 20) * 0.068) : 1.0;
+      const rx = 10.2 * shTaper;
+      const rz = 5.8 * (j > 22 ? 1 - (j - 22) * 0.06 : 1.0);
+      const nx = i / rx, nz = (k + 0.5) / rz;
+      if (nx * nx + nz * nz > 1.06) return null;
+
+      // Cozy front neckline scoop only on very top row (j === 26)
+      if (j === 26 && k >= 1 && Math.abs(i) <= 3) return null;
+
+      if (j <= 2) return HOODIE_DK;
+      if (k >= 4 && j >= 5 && j <= 13 && Math.abs(i) <= 6) {
+        if (j === 13 || Math.abs(i) === 6) return HOODIE_DK;
+        return HOODIE_LT;
+      }
+      if (k >= 4 && (i === -3 || i === 3) && j >= 16 && j <= 23) {
+        return j === 16 ? 0xbeb5a4 : STRING;
+      }
+      if (j >= 21 && k <= -3 && Math.abs(i) <= 7) return HOODIE_DK;
+      return HOODIE;
+    });
+
+    // Cozy hood collar hugging base of neck (j = 25..27 on sides/back, lower rim in front)
+    torso.box(-5, 5, 25, 27, -5, 3, (i, j, k) => {
+      const r = Math.hypot(i / 5.0, (k + 0.8) / 4.6);
+      if (r > 1.06 || r < 0.64) return null;
+      if (k >= 2 && j >= 26 && Math.abs(i) <= 3) return null;
+      return j === 27 ? HOODIE : HOODIE_DK;
+    });
+
+    // PROPORTIONAL, NATURAL NECK (7 voxels wide = 0.196, short natural exposed height j=25..28.5!)
+    torso.box(-3, 3, 25, 29, -3, 2, (i, j, k) => {
+      const rn = (i * i) / (3.35 * 3.35) + ((k + 0.4) * (k + 0.4)) / (3.0 * 3.0);
+      if (rn > 1.0) return null;
+      // Subtle chin cast shadow at top of neck
+      if (j >= 28 && k >= 0) return SKIN_SHADE;
+      return SKIN;
+    });
+    torsoGroup.add(torso.build({ tag: 'mateo', variance: 0.028 }));
+
+    // C. HIGH-RESOLUTION HEAD GROUP (seated naturally at y = 28.6*sb — zero giraffe neck!)
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 28.6 * sb, 0.015);
+    torsoGroup.add(headGroup);
+
+    const head = new Voxels(sh, 73);
+    // 1. Clean superellipsoid face & skull with smooth warm skin (no noisy cheek speckles!)
+    for (let i = -8; i <= 8; i++) {
+      for (let j = 0; j <= 20; j++) {
+        for (let k = -8; k <= 8; k++) {
+          const chinTaper = j < 6 ? 0.78 + 0.22 * (j / 6) : (j > 16 ? 1 - 0.14 * ((j - 16) / 4) : 1);
+          const rx = 7.4 * chinTaper;
+          const rz = (j < 5 ? 6.8 + 0.7 * (j / 5) : 7.5) * (j > 16 ? 1 - 0.1 * ((j - 16) / 4) : 1);
+          const dy = Math.abs(j - 10.0) / 10.4;
+          const e = Math.pow(Math.abs(i) / rx, 2.7) + Math.pow(dy, 2.2) * 0.62 + Math.pow(Math.abs(k) / rz, 2.7);
+          if (e > 1.0) continue;
+
+          let col = SKIN;
+          if (j >= 15) {
+            col = hash(i, j, k, 91) > 0.68 ? HAIR_MID : HAIR;
+          } else if (k <= -3 && j >= 4) {
+            col = hash(i, j, k, 92) > 0.72 ? HAIR_MID : HAIR;
+          } else if (Math.abs(i) >= 6 && k <= 1 && j >= 9) {
+            if (j >= 13) col = HAIR;
+            else if (j >= 11) col = FADE1;
+            else col = FADE2;
+          } else if (j === 0 && k >= 2) {
+            col = SKIN_SHADE;
+          }
+          head.set(i, j, k, col);
+        }
+      }
+    }
+
+    function paintFront(i, j, col, offsetZ) {
+      for (let k = 9; k >= 0; k--) {
+        if (head.m.has(i + ',' + j + ',' + k)) {
+          head.set(i, j, k + (offsetZ || 0), col);
+          return k;
+        }
+      }
+      return -1;
+    }
+
+    // 2. Sculpted facial features (clean, warm, closely matching img/yo/124124.png!)
+    const browL = [[-5, 13], [-4, 14], [-3, 14], [-2, 13]];
+    const browR = [[2, 13], [3, 14], [4, 14], [5, 13]];
+    for (const [i, j] of [...browL, ...browR]) {
+      paintFront(i, j, BROW, 0);
+      if (Math.abs(i) === 3 || Math.abs(i) === 4) paintFront(i, j - 1, BROW, 0);
+    }
+
+    for (const side of [-1, 1]) {
+      const ix = side * 3, ox = side * 4, wx = side * 5;
+      paintFront(ix, 11, EYE, 0);
+      paintFront(ox, 11, EYE, 0);
+      paintFront(ix, 10, EYE, 0);
+      paintFront(ox, 10, EYE, 0);
+      paintFront(wx, 10, SCLERA, 0);
+      paintFront(side < 0 ? -3 : 4, 11, GLINT, 0);
+    }
+
+    paintFront(0, 11, SKIN_HI, 1);
+    paintFront(0, 10, SKIN, 1);
+    paintFront(0, 9, NOSE, 1);
+    paintFront(0, 8, NOSE, 1);
+
+    for (const i of [-3, -2, -1, 1, 2, 3]) {
+      paintFront(i, 6, Math.abs(i) === 3 ? STACHE_LT : STACHE, 0);
+    }
+
+    for (const i of [-2, -1, 0, 1, 2]) paintFront(i, 4, LIP, 0);
+    paintFront(-3, 5, SKIN_SHADE, 0);
+    paintFront(3, 5, SKIN_SHADE, 0);
+    paintFront(0, 2, SKIN_HI, 0);
+
+    // 3. Ears + small silver hoop earring on Mateo's left ear (+x)
+    for (const sx of [-1, 1]) {
+      const ex = sx * 8;
+      head.box(ex, ex, 8, 12, -1, 1, (i, j, k) => {
+        if ((j === 8 || j === 12) && k === 1) return null;
+        return k === 1 ? SKIN_SHADE : SKIN;
+      });
+      head.set(sx * 9, 10, 0, SKIN);
+      head.set(sx * 9, 11, 0, SKIN);
+    }
+    head.set(8, 7, 0, SILVER);
+    head.set(9, 7, 0, SILVER);
+    head.set(9, 8, 0, SILVER);
+
+    // 4. FLUFFY LAYERED MULLET (rounded crown + even full bangs + clean side fade + flowing curved nape!)
+    for (let i = -9; i <= 9; i++) {
+      for (let j = 14; j <= 23; j++) {
+        for (let k = -9; k <= 9; k++) {
+          const d = (i * i) / (9.0 * 9.0) + ((j - 15.0) * (j - 15.0)) / (7.8 * 7.8) + ((k + 0.4) * (k + 0.4)) / (9.0 * 9.0);
+          if (d > 1.0) continue;
+          if (k >= 5 && j < 16) continue;
+          if (Math.abs(i) >= 7 && k >= -2 && k <= 4 && j < 16) continue;
+          if (d > 0.87 && hash(i, j, k, 94) < 0.22) continue;
+          const hval = hash(i, j, k, 95);
+          head.set(i, j, k, hval > 0.78 ? HAIR_HI : (hval > 0.45 ? HAIR_MID : HAIR));
+        }
+      }
+    }
+
+    const bangDrop = {
+      '-7': 15, '-6': 14, '-5': 15, '-4': 15, '-3': 14, '-2': 15, '-1': 14,
+      '0': 15, '1': 14, '2': 14, '3': 15, '4': 14, '5': 14, '6': 15, '7': 15
+    };
+    for (let i = -7; i <= 7; i++) {
+      const lo = bangDrop[String(i)];
+      for (let j = lo; j <= 19; j++) {
+        const edgeFade = Math.abs(i) >= 6 ? 7 : 8;
+        const maxK = j >= 16 ? edgeFade : Math.max(6, edgeFade - 1);
+        for (let k = 6; k <= maxK; k++) {
+          if (Math.abs(i) === 7 && k >= 8) continue;
+          if (j === lo && k === maxK && hash(i, j, k, 96) < 0.28) continue;
+          head.set(i, j, k, hash(i, j, k, 97) > 0.68 ? HAIR_HI : (hash(i, j, k, 98) > 0.4 ? HAIR_MID : HAIR));
+        }
+      }
+    }
+
+    for (let i = -8; i <= 8; i++) {
+      for (let j = -4; j <= 16; j++) {
+        for (let k = -10; k <= -3; k++) {
+          const widthLim = j >= 2 ? 7.8 : 7.8 - (2 - j) * 0.75;
+          if (Math.abs(i) > widthLim) continue;
+          const backLim = -9.5 + Math.abs(i) * 0.35 + (j < 1 ? (1 - j) * 0.35 : 0) + (j > 13 ? (j - 13) * 0.3 : 0);
+          if (k < backLim) continue;
+          if (k >= -4 && Math.abs(i) < 5 && j < 4) continue;
+          if (j <= -2 && hash(i, j, k, 99) < 0.40) continue;
+          head.set(i, j, k, hash(i, j, k, 100) > 0.72 ? HAIR_HI : (hash(i, j, k, 101) > 0.45 ? HAIR_MID : HAIR));
+        }
+      }
+    }
+
+    // Ultra-clean skin shading (variance 0.006 keeps skin smooth while hair colors already carry baked texture!)
+    headGroup.add(head.build({ tag: 'mateo', variance: 0.006 }));
+
+    // D. TRUE TWO-JOINT ARTICULATED ARMS (Shoulder ball-joint + Upper Arm + Elbow joint + Forearm + Sculpted Hand with Thumb!)
+    function makeArticulatedArm(seed, isRight) {
+      const shoulderPivot = new THREE.Group();
+
+      // 1. Upper arm with rounded ball-joint shoulder cap (j = -11..2 -> ~0.36 long)
+      const upper = new Voxels(sb, seed);
+      upper.box(-2, 2, -11, 2, -2, 2, (i, j, k) => {
+        // Rounded cylindrical sleeve cross-section
+        if (Math.abs(i) === 2 && Math.abs(k) === 2) return null;
+        // Smooth rounded shoulder ball cap at top (j = 1..2)
+        if (j === 2 && (Math.abs(i) >= 2 || Math.abs(k) >= 2)) return null;
+        if (j === 1 && Math.abs(i) + Math.abs(k) >= 3) return null;
+        // Rounded elbow cap at bottom (j = -11)
+        if (j === -11 && (Math.abs(i) >= 2 || Math.abs(k) >= 2)) return null;
+        return HOODIE;
+      });
+      shoulderPivot.add(upper.build({ tag: 'mateo', variance: 0.03 }));
+
+      // 2. Elbow pivot at bottom of upper arm!
+      const elbowPivot = new THREE.Group();
+      elbowPivot.position.set(0, -10.2 * sb, 0);
+      shoulderPivot.add(elbowPivot);
+
+      // Forearm (sleeve + ribbed cuff + sculpted hand with palm, fingers & thumb, total length ~13 voxels = 0.364!)
+      const fore = new Voxels(sb, seed + 10);
+      // Rounded elbow + sleeve (j = -7..1)
+      fore.box(-2, 2, -7, 1, -2, 2, (i, j, k) => {
+        if (Math.abs(i) === 2 && Math.abs(k) === 2) return null;
+        if (j === 1 && (Math.abs(i) >= 2 || Math.abs(k) >= 2)) return null;
+        if (j === -7) return HOODIE_DK; // Ribbed hoodie cuff
+        return HOODIE;
+      });
+      // Sculpted realistic voxel hand (j = -12..-8: wrist, palm, tapered fingers + thumb on inner side!)
+      const thumbDir = isRight ? 1 : -1;
+      fore.box(-2, 2, -12, -8, -1, 1, (i, j, k) => {
+        // Taper fingertips slightly at j === -12
+        if (j === -12 && Math.abs(i) === 2) return null;
+        if (j === -12 && Math.abs(k) === 1 && Math.abs(i) >= 1) return null;
+        // Slimmer wrist at j === -8
+        if (j === -8 && Math.abs(i) === 2) return null;
+        // Slight palm shading on inner side
+        if (k === 1 && j === -10) return SKIN_HI;
+        return SKIN;
+      });
+      // Thumb protruding naturally on inner side of hand (j = -10..-9)
+      fore.set(thumbDir * 2, -9, 1, SKIN);
+      fore.set(thumbDir * 2, -10, 1, SKIN_HI);
+
+      elbowPivot.add(fore.build({ tag: 'mateo', variance: 0.015 }));
+      return { shoulder: shoulderPivot, elbow: elbowPivot };
+    }
+
+    // Seated neatly inside torso's sloped shoulder sockets (x = ±9.6*sb, y = 21.8*sb -> ZERO floating shoulder pads!)
+    const armRight = makeArticulatedArm(74, true); // Viewer's left arm (rests on desk, waves cleanly at elbow!)
+    armRight.shoulder.position.set(-9.6 * sb, 21.8 * sb, 0.0);
+    torsoGroup.add(armRight.shoulder);
+
+    const armLeft = makeArticulatedArm(75, false); // Viewer's right arm (reaches naturally onto laptop keyboard!)
+    armLeft.shoulder.position.set(9.6 * sb, 21.8 * sb, 0.0);
+    torsoGroup.add(armLeft.shoulder);
+
+    return { root, torso: torsoGroup, head: headGroup, armR: armRight, armL: armLeft };
+  }
+
+  /* 4. DELICATE REAL-SCALE MATE IMPERIAL (s=0.015 — ~0.31 tall = ~42% of thermos height, super fine & realistic!) */
+  function buildMate() {
+    const s = 0.015, v = new Voxels(s, 11);
+    const P = [
+      [0, 0.092], [0.016, 0.092], [0.034, 0.078], [0.075, 0.112],
+      [0.145, 0.132], [0.205, 0.125], [0.25, 0.098], [0.275, 0.084], [0.295, 0.096], [0.325, 0.102]
+    ];
+    const R = (y) => {
+      for (let n = 1; n < P.length; n++) if (y <= P[n][0]) {
+        const a = P[n - 1], b = P[n];
+        return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]);
+      }
+      return 0;
+    };
+    v.fill(10, 23, 10, (x, y, z) => {
+      const r = Math.hypot(x, z), Ry = R(y);
+      if (!Ry || r > Ry) return null;
+      if (y < 0.036) {
+        if (Math.abs(x) > 0.028 && Math.abs(z) > 0.028) return 0x1a1918;
+        return r < 0.055 ? 0x262524 : null;
+      }
+      if (y >= 0.262) {
+        if (r > Ry - 1.35 * s) {
+          if (z > 0.06 && Math.abs(x) < 0.032 && y >= 0.268 && y <= 0.315) return 0xe5b842;
+          return 0xd6dade;
+        }
+        return y <= 0.305 ? 0x6f9439 : null;
+      }
+      return 0x1e1d1c;
+    });
+    const a = [0.008, 0.28, 0.008], b = [0.115, 0.48, 0.025];
+    for (let t = 0; t <= 1; t += 0.012) v.at(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, 0xe9edf0);
+    v.at(b[0] + s, b[1], b[2], 0xe9edf0);
+    v.at(b[0] + 2 * s, b[1], b[2], 0xe9edf0);
+    return place(v, -0.76, 0, 0.20, -0.28, { tag: 'mate', roughness: 0.65, variance: 0.035 });
+  }
+
+  /* 5. DELICATE REAL-SCALE TERMO STANLEY GRIS (s=0.022 — ~2.2x finer voxels, ~0.74 tall, slender & crisp!) */
+  function buildTermo() {
+    const s = 0.022, v = new Voxels(s, 22);
+    const R = (y) => y <= 0.60 ? 0.132 : y <= 0.655 ? 0.132 - 0.03 * (y - 0.60) / 0.055 : y <= 0.745 ? 0.102 : 0;
+    const PATCHES = [
+      { th: -0.52, y: 0.30, a: 0.38, b: 0.075, c: 0xe8743b },
+      { th: 0.38, y: 0.42, a: 0.38, b: 0.075, c: 0xf2c14e },
+      { th: 0.06, y: 0.19, a: 0.34, b: 0.06, c: 0xe86a92 },
+      { th: 0.75, y: 0.23, a: 0.32, b: 0.06, c: 0x3ba99c },
+      { th: -0.78, y: 0.49, a: 0.30, b: 0.06, c: 0x6c8ee8 }
+    ];
+    v.fill(7, 36, 7, (x, y, z) => {
+      const r = Math.hypot(x, z), Ry = R(y);
+      if (!Ry || r > Ry) return null;
+      if (y < 0.065) return 0xdce0e4;
+      if (y >= 0.60) return 0x4b5056;
+      if (r > Ry - 1.35 * s) {
+        const th = Math.atan2(x, z);
+        for (const p of PATCHES) { const q = (th - p.th) / p.a, w = (y - p.y) / p.b; if (q * q + w * w < 1) return p.c; }
+      }
+      return 0x858d95;
+    });
+    // Spout
+    const lip = 0x5d636a;
+    for (let x = 0.095; x <= 0.185; x += s) for (let z = -0.022; z <= 0.023; z += s) {
+      if (x <= 0.185) v.at(x, 0.675, z, lip);
+      if (x <= 0.16) v.at(x, 0.697, z, lip);
+      if (x <= 0.135) v.at(x, 0.719, z, lip);
+    }
+    // Slim Stanley handle
+    for (let y = 0.22; y <= 0.51; y += s) for (let z = -0.022; z <= 0.023; z += s) v.at(-0.205, y, z, 0x4b5056);
+    for (let x = -0.205; x <= -0.105; x += s) for (let z = -0.022; z <= 0.023; z += s) { v.at(x, 0.22, z, 0x4b5056); v.at(x, 0.51, z, 0x4b5056); }
+    return place(v, -1.04, 0, -0.04, 0.42, { tag: 'mate', roughness: 0.64, variance: 0.03 });
+  }
+
+  /* 6. SLEEK ULTRABOOK NOTEBOOK (s=0.024, crisp proportions angled off to Mateo's right so Mateo stays completely visible!) */
+  const CODE_LINES = (() => {
+    const P = 0xe86a92, G = 0xc9cdd2, Y = 0xf2c14e, N = 0x7fd06a, B = 0x6c8ee8;
+    const src = [
+      [0, [[3, P], [5, G], [2, Y]]],
+      [1, [[4, N], [6, G]]],
+      [2, [[3, Y], [3, G], [5, N]]],
+      [2, [[5, B], [3, G], [2, P]]],
+      [1, [[2, P], [7, N], [3, G]]],
+      [0, [[3, P], [4, G]]],
+      [1, [[8, N]]]
+    ];
+    return src.map(([ind, toks]) => {
+      const a = []; let c = 1 + ind * 2;
+      for (const [n, col] of toks) { for (let q = 0; q < n; q++) a[c + q] = col; c += n + 1; }
+      return a;
+    });
+  })();
+
+  function buildNotebook() {
+    const g = new THREE.Group();
+    const s = 0.024;
+    const base = new Voxels(s, 33);
+    base.fill(11, 1, 7, (x, y, z, i, j, k) => {
+      if (k > 6) return null;
+      if (j === 0) return 0x3b3f46;
+      if (k === -7) return 0x2d3036;
+      if (k >= 3 && k <= 5 && Math.abs(i) <= 4) return 0x4b5058;
+      if (k <= 1 && Math.abs(i % 2) === 0 && Math.abs(k % 2) === 1) return 0x222429;
+      return 0x3b3f46;
+    });
+    g.add(place(base, 0, 0, 0, 0, { tag: 'notebook', roughness: 0.6, variance: 0.025 }));
+
+    const lid = new Voxels(s, 34);
+    lid.fill(11, 15, 1, (x, y, z, i, j, k) => {
+      if (k < 0) return null;
+      if (k === 0) return 0x3b3f46;
+      if (Math.abs(i) === 11 || j <= 1 || j === 15) return 0x23262b;
+      const r = 14 - j;
+      if (r >= 0 && r % 2 === 0 && r / 2 < CODE_LINES.length) {
+        const c = CODE_LINES[r / 2][i + 10];
+        if (c) return c;
+      }
+      return 0x1b2922;
+    });
+    const hinge = place(lid, 0, 2 * s, -7 * s, 0, { tag: 'notebook', roughness: 0.5, variance: 0.02 });
+    hinge.rotation.x = -0.24;
+    g.add(hinge);
+
+    g.position.set(0.42, 0, 0.22);
+    g.rotation.y = -0.44;
+    return { group: g, hinge };
+  }
+
+  /* 7. REFINED HIGH-RES GREY TABBY CAT (s=0.024, crisp proportions on right corner of desk!) */
+  function buildCat() {
+    const s = 0.024, v = new Voxels(s, 41);
+    const G = 0x8f8c88, D = 0x5d5a57, W = 0xf4f1eb;
+    const E = (x, y, z, cx, cy, cz, rx, ry, rz) => {
+      const a = (x - cx) / rx, b = (y - cy) / ry, c = (z - cz) / rz;
+      return a * a + b * b + c * c;
+    };
+    const sc = 0.78; // Delicate proportion matching Mateo & desk!
+    v.fill(15, 29, 15, (x, y, z, i, j, k) => {
+      const hd = E(x, y, z, 0, 0.59 * sc, 0.21 * sc, 0.20 * sc, 0.17 * sc, 0.16 * sc);
+      if (hd <= 1) {
+        const hx = x, hy = y - 0.59 * sc, hz = z - 0.21 * sc, ax = Math.abs(hx);
+        if (Math.sqrt(hd) > 0.78 && hz > 0.065 * sc) {
+          if (ax < 0.022 * sc && hy > -0.048 * sc && hy < -0.01 * sc) return 0xe86a92;
+          if (ax > 0.052 * sc && ax < 0.12 * sc && hy > 0.022 * sc && hy < 0.085 * sc) return 0xb9c93a;
+          if (hy > -0.125 * sc && hy < 0 && ax < 0.02 * sc + (hy + 0.125 * sc) * 0.9) return W;
+        }
+        if (hy > 0.065 * sc && Math.abs(i) % 3 === 0) return D;
+        if (ax > 0.13 * sc && j % 3 === 0) return D;
+        return G;
+      }
+      if (E(x, y, z, 0.105 * sc, 0.19 * sc, 0.28 * sc, 0.062 * sc, 0.19 * sc, 0.075 * sc) <= 1 || E(x, y, z, -0.105 * sc, 0.19 * sc, 0.28 * sc, 0.062 * sc, 0.19 * sc, 0.075 * sc) <= 1) return W;
+      if (E(x, y, z, 0.095 * sc, 0.04 * sc, 0.35 * sc, 0.072 * sc, 0.048 * sc, 0.085 * sc) <= 1 || E(x, y, z, -0.095 * sc, 0.04 * sc, 0.35 * sc, 0.072 * sc, 0.048 * sc, 0.085 * sc) <= 1) return W;
+      const body = E(x, y, z, 0, 0.25 * sc, -0.02 * sc, 0.285 * sc, 0.245 * sc, 0.34 * sc) <= 1 || E(x, y, z, 0.21 * sc, 0.19 * sc, -0.09 * sc, 0.13 * sc, 0.19 * sc, 0.22 * sc) <= 1 || E(x, y, z, -0.21 * sc, 0.19 * sc, -0.09 * sc, 0.13 * sc, 0.19 * sc, 0.22 * sc) <= 1;
+      if (!body) return null;
+      if (z > 0.17 * sc && Math.abs(x) < 0.16 * sc && y < 0.48 * sc) return W;
+      if (z < 0.13 * sc && (((k + (j >> 1)) % 4) + 4) % 4 === 0) return D;
+      return G;
+    });
+    const hw = [2, 2, 1, 1, 0], hdp = [1, 1, 1, 0, 0];
+    for (const sx of [-1, 1]) for (let l = 0; l < 5; l++) for (let a = -hw[l]; a <= hw[l]; a++) for (let b = -hdp[l]; b <= hdp[l]; b++) {
+      if (sx === 1 && ((l === 3 && a === 0) || l === 4)) continue; // muesca oreja izquierda
+      v.set(sx * 4 + a, 21 + l, 6 + b, b === hdp[l] && Math.abs(a) < hw[l] && l < 3 ? 0xd99a9a : G);
+    }
+
+    const cat = new THREE.Group();
+    cat.add(v.build({ tag: 'cat', variance: 0.035 }));
+
+    const t = new Voxels(s, 42), N = 110;
+    const a0 = 165 * Math.PI / 180, rad0 = 0.41 * sc;
+    const x0 = rad0 * Math.sin(a0), z0 = -0.02 * sc + rad0 * Math.cos(a0);
+    for (let n = 0; n <= N; n++) {
+      const f = n / N, a = (165 - 128 * f) * Math.PI / 180, rad = (0.41 + 0.02 * Math.sin(f * 3)) * sc;
+      const x = rad * Math.sin(a) - x0, z = -0.02 * sc + rad * Math.cos(a) - z0, y = (0.045 + 0.095 * f * f) * sc;
+      const c = f > 0.93 ? 0x5d5a57 : (Math.floor(f * 14) % 2 ? 0x5d5a57 : 0x8f8c88);
+      const ci = Math.round(x / s), cj = Math.floor(y / s), ck = Math.round(z / s);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++)
+        if (dx * dx + dy * dy + dz * dz <= 1.5 && cj + dy >= 0) t.set(ci + dx, cj + dy, ck + dz, c);
+    }
+    const tail = place(t, x0, 0, z0, 0, { tag: 'cat', variance: 0.03 });
+    cat.add(tail);
+
+    cat.position.set(0.98, 0, 0.14);
+    cat.rotation.y = -0.40;
+    return { group: cat, tail };
+  }
+
+  /* RENDERER & LIGHTING */
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  } catch (e) {
+    if (fallback) fallback.hidden = false;
+    return;
+  }
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  const scene = new THREE.Scene();
+  const root = new THREE.Group();
+  scene.add(root);
+
+  // Warm Córdoba daylight illumination (soft front-fill so Mateo's facial features read cleanly!)
+  scene.add(new THREE.HemisphereLight(0xfff9ee, 0xcab89c, 1.24));
+  const sun = new THREE.DirectionalLight(0xfff2dc, 1.95);
+  sun.position.set(2.8, 4.8, 4.2);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: 0.5, far: 15 });
+  sun.shadow.bias = -0.00035;
+  sun.shadow.normalBias = 0.018;
+  scene.add(sun);
+
+  const rim = new THREE.DirectionalLight(0xeef5e8, 0.50);
+  rim.position.set(-3.2, 2.2, -2.5);
+  scene.add(rim);
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14),
+    new THREE.ShadowMaterial({ opacity: 0.13 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = FLOOR_Y;
+  floor.receiveShadow = true;
+  root.add(floor);
+
+  const desk = buildDesk();
+  const chair = buildChair();
+  const mateo = buildMateo();
+  const mate = buildMate();
+  const termo = buildTermo();
+  const notebook = buildNotebook();
+  const cat = buildCat();
+  root.add(desk, chair, mateo.root, mate, termo, notebook.group, cat.group);
+
+  // Delicate rising voxel steam above the mate
+  const steam = [];
+  if (!REDUCED) {
+    for (let n = 0; n < 8; n++) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(0.019, 0.019, 0.019),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })
+      );
+      root.add(m);
+      steam.push(m);
+    }
+  }
+
+  /* SCROLL CHOREOGRAPHY KEYFRAMES */
+  const CHAPTERS = [
+    // 0: Hero — Text Left, Full Open Corner Right (Mateo clearly prominent & unobstructed!)
+    { id: 'hero', p: [0.68, 1.38, 4.85], t: [0.02, 0.16, -0.05], shift: 0.225, W: 3.25, H: 2.65, termoTilt: 0, lidAngle: -0.24 },
+    // 1: Projects — Text Right, Scene Left (Notebook + Mateo coding, cleanly clear of right text)
+    { id: 'projects', p: [1.05, 1.05, 3.45], t: [-0.08, 0.36, -0.04], shift: -0.295, W: 2.55, H: 2.00, termoTilt: 0, lidAngle: -0.18 },
+    // 2: About — Text Left, Scene Right (Mate + Termo + Mateo close-up portrait!)
+    { id: 'about', p: [-0.88, 1.04, 2.85], t: [-0.36, 0.42, 0.02], shift: 0.235, W: 1.95, H: 1.75, termoTilt: -0.18, lidAngle: -0.26 },
+    // 3: Background — Text Right, Scene Left (Cat + Mateo side-by-side)
+    { id: 'background', p: [1.75, 0.96, 3.05], t: [0.46, 0.32, 0.02], shift: -0.26, W: 2.15, H: 1.85, termoTilt: 0, lidAngle: -0.24 },
+    // 4: Contact — Text Left, Scene Right (Warm inviting frame, Mateo waving clearly)
+    { id: 'contact', p: [-0.48, 1.32, 4.55], t: [0.02, 0.22, -0.04], shift: 0.23, W: 3.15, H: 2.60, termoTilt: 0, lidAngle: -0.24 }
+  ];
+
+  const MOBILE_HERO = { p: [0.45, 1.32, 5.15], t: [0.0, 0.14, -0.04], shift: 0, W: 3.20, H: 2.65 };
+
+  const sections = CHAPTERS.map(c => document.querySelector('[data-chapter="' + c.id + '"]'));
+  const navLinks = document.querySelectorAll('[data-nav]');
+  const hudBtns = document.querySelectorAll('[data-chapter-btn]');
+
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+  const cur = {
+    p: new THREE.Vector3(...CHAPTERS[0].p),
+    t: new THREE.Vector3(...CHAPTERS[0].t),
+    shift: CHAPTERS[0].shift,
+    W: CHAPTERS[0].W,
+    H: CHAPTERS[0].H,
+    termoTilt: 0,
+    lidAngle: -0.24
+  };
+  const goal = {
+    p: cur.p.clone(),
+    t: cur.t.clone(),
+    shift: cur.shift,
+    W: cur.W,
+    H: cur.H,
+    termoTilt: 0,
+    lidAngle: -0.24
+  };
+
+  let w = 1, h = 1, ptx = 0, pty = 0, yaw = 0, pitch = 0;
+  let activeIndex = 0, scrollProgress = 0;
+  let wavePulse = 0;
+  let catBounce = 0;
+  let steamBoost = 0;
+  let tipHidden = false;
+
+  const v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const pickTargets = [];
+  root.traverse(obj => { if (obj.userData && obj.userData.hitTag) pickTargets.push(obj); });
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(t) { return t * t * (3 - 2 * t); }
+
+  function sampleScroll() {
+    const isDesktop = window.innerWidth >= 960;
+    const vh = window.innerHeight || 900;
+
+    if (!isDesktop) {
+      const y = window.scrollY;
+      const fade = Math.max(0.10, 1 - Math.max(0, y - 40) / (vh * 0.55));
+      stage.style.opacity = fade.toFixed(3);
+      goal.p.set(...MOBILE_HERO.p);
+      goal.t.set(...MOBILE_HERO.t);
+      goal.shift = 0;
+      goal.W = MOBILE_HERO.W;
+      goal.H = MOBILE_HERO.H;
+      goal.termoTilt = 0;
+      goal.lidAngle = -0.24;
+      scrollProgress = 0;
+      if (activeIndex !== 0) { activeIndex = 0; syncUI(); }
+      return;
+    }
+
+    stage.style.opacity = '1';
+
+    const centers = sections.map(el => {
+      if (!el) return 0;
+      const r = el.getBoundingClientRect();
+      return window.scrollY + r.top + r.height * 0.42;
+    });
+    const probe = window.scrollY + vh * 0.48;
+
+    let idx = 0, frac = 0;
+    if (probe <= centers[0]) {
+      idx = 0; frac = 0;
+    } else if (probe >= centers[centers.length - 1]) {
+      idx = centers.length - 1; frac = 0;
+    } else {
+      for (let i = 0; i < centers.length - 1; i++) {
+        if (probe >= centers[i] && probe <= centers[i + 1]) {
+          idx = i;
+          frac = (probe - centers[i]) / Math.max(1, centers[i + 1] - centers[i]);
+          break;
+        }
+      }
+    }
+
+    const nextIdx = Math.min(CHAPTERS.length - 1, idx + 1);
+    const e = smoothstep(Math.max(0, Math.min(1, frac)));
+    const A = CHAPTERS[idx], B = CHAPTERS[nextIdx];
+
+    goal.p.set(lerp(A.p[0], B.p[0], e), lerp(A.p[1], B.p[1], e), lerp(A.p[2], B.p[2], e));
+    goal.t.set(lerp(A.t[0], B.t[0], e), lerp(A.t[1], B.t[1], e), lerp(A.t[2], B.t[2], e));
+    goal.shift = lerp(A.shift, B.shift, e);
+    goal.W = lerp(A.W, B.W, e);
+    goal.H = lerp(A.H, B.H, e);
+    goal.termoTilt = lerp(A.termoTilt, B.termoTilt, e);
+    goal.lidAngle = lerp(A.lidAngle, B.lidAngle, e);
+
+    scrollProgress = idx + e;
+    const nearest = Math.round(scrollProgress);
+    if (nearest !== activeIndex) {
+      activeIndex = nearest;
+      syncUI();
+    }
+    if (tipEl && !tipHidden) {
+      tipEl.classList.toggle('tip-hidden', window.scrollY > vh * 0.35);
+    }
+  }
+
+  function syncUI() {
+    const chId = CHAPTERS[activeIndex].id;
+    hudBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.chapterBtn === chId ? 'true' : 'false'));
+    const navMap = { projects: 'proyectos', about: 'sobre', contact: 'contacto' };
+    navLinks.forEach(a => {
+      if (a.dataset.nav === navMap[chId]) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    const hudNode = document.getElementById('scene-hud');
+    if (hudNode) {
+      hudNode.classList.toggle('hud-left', chId === 'projects' || chId === 'background');
+    }
+  }
+
+  function frameCamera() {
+    const asp = cam.aspect;
+    const isDesktop = w >= 960;
+    const sh = isDesktop ? cur.shift : 0;
+    const d0 = v1.copy(cur.p).sub(cur.t).length();
+    const Weff = cur.W * (sh ? 0.5 / Math.max(0.2, 0.5 - Math.abs(sh)) : 1);
+    const k = Math.max(1, Weff / (0.536 * asp * d0), cur.H / (0.536 * d0));
+    cam.position.copy(cur.t).addScaledVector(v2.copy(cur.p).sub(cur.t), k);
+    cam.lookAt(cur.t);
+    if (sh) {
+      cam.setViewOffset(w, h, -sh * w, 0, w, h);
+    } else if (!isDesktop) {
+      cam.setViewOffset(w, h, 0, h * 0.24, w, h);
+    } else {
+      cam.clearViewOffset();
+    }
+  }
+
+  function resize() {
+    w = Math.max(1, window.innerWidth);
+    h = Math.max(1, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+    sampleScroll();
+    if (REDUCED) {
+      cur.p.copy(goal.p);
+      cur.t.copy(goal.t);
+      cur.shift = goal.shift;
+      cur.W = goal.W;
+      cur.H = goal.H;
+      cur.termoTilt = goal.termoTilt;
+      cur.lidAngle = goal.lidAngle;
+    }
+    frameCamera();
+    renderer.render(scene, cam);
+  }
+
+  function hitTest(clientX, clientY) {
+    if (window.innerWidth < 960) return null;
+    pointer.x = (clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(pointer, cam);
+    const hits = raycaster.intersectObjects(pickTargets, false);
+    return hits.length ? hits[0].object.userData.hitTag : null;
+  }
+
+  if (!REDUCED) {
+    window.addEventListener('pointermove', (e) => {
+      ptx = (e.clientX / window.innerWidth - 0.5) * 2;
+      pty = (e.clientY / window.innerHeight - 0.5) * 2;
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const overInteractive = el && el.closest('a,button,input,textarea,label,.scene-hud');
+      if (overInteractive) {
+        document.body.classList.remove('scene-hover');
+      } else {
+        document.body.classList.toggle('scene-hover', !!hitTest(e.clientX, e.clientY));
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target && e.target.closest('a,button,input,textarea,label,.scene-hud')) return;
+      const tag = hitTest(e.clientX, e.clientY);
+      if (!tag) return;
+      if (tag === 'mateo') wavePulse = 2.4;
+      if (tag === 'cat') catBounce = 1.6;
+      if (tag === 'mate') steamBoost = 2.6;
+      if (!tipHidden && tipEl) {
+        tipHidden = true;
+        tipEl.style.opacity = '0';
+      }
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    sampleScroll();
+    if (REDUCED) {
+      cur.p.copy(goal.p);
+      cur.t.copy(goal.t);
+      cur.shift = goal.shift;
+      cur.W = goal.W;
+      cur.H = goal.H;
+      cur.termoTilt = goal.termoTilt;
+      cur.lidAngle = goal.lidAngle;
+      termo.rotation.z = cur.termoTilt;
+      notebook.hinge.rotation.x = cur.lidAngle;
+      frameCamera();
+      renderer.render(scene, cam);
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', resize, { passive: true });
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    canvas.hidden = true;
+    if (fallback) fallback.hidden = false;
+  });
+
+  canvas.hidden = false;
+  if (fallback) fallback.hidden = true;
+  resize();
+  syncUI();
+
+  let lastNow = performance.now();
+  function animate(now) {
+    const dt = Math.min(0.05, (now - lastNow) / 1000);
+    lastNow = now;
+    if (document.hidden) { requestAnimationFrame(animate); return; }
+
+    const damp = 1 - Math.exp(-5.8 * dt);
+    cur.p.lerp(goal.p, damp);
+    cur.t.lerp(goal.t, damp);
+    cur.shift = lerp(cur.shift, goal.shift, damp);
+    cur.W = lerp(cur.W, goal.W, damp);
+    cur.H = lerp(cur.H, goal.H, damp);
+    cur.termoTilt = lerp(cur.termoTilt, goal.termoTilt, damp);
+    cur.lidAngle = lerp(cur.lidAngle, goal.lidAngle, damp);
+
+    frameCamera();
+
+    yaw += (ptx * 0.10 - yaw) * (1 - Math.exp(-4.5 * dt));
+    pitch += (pty * 0.028 - pitch) * (1 - Math.exp(-4.5 * dt));
+    root.rotation.y = yaw;
+    root.rotation.x = pitch;
+
+    if (wavePulse > 0) wavePulse = Math.max(0, wavePulse - dt);
+    if (catBounce > 0) catBounce = Math.max(0, catBounce - dt);
+    if (steamBoost > 0) steamBoost = Math.max(0, steamBoost - dt);
+
+    const t = now * 0.001;
+
+    mateo.torso.position.y = 24 * 0.028 + Math.sin(t * 2.0) * 0.007;
+    const isProjects = Math.max(0, 1 - Math.abs(scrollProgress - 1));
+    const isAbout = Math.max(0, 1 - Math.abs(scrollProgress - 2));
+    const isContact = Math.max(0, 1 - Math.abs(scrollProgress - 4));
+    const waveAmt = Math.min(1, (wavePulse > 0 ? Math.sin(Math.min(1, wavePulse) * Math.PI * 0.5) : 0) + isContact * 0.9);
+
+    const targetHeadY = ptx * 0.22 + isProjects * 0.24 - isAbout * 0.20;
+    const targetHeadX = pty * 0.09 + isProjects * 0.14 + Math.sin(t * 1.3) * 0.022;
+    mateo.head.rotation.y = lerp(mateo.head.rotation.y, targetHeadY, damp);
+    mateo.head.rotation.x = lerp(mateo.head.rotation.x, targetHeadX, damp);
+
+    // TWO-JOINT ARM CHOREOGRAPHY:
+    // Resting: upper arm slopes forward & forearm + hand rest visibly ON TOP of the wooden desk!
+    // Waving: upper arm lifts gently out-and-up clear of the mate, elbow bends UPWARD beside Mateo's head waving naturally!
+    const restRShX = -0.58 - isAbout * 0.06;
+    const restRShZ = -0.14;
+    const restRElX = -1.16 + isProjects * (Math.sin(t * 9.5) * 0.04);
+    const restRElZ = 0.22;
+
+    const waveRShX = -0.24;
+    const waveRShZ = -1.92;
+    const waveRElX = -0.10;
+    const waveRElZ = -1.24 + Math.sin(t * 7.2) * 0.26;
+
+    mateo.armR.shoulder.rotation.x = lerp(mateo.armR.shoulder.rotation.x, lerp(restRShX, waveRShX, waveAmt), damp * 1.6);
+    mateo.armR.shoulder.rotation.z = lerp(mateo.armR.shoulder.rotation.z, lerp(restRShZ, waveRShZ, waveAmt), damp * 1.6);
+    mateo.armR.elbow.rotation.x = lerp(mateo.armR.elbow.rotation.x, lerp(restRElX, waveRElX, waveAmt), damp * 1.7);
+    mateo.armR.elbow.rotation.z = lerp(mateo.armR.elbow.rotation.z, lerp(restRElZ, waveRElZ, waveAmt), damp * 1.7);
+
+    // Left arm (viewer's right): rests cleanly above tabletop / laptop keyboard
+    const leftShX = -0.58;
+    const leftShZ = 0.14;
+    const leftElX = -1.16 + Math.sin(t * 10.5 + 1.2) * 0.045 * isProjects;
+    const leftElZ = -0.20;
+    mateo.armL.shoulder.rotation.x = lerp(mateo.armL.shoulder.rotation.x, leftShX, damp * 1.4);
+    mateo.armL.shoulder.rotation.z = lerp(mateo.armL.shoulder.rotation.z, leftShZ, damp * 1.4);
+    mateo.armL.elbow.rotation.x = lerp(mateo.armL.elbow.rotation.x, leftElX, damp * 1.5);
+    mateo.armL.elbow.rotation.z = lerp(mateo.armL.elbow.rotation.z, leftElZ, damp * 1.5);
+
+    notebook.hinge.rotation.x = cur.lidAngle;
+    const extraTilt = steamBoost > 0 ? -Math.sin(Math.min(1, steamBoost) * Math.PI) * 0.20 : 0;
+    termo.rotation.z = cur.termoTilt + extraTilt;
+    termo.position.y = steamBoost > 0 ? Math.sin(Math.min(1, steamBoost) * Math.PI) * 0.06 : 0;
+
+    const tailSpeed = catBounce > 0 ? 7.5 : 1.7;
+    const tailAmp = catBounce > 0 ? 0.22 : 0.10;
+    cat.tail.rotation.y = Math.sin(t * tailSpeed) * tailAmp;
+    cat.group.scale.y = 1 + Math.sin(t * 2.4) * 0.014;
+    cat.group.position.y = catBounce > 0 ? Math.abs(Math.sin(catBounce * Math.PI * 2)) * 0.075 : 0;
+
+    const steamEnergy = 1 + (steamBoost > 0 ? 0.85 : 0) + isAbout * 0.35;
+    steam.forEach((m, n) => {
+      const q = (now * 0.00028 * steamEnergy + n / steam.length) % 1;
+      m.position.set(
+        -0.76 + Math.sin(q * 6.2 + n * 1.9) * 0.025,
+        0.34 + q * 0.30,
+        0.20 + Math.cos(q * 5.0 + n) * 0.020
+      );
+      m.material.opacity = Math.sin(Math.PI * q) * Math.min(0.82, 0.50 * steamEnergy);
+      m.scale.setScalar((1 - q * 0.35) * (steamBoost > 0 ? 1.25 : 1));
+    });
+
+    renderer.render(scene, cam);
+    requestAnimationFrame(animate);
+  }
+
+  if (!REDUCED) {
+    requestAnimationFrame(animate);
+  } else {
+    mateo.armR.shoulder.rotation.set(-0.58, 0, -0.14);
+    mateo.armR.elbow.rotation.set(-1.16, 0, 0.22);
+    mateo.armL.shoulder.rotation.set(-0.58, 0, 0.14);
+    mateo.armL.elbow.rotation.set(-1.16, 0, -0.20);
+    renderer.render(scene, cam);
+  }
+
+  const hudEl = document.getElementById('scene-hud');
+  const footEl = document.querySelector('footer.foot');
+  if (hudEl && footEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => {
+      hudEl.classList.toggle('hud-hidden', es[0].isIntersecting);
+    }, { threshold: 0.05 }).observe(footEl);
+  }
+
+  window.__rincon = {
+    chapters: CHAPTERS,
+    jumpTo: (i) => {
+      const el = sections[i];
+      if (el) el.scrollIntoView({ behavior: 'auto' });
+    }
+  };
+})();
+</script>
+</body>
+</html>

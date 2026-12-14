@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-en="Home — Pixel notebook · Mateo Serafini">Home — Cuaderno pixel · Mateo Serafini</title><style>:root{--crema:#F3EDE2;--papel:#FBF8F2;--ink:#22231F;--muted:#4F5049;--verde:#3F6B35;--bosque:#2E4A2B;--line:#D5CBB8;--naranja:#E8743B;--amarillo:#F2C14E;--rosa:#E86A92;--teal:#3BA99C;--azul:#6C8EE8;--err:#A12118;--ease:cubic-bezier(.16,1,.3,1);--display:"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--hdr:64px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 16px);scrollbar-color:var(--verde) var(--crema)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--crema);color:var(--ink);font:400 1.0625rem/1.6 var(--body);caret-color:var(--verde)}
+::selection{background:var(--amarillo);color:var(--ink)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-weight:800;letter-spacing:-.035em;line-height:.95}
+h2{font-weight:800;font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.03em;line-height:1.05}
+h3{font-weight:700;letter-spacing:-.01em;line-height:1.2}
+p{margin:0;max-width:68ch}
+a{color:var(--bosque);text-underline-offset:.2em;text-decoration-thickness:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--bosque);outline-offset:3px;border-radius:2px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:var(--papel);border:1px solid var(--line);padding:0 5px}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--papel);color:var(--ink);border:2px solid var(--ink);padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+.iso{width:28px;height:28px;display:block}
+.px{width:20px;height:auto;flex:none;display:block}
+.top{height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:clamp(14px,3vw,40px)}
+.brand{color:var(--bosque);display:grid;place-items:center;width:44px;height:44px;margin-left:-8px}
+.brand:hover{color:var(--ink)}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px;min-height:44px;display:grid;align-items:center}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.lang{display:flex;border:2px solid var(--ink)}
+.lang button{font:700 .875rem var(--body);min-width:44px;min-height:40px;padding:0 10px;border:0;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.lang button:hover{background:var(--line)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--papel)}
+@media (max-width:520px){.top{gap:6px}.top nav{gap:0}.top nav a{padding:10px 6px;font-size:.875rem}.lang button{min-width:36px;padding:0 6px}.iso{width:24px;height:24px}.brand{width:36px;margin-left:-4px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:700 1rem var(--body);text-decoration:none;border:2px solid var(--bosque);background:var(--bosque);color:var(--papel);cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--papel)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--papel)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.social{display:flex;flex-wrap:wrap;gap:4px 20px}
+.slink{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;color:var(--ink);text-decoration-thickness:2px}
+.slink:hover{color:var(--bosque)}
+.pxrule{height:8px;--c:var(--verde);background:repeating-linear-gradient(90deg,var(--c) 0 8px,transparent 8px 16px) top/100% 4px no-repeat,repeating-linear-gradient(90deg,transparent 0 8px,var(--c) 8px 16px) bottom/100% 4px no-repeat}
+.stage{position:relative;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%}
+.stage canvas[hidden]{display:none}
+.stage .fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--verde)}
+.stage .fallback[hidden]{display:none}
+.fb-iso{width:min(60%,320px);height:auto}
+.views{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);background:var(--papel);width:max-content;max-width:100%}
+.views button{font:700 .875rem var(--body);min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.views button+button{border-left:2px solid var(--ink)}
+.views button:hover{background:var(--line)}
+.views button[aria-pressed="true"]{background:var(--bosque);color:var(--papel)}
+.pill{display:inline-block;vertical-align:middle;font:700 .75rem var(--body);letter-spacing:.02em;background:var(--amarillo);color:var(--ink);padding:3px 9px;margin-left:8px;position:relative;top:-.15em}
+.lead{font-size:1.1875rem;line-height:1.5;margin-top:14px}
+.facts{margin:22px 0 0}
+.facts>div{display:grid;grid-template-columns:9.5rem 1fr;gap:4px 20px;padding:11px 0;border-top:1px solid var(--line)}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:14px}
+.lnk{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:560px){.facts>div{grid-template-columns:1fr}}
+.stack .sg{display:grid;grid-template-columns:12rem 1fr;gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.sg h3{font-size:1.0625rem;display:flex;align-items:flex-start;gap:10px}
+.sq{width:12px;height:12px;flex:none;margin-top:.3em}
+@media (max-width:560px){.stack .sg{grid-template-columns:1fr}}
+.intro{font-size:1.1875rem;line-height:1.5;margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:36px}
+.tl h3{font-size:1.5rem;letter-spacing:-.02em}
+.tl .org{font-weight:600;color:var(--muted);margin:4px 0 10px}
+.form{display:grid;gap:18px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700}
+.field input,.field textarea{font:inherit;color:var(--ink);background:var(--papel);border:2px solid var(--ink);border-radius:0;padding:12px 14px;min-height:48px;width:100%;caret-color:var(--bosque)}
+.field textarea{min-height:140px;resize:vertical}
+.field [aria-invalid="true"]{border-color:var(--err)}
+.err{color:var(--err);font-weight:600;font-size:.95rem}
+.err[hidden]{display:none}
+.form .btn{justify-self:start}
+.status{font-weight:600;color:var(--bosque)}
+.status[data-state="error"]{color:var(--err)}
+.status:not(:empty){border:2px solid currentColor;background:var(--papel);padding:12px 14px}
+.clinks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:2px}
+.foot{padding:28px clamp(20px,4vw,48px);border-top:2px solid var(--ink)}
+.sig{display:inline-flex;align-items:center;gap:12px;font-weight:600;color:var(--ink);min-height:44px}
+.sig .iso{color:var(--bosque);width:24px;height:24px}
+.sig:hover{color:var(--bosque)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+body{background:var(--papel)}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
+.top{max-width:1160px;margin-inline:auto;padding-inline:clamp(14px,4vw,48px)}
+.mast{padding-top:clamp(24px,5vw,64px)}
+.mast-name{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.mast h1{font-size:clamp(3.25rem,10.5vw,6rem)}
+.mast h1 span{display:block}
+.iso-xl{width:clamp(72px,13vw,144px);height:auto;color:var(--verde);flex:none;display:block;margin-bottom:.4rem}
+.role{font:800 clamp(1.4rem,2.6vw,2rem)/1.1 var(--display);letter-spacing:-.02em;color:var(--verde);margin-top:20px}
+.mast .pxrule{margin-top:clamp(24px,4vw,44px)}
+.mast-row{padding-bottom:clamp(32px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:start;padding-top:clamp(28px,4vw,48px)}
+.vp{font:600 clamp(1.375rem,2.7vw,2.125rem)/1.22 var(--display);letter-spacing:-.02em;max-width:26ch;margin-bottom:28px}
+.win{border:2px solid var(--ink);background:var(--crema)}
+.win-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid var(--ink);background:var(--papel);font-weight:700;font-size:.875rem}
+.win-bar i{width:10px;height:10px;background:var(--ink);display:block}
+.win-bar i:nth-child(2){background:var(--amarillo)}
+.win-bar i:nth-child(3){background:var(--teal)}
+.win-bar span{margin-left:6px}
+.win .stage{aspect-ratio:4/3;width:100%}
+.win .views{border:0;border-top:2px solid var(--ink);width:100%;padding:6px;gap:6px}
+.win .views button{flex:1;min-height:44px;border:2px solid var(--ink)}.win .views button+button{border-left:2px solid var(--ink)}
+.sec{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.sec>h2{font-size:clamp(1.75rem,3vw,2.25rem)}
+
+.sec>h2{position:sticky;top:12px;align-self:start}
+.proj{padding-bottom:48px}
+.proj+.proj{padding-top:44px;border-top:1px solid var(--ink)}
+.proj h3{font-size:clamp(2rem,4.8vw,3.5rem);letter-spacing:-.03em;font-weight:800;line-height:1}
+.proj-main h3{font-size:clamp(2.5rem,6.4vw,4.5rem)}
+.proj .pill{top:-.3em}
+.stack{margin-top:28px}
+.contact-in{display:grid;gap:36px}
+.contact-in>div>p{margin-bottom:6px}
+.foot{max-width:1160px;margin-inline:auto;border-top:0;padding-inline:clamp(20px,4vw,48px)}
+.foot-rule{margin-bottom:12px}
+@media (max-width:860px){
+ .mast-row{grid-template-columns:1fr}
+ .sec{grid-template-columns:1fr;gap:20px}
+ .sec>h2{position:static}
+}
+</style></head>
+<body>
+<a class="skip" href="#proyectos" data-en="Skip to content">Saltar al contenido</a>
+<header class="top "><a class="brand" href="#inicio" aria-label="Mateo Serafini, inicio" data-en-label="Mateo Serafini, home"><svg class="iso" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="13" y="1" width="3" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="1" y="8" width="11" height="1"/><rect x="2" y="9" width="9" height="1"/><rect x="1" y="10" width="11" height="1"/><rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="8" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="4" y="12" width="7" height="1"/><rect x="3" y="13" width="7" height="1"/><rect x="3" y="14" width="7" height="1"/><rect x="4" y="15" width="5" height="1"/></svg></a><nav aria-label="Principal" data-en-label="Main"><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#sobre" data-en="About">Sobre mí</a><a href="#contacto" data-en="Contact">Contacto</a></nav><div class="lang" role="group" aria-label="Idioma" data-en-label="Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></header>
+<main>
+<section class="wrap mast" id="inicio" aria-labelledby="h1"><div class="mast-name"><h1 id="h1"><span>Mateo</span><span>Serafini</span></h1><svg class="iso-xl" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="13" y="1" width="3" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="1" y="8" width="11" height="1"/><rect x="2" y="9" width="9" height="1"/><rect x="1" y="10" width="11" height="1"/><rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="8" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="4" y="12" width="7" height="1"/><rect x="3" y="13" width="7" height="1"/><rect x="3" y="14" width="7" height="1"/><rect x="4" y="15" width="5" height="1"/></svg></div><p class="role">Product Engineer</p><div class="pxrule" aria-hidden="true"></div><div class="mast-row"><div><p class="vp" data-en="I design, build, and ship full-stack web applications end to end — combining software engineering, product thinking, and AI-assisted workflows.">Diseño, construyo y llevo a producción aplicaciones web completas — combinando ingeniería de software, criterio de producto y flujos de trabajo con IA.</p><div class="ctas"><a class="btn" href="#proyectos" data-en="View projects">Ver proyectos</a><a class="btn alt" href="#contacto" data-en="Get in touch">Contactame</a><span class="social"><a class="slink" href="https://github.com/Mateoserafini"><svg class="px" viewBox="0 0 12 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="1" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="1" y="2" width="10" height="1"/><rect x="0" y="3" width="12" height="1"/><rect x="0" y="4" width="3" height="1"/><rect x="4" y="4" width="4" height="1"/><rect x="9" y="4" width="3" height="1"/><rect x="0" y="5" width="12" height="1"/><rect x="0" y="6" width="12" height="1"/><rect x="1" y="7" width="10" height="1"/><rect x="2" y="8" width="8" height="1"/><rect x="3" y="9" width="6" height="1"/><rect x="4" y="10" width="4" height="1"/></svg><span>GitHub</span></a><a class="slink" href="https://www.linkedin.com/in/mateo-serafini/"><svg class="px" viewBox="0 0 12 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="2" height="1"/><rect x="1" y="1" width="2" height="1"/><rect x="1" y="4" width="2" height="1"/><rect x="5" y="4" width="7" height="1"/><rect x="1" y="5" width="2" height="1"/><rect x="5" y="5" width="7" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="5" y="6" width="2" height="1"/><rect x="10" y="6" width="2" height="1"/><rect x="1" y="7" width="2" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="10" y="7" width="2" height="1"/><rect x="1" y="8" width="2" height="1"/><rect x="5" y="8" width="2" height="1"/><rect x="10" y="8" width="2" height="1"/><rect x="1" y="9" width="2" height="1"/><rect x="5" y="9" width="2" height="1"/><rect x="10" y="9" width="2" height="1"/><rect x="1" y="10" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="10" y="10" width="2" height="1"/></svg><span>LinkedIn</span></a></span></div></div><div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span data-en="Mateo's desk">El escritorio de Mateo</span></div><div class="stage" data-stage="main"  role="img" aria-label="Diorama voxel del escritorio de Mateo: un mate, un termo, una notebook con código y un gato gris" data-en-label="Voxel diorama of Mateo's desk: a mate, a thermos, a laptop with code and a grey cat"><canvas hidden></canvas><div class="fallback"><svg class="fb-iso" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="13" y="1" width="3" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="1" y="8" width="11" height="1"/><rect x="2" y="9" width="9" height="1"/><rect x="1" y="10" width="11" height="1"/><rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="8" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="4" y="12" width="7" height="1"/><rect x="3" y="13" width="7" height="1"/><rect x="3" y="14" width="7" height="1"/><rect x="4" y="15" width="5" height="1"/></svg></div></div><div class="views" role="group" aria-label="Vista del diorama" data-en-label="Diorama view"><button type="button" data-set-view="overview" data-stage="main" aria-pressed="true" data-en="Desk">Escritorio</button><button type="button" data-set-view="notebook" data-stage="main" aria-pressed="false">Notebook</button><button type="button" data-set-view="mate" data-stage="main" aria-pressed="false">Mate</button><button type="button" data-set-view="cat" data-stage="main" aria-pressed="false" data-en="Cat">Gato</button></div></div></div></section>
+<div class="wrap">
+<div class="pxrule" aria-hidden="true"></div><section class="sec" id="proyectos" aria-labelledby="h-proy"><h2 id="h-proy" data-en="Projects">Proyectos</h2><div><article class="proj proj-main" id="modular-hub"><h3>Modular Hub <span class="pill" data-en="Featured">Destacado</span></h3><p class="lead" data-en="Multi-user PWA with an expense manager (USD rate and card taxes), a habit tracker and calculators: splitting expenses and how to pay.">PWA multiusuario con gestor de gastos (dólar e impuestos de tarjeta), habit tracker y calculadoras: dividir gastos y cómo pagar.</p><dl class="facts"><div><dt data-en="Architecture">Arquitectura</dt><dd data-en="pnpm monorepo with &lt;code&gt;@hub/shared&lt;/code&gt; (Zod + arithmetic).">Monorepo pnpm con <code>@hub/shared</code> (Zod + aritmética).</dd></div><div><dt data-en="Stack">Stack</dt><dd data-en="React 19, TypeScript, Tailwind 4 and Vite on the front end; Express 5, PostgreSQL and Drizzle on the back end.">React 19, TypeScript, Tailwind 4 y Vite en el front; Express 5, PostgreSQL y Drizzle en el back.</dd></div><div><dt data-en="Auth">Acceso</dt><dd data-en="JWT, Google OAuth and email verification (Resend).">JWT, Google OAuth y verificación por email (Resend).</dd></div><div><dt data-en="Quality and deploy">Calidad y deploy</dt><dd data-en="Vitest, Supertest and Playwright; CI on GitHub Actions; deployed on Vercel.">Vitest, Supertest y Playwright; CI en GitHub Actions; deploy en Vercel.</dd></div></dl><p class="links"><a class="lnk" href="https://modular-hub.matuserafini.com"><span data-en="View live demo">Ver demo en vivo</span></a><a class="lnk" href="https://github.com/Mateoserafini/utilities-modular-hub"><span data-en="View the code">Ver el código</span></a></p></article><article class="proj" id="cumpa"><h3>Cumpa</h3><p class="lead" data-en="Adoption, foster care and photo follow-up after adoption for 6 months. UTN final project, built with Gonzalo Vega.">Adopción, tránsito y seguimiento fotográfico post-adopción durante 6 meses. TFI de la UTN, en equipo con Gonzalo Vega.</p><dl class="facts"><div><dt data-en="Role">Rol</dt><dd data-en="Main role on the front end and integration.">Rol principal en frontend e integración.</dd></div><div><dt data-en="Includes">Incluye</dt><dd data-en="Institutional account validation, notifications and cron jobs.">Validación de cuentas institucionales, notificaciones y cron jobs.</dd></div><div><dt data-en="Data">Datos</dt><dd data-en="Prisma + PostgreSQL (Neon).">Prisma + PostgreSQL (Neon).</dd></div><div><dt data-en="Quality and docs">Calidad y docs</dt><dd data-en="Technical documentation and 340 tests (30 files).">Documentación técnica y 340 tests (30 archivos).</dd></div></dl><p class="links"><a class="lnk" href="https://cumpa.vercel.app/"><span data-en="View site">Ver sitio</span></a><a class="lnk" href="https://github.com/Mateoserafini/cumpa"><span data-en="View the code">Ver el código</span></a><a class="lnk" href="https://youtu.be/pB1uiBZF01Y"><span data-en="Watch video demo">Ver demo en video</span></a></p></article></div></section>
+<div class="pxrule" aria-hidden="true"></div><section class="sec" id="sobre" aria-labelledby="h-sobre"><h2 id="h-sobre" data-en="About me">Sobre mí</h2><div><p class="intro" data-en="I am Mateo and I live in Córdoba, Argentina. I care about product and AI: I like taking an idea all the way to production, from the database to the interface.">Soy Mateo y vivo en Córdoba, Argentina. Me interesan el producto y la IA: me gusta tomar una idea y llevarla a producción, de la base de datos a la interfaz.</p><p data-en="I am finishing the Higher Technician degree in Programming at UTN and I work with AI-assisted workflows. The mate is not decoration: it is a real habit.">Estoy cerrando el Técnico Superior en Programación en la UTN y trabajo con flujos asistidos por IA. El mate no es decoración: es un hábito real.</p><div class="stack"><div class="sg"><h3><span class="sq" style="background:#E8743B" aria-hidden="true"></span><span data-en="Frontend">Frontend</span></h3><p data-en="TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.">TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.</p></div><div class="sg"><h3><span class="sq" style="background:#F2C14E" aria-hidden="true"></span><span data-en="Backend and data">Backend y datos</span></h3><p data-en="Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon / Docker), Drizzle, Prisma, Zod, SQL.">Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon / Docker), Drizzle, Prisma, Zod, SQL.</p></div><div class="sg"><h3><span class="sq" style="background:#E86A92" aria-hidden="true"></span><span data-en="Auth, integrations and AI">Auth, integraciones e IA</span></h3><p data-en="JWT (access + httpOnly refresh), Google OAuth, Gemini API, Resend, Cloudinary.">JWT (access + refresh httpOnly), Google OAuth, Gemini API, Resend, Cloudinary.</p></div><div class="sg"><h3><span class="sq" style="background:#3BA99C" aria-hidden="true"></span><span data-en="Quality and deploy">Calidad y deploy</span></h3><p data-en="Vitest, Supertest, Testing Library, Playwright, GitHub Actions, pnpm workspaces, Vercel, Docker, Git/GitHub.">Vitest, Supertest, Testing Library, Playwright, GitHub Actions, pnpm workspaces, Vercel, Docker, Git/GitHub.</p></div><div class="sg"><h3><span class="sq" style="background:#6C8EE8" aria-hidden="true"></span><span data-en="Languages">Idiomas</span></h3><p data-en="Spanish (native), English (intermediate).">Español (nativo), inglés (intermedio).</p></div></div></div></section>
+<div class="pxrule" aria-hidden="true"></div><section class="sec" id="trayectoria" aria-labelledby="h-tray"><h2 id="h-tray" data-en="Background">Trayectoria</h2><ol class="tl"><li><h3 data-en="Higher Technician in Programming">Técnico Superior en Programación</h3><p class="org" data-en="UTN · Córdoba">UTN · Córdoba</p><p data-en="Coursework completed. Final exam pending, scheduled for March.">Cursada finalizada. En instancia de examen final: se rinde en marzo.</p></li><li><h3 data-en="Technician in Programming">Técnico en Programación</h3><p class="org" data-en="Instituto Técnico La Falda · 2016–2022">Instituto Técnico La Falda · 2016–2022</p><p data-en="Teaching assistant in 2022: Programming 1 and 2, Databases 1 and Applied Computing (2 months). Technical communication and teamwork.">Profesor Ayudante de Cátedra en 2022: Programación 1 y 2, Base de Datos 1 e Informática Aplicada (2 meses). Comunicación técnica y trabajo en equipo.</p></li></ol></section>
+<div class="pxrule" aria-hidden="true"></div><section class="sec" id="contacto" aria-labelledby="h-cont"><h2 id="h-cont" data-en="Contact">Contacto</h2><div class="contact-in"><div><p data-en="Tell me what you are building or what you need. You can also write to me directly.">Contame qué estás armando o qué necesitás. También podés escribirme directo.</p><ul class="clinks"><li><a class="slink" href="mailto:matuserafini@gmail.com"><svg class="px" viewBox="0 0 12 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="0" y="0" width="12" height="1"/><rect x="0" y="1" width="2" height="1"/><rect x="10" y="1" width="2" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="5" y="5" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="0" y="7" width="12" height="1"/></svg><span>matuserafini@gmail.com</span></a></li><li><a class="slink" href="https://www.linkedin.com/in/mateo-serafini/"><svg class="px" viewBox="0 0 12 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="2" height="1"/><rect x="1" y="1" width="2" height="1"/><rect x="1" y="4" width="2" height="1"/><rect x="5" y="4" width="7" height="1"/><rect x="1" y="5" width="2" height="1"/><rect x="5" y="5" width="7" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="5" y="6" width="2" height="1"/><rect x="10" y="6" width="2" height="1"/><rect x="1" y="7" width="2" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="10" y="7" width="2" height="1"/><rect x="1" y="8" width="2" height="1"/><rect x="5" y="8" width="2" height="1"/><rect x="10" y="8" width="2" height="1"/><rect x="1" y="9" width="2" height="1"/><rect x="5" y="9" width="2" height="1"/><rect x="10" y="9" width="2" height="1"/><rect x="1" y="10" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="10" y="10" width="2" height="1"/></svg><span>linkedin.com/in/mateo-serafini</span></a></li><li><a class="slink" href="https://github.com/Mateoserafini"><svg class="px" viewBox="0 0 12 11" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="1" y="1" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="1" y="2" width="10" height="1"/><rect x="0" y="3" width="12" height="1"/><rect x="0" y="4" width="3" height="1"/><rect x="4" y="4" width="4" height="1"/><rect x="9" y="4" width="3" height="1"/><rect x="0" y="5" width="12" height="1"/><rect x="0" y="6" width="12" height="1"/><rect x="1" y="7" width="10" height="1"/><rect x="2" y="8" width="8" height="1"/><rect x="3" y="9" width="6" height="1"/><rect x="4" y="10" width="4" height="1"/></svg><span>github.com/Mateoserafini</span></a></li></ul></div><form class="form" data-contact novalidate aria-label="Formulario de contacto" data-en-label="Contact form"><div class="field"><label for="c-name" data-en="Name">Nombre</label><input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err"><p class="err" id="c-name-err" hidden></p></div><div class="field"><label for="c-email" data-en="Email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err"><p class="err" id="c-email-err" hidden></p></div><div class="field"><label for="c-msg" data-en="Message">Mensaje</label><textarea id="c-msg" name="message" rows="5" required aria-describedby="c-msg-err"></textarea><p class="err" id="c-msg-err" hidden></p></div><button class="btn" type="submit"><span data-en="Send message">Enviar mensaje</span></button><p class="status" id="form-status" role="status"></p></form></div></section>
+</div>
+</main>
+<div class="wrap foot-rule"><div class="pxrule" aria-hidden="true"></div></div><footer class="foot"><a class="sig" href="https://matuserafini.com"><svg class="iso" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="13" y="1" width="3" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="1" y="8" width="11" height="1"/><rect x="2" y="9" width="9" height="1"/><rect x="1" y="10" width="11" height="1"/><rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="8" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="4" y="12" width="7" height="1"/><rect x="3" y="13" width="7" height="1"/><rect x="3" y="14" width="7" height="1"/><rect x="4" y="15" width="5" height="1"/></svg><span data-en="Made with mate and code by Mateo Serafini">Hecho con mate y código por Mateo Serafini</span></a></footer>
+<script>(function () {
+  var D = {
+    es: { name: 'Escribí tu nombre.', email: 'Escribí tu email.', emailBad: 'Ese email no parece válido. Revisá que tenga la forma nombre@dominio.com.', message: 'Escribí tu mensaje.', summary: 'Hay campos para corregir. Revisá los mensajes en rojo.', ok: 'Mockup: en el sitio real este formulario envía el mensaje con Resend.' },
+    en: { name: 'Enter your name.', email: 'Enter your email.', emailBad: 'That email does not look valid. Check it has the form name@domain.com.', message: 'Enter your message.', summary: 'Some fields need fixing. Check the messages in red.', ok: 'Mockup: on the real site this form sends the message with Resend.' }
+  };
+  var lang = 'es';
+  var form = document.querySelector('form[data-contact]');
+  var status = document.getElementById('form-status');
+
+  window.__views = {};
+  window.setStageView = function (id, name) {
+    window.__views[id] = name;
+    var d = window.dioramas && window.dioramas[id];
+    if (d) d.setView(name);
+  };
+
+  function msg(key) { return D[lang][key]; }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+      el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.es;
+    });
+    document.querySelectorAll('[data-en-label]').forEach(function (el) {
+      if (el.dataset.esLabel === undefined) el.dataset.esLabel = el.getAttribute('aria-label');
+      el.setAttribute('aria-label', l === 'en' ? el.dataset.enLabel : el.dataset.esLabel);
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
+    });
+    if (form) {
+      form.querySelectorAll('input,textarea').forEach(function (f) {
+        var err = document.getElementById(f.id + '-err');
+        if (f.dataset.errKey) err.textContent = msg(f.dataset.errKey);
+      });
+      if (status && status.dataset.key) status.textContent = msg(status.dataset.key);
+    }
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+
+  function check(f) {
+    var v = f.value.trim();
+    if (!v) return f.name;
+    if (f.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'emailBad';
+    return '';
+  }
+  function show(f) {
+    var key = check(f), err = document.getElementById(f.id + '-err');
+    f.dataset.errKey = key;
+    f.setAttribute('aria-invalid', key ? 'true' : 'false');
+    err.textContent = key ? msg(key) : '';
+    err.hidden = !key;
+    return !key;
+  }
+  function say(key, state) {
+    status.dataset.key = key;
+    status.dataset.state = state;
+    status.textContent = msg(key);
+  }
+
+  if (form) {
+    var fields = Array.prototype.slice.call(form.querySelectorAll('input,textarea'));
+    fields.forEach(function (f) {
+      f.addEventListener('input', function () { if (f.dataset.errKey) show(f); });
+      f.addEventListener('blur', function () { if (f.value || f.dataset.errKey) show(f); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = fields.filter(function (f) { return !show(f); });
+      if (bad.length) { say('summary', 'error'); bad[0].focus(); return; }
+      say('ok', 'ok');
+    });
+  }
+
+  document.querySelectorAll('[data-set-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      window.setStageView(b.dataset.stage || 'main', b.dataset.setView);
+      b.parentNode.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+})();</script><script src="./vendor/three.0.159.0.min.js"></script><script type="module">const THREE = window.THREE; if (!THREE) throw new Error('three.js unavailable');
+
+/* Diorama voxel: escritorio de Mateo. Todo procedural, InstancedMesh por objeto. */
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const hash = (x, y, z, s) => {
+  let n = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(z | 0, 1274126177) ^ Math.imul(s | 0, 2246822519);
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  n ^= n >>> 16;
+  return (n >>> 0) / 4294967296;
+};
+const tint = (hex, dl) => new THREE.Color(hex).offsetHSL(0, 0, dl);
+
+class Voxels {
+  constructor(s, seed) { this.s = s; this.seed = seed || 0; this.m = new Map(); }
+  set(i, j, k, c) { this.m.set(i + ',' + j + ',' + k, [i, j, k, c]); }
+  at(x, y, z, c) { this.set(Math.round(x / this.s), Math.floor(y / this.s + 1e-6), Math.round(z / this.s), c); }
+  fill(rx, ry, rz, fn) {
+    const s = this.s;
+    for (let i = -rx; i <= rx; i++) for (let j = 0; j <= ry; j++) for (let k = -rz; k <= rz; k++) {
+      const c = fn(i * s, (j + 0.5) * s, k * s, i, j, k);
+      if (c != null) this.set(i, j, k, c);
+    }
+    return this;
+  }
+  build() {
+    const s = this.s, m = this.m;
+    const has = (i, j, k) => m.has(i + ',' + j + ',' + k);
+    const vis = [...m.values()].filter(([i, j, k]) =>
+      !(has(i + 1, j, k) && has(i - 1, j, k) && has(i, j + 1, k) && has(i, j - 1, k) && has(i, j, k + 1) && has(i, j, k - 1)));
+    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0 }), vis.length);
+    const d = new THREE.Object3D(), col = new THREE.Color();
+    vis.forEach(([i, j, k, c], n) => {
+      d.position.set(i * s, (j + 0.5) * s, k * s);
+      d.updateMatrix();
+      mesh.setMatrixAt(n, d.matrix);
+      if (c && c.isColor) col.copy(c); else col.set(c);
+      col.offsetHSL(0, 0, (hash(i, j, k, this.seed) - 0.5) * 0.06);
+      mesh.setColorAt(n, col);
+    });
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+}
+
+function place(v, x, y, z, ry) {
+  const g = new THREE.Group();
+  g.add(v.build());
+  g.position.set(x, y, z);
+  g.rotation.y = ry || 0;
+  return g;
+}
+
+function buildDesk() {
+  const top = new Voxels(0.1, 1);
+  top.fill(14, 1, 8, (x, y, z, i, j, k) => {
+    if (k > 7) return null;
+    const r = k >> 1;
+    let dl = (hash(r, 0, 0, 5) - 0.5) * 0.16;
+    if (Math.abs((i + r * 7) % 11) === 0) dl -= 0.05;
+    if (j === 0) dl -= 0.05;
+    return tint(0xb98d5b, dl);
+  });
+  const base = new Voxels(0.1, 2);
+  base.fill(13, 1, 6, () => 0x7d5a38);
+  const g = new THREE.Group();
+  g.add(place(top, 0, -0.2, 0.05), place(base, 0, -0.4, 0.05));
+  return g;
+}
+
+function buildMate() {
+  const s = 0.045, v = new Voxels(s, 11);
+  const P = [[0, 0.24], [0.03, 0.24], [0.08, 0.2], [0.2, 0.3], [0.37, 0.36], [0.54, 0.34], [0.67, 0.27], [0.73, 0.21], [0.78, 0.25], [0.87, 0.27]];
+  const R = (y) => {
+    for (let n = 1; n < P.length; n++) if (y <= P[n][0]) { const a = P[n - 1], b = P[n]; return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]); }
+    return 0;
+  };
+  v.fill(9, 20, 9, (x, y, z) => {
+    const r = Math.hypot(x, z), Ry = R(y);
+    if (!Ry || r > Ry) return null;
+    if (y < 0.08) return 0xc9cdd2;
+    if (y >= 0.72) {
+      if (r > Ry - 1.1 * s) return 0xc9cdd2;
+      return y <= 0.8 ? 0x7a9a3c : null;
+    }
+    return 0x1f1e1d;
+  });
+  const a = [0.03, 0.76, 0.02], b = [0.3, 1.22, 0.06];
+  for (let t = 0; t <= 1; t += 0.01) v.at(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, 0xe4e7ea);
+  v.at(b[0] + s, b[1], b[2], 0xe4e7ea);
+  v.at(b[0] + 2 * s, b[1], b[2], 0xe4e7ea);
+  return place(v, -0.7, 0, 0.42, -0.4);
+}
+
+function buildTermo() {
+  const s = 0.05, v = new Voxels(s, 22);
+  const R = (y) => y <= 1.18 ? 0.26 : y <= 1.28 ? 0.26 - 0.06 * (y - 1.18) / 0.1 : y <= 1.46 ? 0.2 : 0;
+  const PATCHES = [
+    { th: -0.6, y: 0.58, a: 0.32, b: 0.13, c: 0xe8743b }, { th: 0.4, y: 0.82, a: 0.34, b: 0.13, c: 0xf2c14e },
+    { th: 0.08, y: 0.35, a: 0.3, b: 0.1, c: 0xe86a92 }, { th: 0.78, y: 0.42, a: 0.28, b: 0.1, c: 0x3ba99c },
+    { th: -0.85, y: 0.95, a: 0.26, b: 0.1, c: 0x6c8ee8 }
+  ];
+  v.fill(6, 30, 6, (x, y, z) => {
+    const r = Math.hypot(x, z), Ry = R(y);
+    if (!Ry || r > Ry) return null;
+    if (y < 0.12) return 0xd6dade;
+    if (y >= 1.18) return 0x4b5056;
+    if (r > Ry - 1.3 * s) {
+      const th = Math.atan2(x, z);
+      for (const p of PATCHES) { const q = (th - p.th) / p.a, w = (y - p.y) / p.b; if (q * q + w * w < 1) return p.c; }
+    }
+    return 0x808890;
+  });
+  const lip = 0x5d636a;
+  for (let x = 0.2; x <= 0.36; x += s) for (let z = -0.05; z <= 0.051; z += s) {
+    if (x <= 0.36) v.at(x, 1.325, z, lip);
+    if (x <= 0.31) v.at(x, 1.375, z, lip);
+    if (x <= 0.26) v.at(x, 1.425, z, lip);
+  }
+  for (let x = -0.1; x <= 0.1; x += s) for (let z = -0.1; z <= 0.1; z += s) if (Math.hypot(x, z) < 0.1) v.at(x, 1.475, z, lip);
+  for (let y = 0.45; y <= 1.0; y += s) for (let z = -0.05; z <= 0.051; z += s) v.at(-0.4, y, z, 0x4b5056);
+  for (let x = -0.4; x <= -0.2; x += s) for (let z = -0.05; z <= 0.051; z += s) { v.at(x, 0.45, z, 0x4b5056); v.at(x, 1.0, z, 0x4b5056); }
+  return place(v, -1.15, 0, -0.3, 0.3);
+}
+
+const LINES = (() => {
+  const P = 0xe86a92, G = 0xc9cdd2, Y = 0xf2c14e, N = 0x7fd06a;
+  const src = [
+    [0, [[3, P], [5, G], [2, Y]]], [1, [[4, N], [6, G]]], [2, [[3, Y], [3, G], [5, N]]], [2, [[6, G], [2, P]]],
+    [1, [[2, P], [7, N], [3, G]]], [0, [[3, P], [4, G]]], [1, [[8, N]]]
+  ];
+  return src.map(([ind, toks]) => {
+    const a = []; let c = 1 + ind * 2;
+    for (const [n, col] of toks) { for (let q = 0; q < n; q++) a[c + q] = col; c += n + 1; }
+    return a;
+  });
+})();
+
+function buildNotebook() {
+  const g = new THREE.Group();
+  const base = new Voxels(0.04, 33);
+  base.fill(11, 1, 7, (x, y, z, i, j, k) => {
+    if (k > 6) return null;
+    if (j === 0) return 0x3a3d42;
+    if (k === -7) return 0x2e3035;
+    if (k >= 3 && k <= 5 && Math.abs(i) <= 4) return 0x4a4e55;
+    if (k <= 1 && Math.abs(i % 2) === 0 && Math.abs(k % 2) === 1) return 0x23252a;
+    return 0x3a3d42;
+  });
+  g.add(place(base, 0, 0, -0.3, 0));
+  const lid = new Voxels(0.04, 34);
+  lid.fill(11, 15, 1, (x, y, z, i, j, k) => {
+    if (k < 0) return null;
+    if (k === 0) return 0x3a3d42;
+    if (Math.abs(i) === 11 || j <= 1 || j === 15) return 0x25272b;
+    const r = 14 - j;
+    if (r >= 0 && r % 2 === 0 && r / 2 < LINES.length) { const c = LINES[r / 2][i + 10]; if (c) return c; }
+    return 0x1e2a24;
+  });
+  const hinge = place(lid, 0, 0.08, -0.58, 0);
+  hinge.rotation.x = -0.262;
+  g.add(hinge);
+  return g;
+}
+
+function buildCat() {
+  const s = 0.035, v = new Voxels(s, 33);
+  const G = 0x8d8a86, D = 0x5d5a57, W = 0xf1eee8;
+  const E = (x, y, z, cx, cy, cz, rx, ry, rz) => { const a = (x - cx) / rx, b = (y - cy) / ry, c = (z - cz) / rz; return a * a + b * b + c * c; };
+  v.fill(14, 27, 14, (x, y, z, i, j, k) => {
+    const hd = E(x, y, z, 0, 0.62, 0.22, 0.21, 0.18, 0.17);
+    if (hd <= 1) {
+      const hx = x, hy = y - 0.62, hz = z - 0.22, ax = Math.abs(hx);
+      if (Math.sqrt(hd) > 0.78 && hz > 0.07) {
+        if (ax < 0.02 && hy > -0.05 && hy < -0.01) return 0xe86a92;
+        if (ax > 0.055 && ax < 0.125 && hy > 0.025 && hy < 0.09) return 0xb9c93a;
+        if (hy > -0.13 && hy < 0 && ax < 0.02 + (hy + 0.13) * 0.9) return W;
+      }
+      if (hy > 0.07 && Math.abs(i) % 3 === 0) return D;
+      if (ax > 0.14 && j % 3 === 0) return D;
+      return G;
+    }
+    if (E(x, y, z, 0.11, 0.2, 0.3, 0.065, 0.2, 0.08) <= 1 || E(x, y, z, -0.11, 0.2, 0.3, 0.065, 0.2, 0.08) <= 1) return W;
+    if (E(x, y, z, 0.1, 0.04, 0.37, 0.075, 0.05, 0.09) <= 1 || E(x, y, z, -0.1, 0.04, 0.37, 0.075, 0.05, 0.09) <= 1) return W;
+    const body = E(x, y, z, 0, 0.26, -0.02, 0.3, 0.26, 0.36) <= 1 || E(x, y, z, 0.22, 0.2, -0.1, 0.14, 0.2, 0.24) <= 1 || E(x, y, z, -0.22, 0.2, -0.1, 0.14, 0.2, 0.24) <= 1;
+    if (!body) return null;
+    if (z > 0.18 && Math.abs(x) < 0.17 && y < 0.5) return W;
+    if (z < 0.14 && (((k + (j >> 1)) % 4) + 4) % 4 === 0) return D;
+    return G;
+  });
+  const hw = [2, 2, 1, 1, 0], hdp = [1, 1, 1, 0, 0];
+  for (const sx of [-1, 1]) for (let l = 0; l < 5; l++) for (let a = -hw[l]; a <= hw[l]; a++) for (let b = -hdp[l]; b <= hdp[l]; b++) {
+    if (sx === 1 && ((l === 3 && a === 0) || l === 4)) continue; /* muesca en la oreja izquierda del gato */
+    v.set(sx * 4 + a, 20 + l, 6 + b, b === hdp[l] && Math.abs(a) < hw[l] && l < 3 ? 0xd99a9a : G);
+  }
+  const cat = new THREE.Group();
+  cat.add(v.build());
+  const tail = buildTail(s);
+  cat.add(tail.group);
+  cat.position.set(0.95, 0, 0.1);
+  cat.rotation.y = -0.25;
+  return { group: cat, tail: tail.group };
+}
+
+function buildTail(s) {
+  const t = new Voxels(s, 34), N = 120;
+  const a0 = 165 * Math.PI / 180, rad0 = 0.44;
+  const x0 = rad0 * Math.sin(a0), z0 = -0.02 + rad0 * Math.cos(a0);
+  for (let n = 0; n <= N; n++) {
+    const f = n / N, a = (165 - 130 * f) * Math.PI / 180, rad = 0.44 + 0.02 * Math.sin(f * 3);
+    const x = rad * Math.sin(a) - x0, z = -0.02 + rad * Math.cos(a) - z0, y = 0.05 + 0.1 * f * f;
+    const c = f > 0.93 ? 0x5d5a57 : (Math.floor(f * 14) % 2 ? 0x5d5a57 : 0x8d8a86);
+    const ci = Math.round(x / s), cj = Math.floor(y / s), ck = Math.round(z / s);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++)
+      if (dx * dx + dy * dy + dz * dz <= 1.5 && cj + dy >= 0) t.set(ci + dx, cj + dy, ck + dz, c);
+  }
+  return { group: place(t, x0, 0, z0, 0) };
+}
+
+const VIEWS = {
+  overview: { p: [0.5, 1.75, 4.0], t: [0, 0.6, -0.05], W: 3.4, H: 2.4 },
+  notebook: { p: [0.15, 0.9, 2.0], t: [0, 0.45, -0.3], W: 1.5, H: 1.0 },
+  mate: { p: [-0.2, 1.05, 2.35], t: [-0.7, 0.65, 0.42], W: 1.5, H: 1.4 },
+  cat: { p: [1.55, 0.85, 2.1], t: [0.95, 0.4, 0.1], W: 1.4, H: 1.1 }
+};
+
+function mount(stage) {
+  const canvas = stage.querySelector('canvas'), fb = stage.querySelector('.fallback');
+  const id = stage.dataset.stage || 'main';
+  const shiftAttr = parseFloat(stage.dataset.shift || '0') || 0;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch (e) { return null; }
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene(), root = new THREE.Group();
+  scene.add(root);
+  scene.add(new THREE.HemisphereLight(0xfff6e6, 0xc9b79a, 1.15));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.3);
+  sun.position.set(2.5, 4, 3);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 0.5, far: 12 });
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun);
+
+  const cat = buildCat();
+  root.add(buildDesk(), buildMate(), buildTermo(), buildNotebook(), cat.group);
+
+  const steam = [];
+  if (!REDUCED) for (let n = 0; n < 7; n++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.03), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }));
+    root.add(m);
+    steam.push(m);
+  }
+
+  const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  const first = VIEWS[(window.__views && window.__views[id]) || stage.dataset.view || 'overview'] || VIEWS.overview;
+  const cur = { p: new THREE.Vector3(...first.p), t: new THREE.Vector3(...first.t), W: first.W, H: first.H };
+  let tw = null, current = 'overview', w = 1, h = 1, visible = false, raf = 0, ptx = 0, yaw = 0;
+  const v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+
+  function frameCamera() {
+    const asp = cam.aspect, sh = asp > 1.3 ? shiftAttr : 0;
+    const d0 = v1.copy(cur.p).sub(cur.t).length();
+    const Weff = cur.W * (sh ? 0.5 / (0.5 - Math.abs(sh)) : 1);
+    const k = Math.max(1, Weff / (0.573 * asp * d0), cur.H / (0.573 * d0));
+    cam.position.copy(cur.t).addScaledVector(v2.copy(cur.p).sub(cur.t), k);
+    cam.lookAt(cur.t);
+    if (sh) cam.setViewOffset(w, h, -sh * w, 0, w, h); else cam.clearViewOffset();
+  }
+
+  function resize() {
+    w = Math.max(1, stage.clientWidth); h = Math.max(1, stage.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+    frameCamera();
+    kick();
+  }
+
+  function update(now) {
+    if (tw) {
+      const f = Math.min(1, (now - tw.t0) / 1100), e = 1 - Math.pow(1 - f, 4);
+      cur.p.lerpVectors(tw.fp, tw.tp, e);
+      cur.t.lerpVectors(tw.ft, tw.tt, e);
+      cur.W = tw.fW + (tw.tW - tw.fW) * e;
+      cur.H = tw.fH + (tw.tH - tw.fH) * e;
+      if (f >= 1) tw = null;
+      frameCamera();
+    }
+    if (REDUCED) return;
+    yaw += (ptx * 0.15 - yaw) * 0.06;
+    root.rotation.y = yaw;
+    cat.tail.rotation.y = Math.sin(now * 0.0016) * 0.1;
+    steam.forEach((m, n) => {
+      const q = (now * 0.00028 + n / steam.length) % 1;
+      m.position.set(-0.7 + Math.sin(q * 6 + n * 2) * 0.05, 0.92 + q * 0.55, 0.42 + Math.cos(q * 5 + n) * 0.04);
+      m.material.opacity = Math.sin(Math.PI * q) * 0.75;
+      m.scale.setScalar(1 - q * 0.4);
+    });
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    update(now);
+    renderer.render(scene, cam);
+    if (!REDUCED) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  function setView(name) {
+    const v = VIEWS[name];
+    if (!v) return;
+    current = name;
+    if (REDUCED) {
+      cur.p.set(...v.p); cur.t.set(...v.t); cur.W = v.W; cur.H = v.H;
+      frameCamera();
+    } else {
+      tw = { t0: performance.now(), fp: cur.p.clone(), ft: cur.t.clone(), fW: cur.W, fH: cur.H, tp: new THREE.Vector3(...v.p), tt: new THREE.Vector3(...v.t), tW: v.W, tH: v.H };
+    }
+    kick();
+  }
+
+  if (!REDUCED) window.addEventListener('pointermove', (e) => { ptx = (e.clientX / window.innerWidth - 0.5) * 2; }, { passive: true });
+  new ResizeObserver(resize).observe(stage);
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(stage);
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); canvas.hidden = true; if (fb) fb.hidden = false; });
+
+  canvas.hidden = false;
+  if (fb) fb.hidden = true;
+  resize();
+  const api = { setView, get view() { return current; } };
+  (window.dioramas = window.dioramas || {})[id] = api;
+  return api;
+}
+
+document.querySelectorAll('[data-stage]').forEach(mount);
+document.dispatchEvent(new CustomEvent('diorama-ready'));
+</script>
+</body></html>
