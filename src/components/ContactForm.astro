@@ -1,5 +1,6 @@
 ---
 import { dict, type Lang } from '../i18n/ui';
+import { LIMITS } from '../lib/contact/validate';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -8,19 +9,137 @@ const t = dict[lang];
 <form class="form" data-contact novalidate aria-label={t.contact.formLabel}>
   <div class="field">
     <label for="c-name">{t.contact.name}</label>
-    <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err" />
+    <input id="c-name" name="name" type="text" autocomplete="name" maxlength={LIMITS.name} required aria-describedby="c-name-err" />
     <p class="err" id="c-name-err" hidden></p>
   </div>
   <div class="field">
     <label for="c-email">{t.contact.email}</label>
-    <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err" />
+    <input id="c-email" name="email" type="email" autocomplete="email" maxlength={LIMITS.email} required aria-describedby="c-email-err" />
     <p class="err" id="c-email-err" hidden></p>
   </div>
   <div class="field">
     <label for="c-msg">{t.contact.message}</label>
-    <textarea id="c-msg" name="message" rows="4" required aria-describedby="c-msg-err"></textarea>
+    <textarea id="c-msg" name="message" rows="4" maxlength={LIMITS.message} required aria-describedby="c-msg-err"></textarea>
     <p class="err" id="c-msg-err" hidden></p>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for="c-website">Website</label>
+    <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
   <button class="btn" type="submit"><span>{t.contact.send}</span></button>
   <p class="status" id="form-status" role="status"></p>
 </form>
+
+<style>
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  import { messages, type MessageKey } from '../lib/contact/messages';
+
+  const form = document.querySelector<HTMLFormElement>('form[data-contact]');
+  const statusEl = document.getElementById('form-status');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'es');
+  const msg = (id: string) => messages[lang()][id as MessageKey] ?? '';
+
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  function check(f: Field): string {
+    const v = f.value.trim();
+    if (!v) return f.name;
+    if (f.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'emailBad';
+    return '';
+  }
+
+  function show(f: Field): boolean {
+    const problem = check(f);
+    const err = document.getElementById(f.id + '-err');
+    f.dataset.problem = problem;
+    f.setAttribute('aria-invalid', problem ? 'true' : 'false');
+    if (err) {
+      err.textContent = problem ? msg(problem) : '';
+      err.hidden = !problem;
+    }
+    return !problem;
+  }
+
+  function say(id: string, state: string) {
+    if (!statusEl) return;
+    statusEl.dataset.state = state;
+    statusEl.textContent = msg(id);
+  }
+
+  if (form && statusEl && button) {
+    const fields = Array.from(
+      form.querySelectorAll<Field>('input[name="name"],input[name="email"],textarea[name="message"]'),
+    );
+    fields.forEach((f) => {
+      f.addEventListener('input', () => {
+        if (f.dataset.problem) show(f);
+      });
+      f.addEventListener('blur', () => {
+        if (f.value || f.dataset.problem) show(f);
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.dataset.sending) return;
+      const bad = fields.filter((f) => !show(f));
+      if (bad.length) {
+        say('summary', 'error');
+        bad[0].focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      form.dataset.sending = '1';
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      say('sending', 'sending');
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            name: data.get('name'),
+            email: data.get('email'),
+            message: data.get('message'),
+            website: data.get('website'),
+            lang: lang(),
+          }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          form.reset();
+          fields.forEach((f) => {
+            delete f.dataset.problem;
+            f.removeAttribute('aria-invalid');
+          });
+          say('ok', 'ok');
+        } else if (res.status === 429) {
+          say('rateLimited', 'error');
+        } else if (res.status === 400 && Array.isArray(body.fields)) {
+          fields.filter((f) => body.fields.includes(f.name)).forEach((f) => show(f));
+          say('summary', 'error');
+        } else {
+          say('unavailable', 'error');
+        }
+      } catch {
+        say('unavailable', 'error');
+      } finally {
+        delete form.dataset.sending;
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>

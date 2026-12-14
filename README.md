@@ -19,8 +19,19 @@ pnpm test       # unit tests (Vitest)
 pnpm build      # production build
 ```
 
-Copy `.env.example` to `.env` and fill in the values to try the contact form locally.
-In production the same variables are set in the Vercel project settings.
+## Environment variables
+
+The contact form needs three server-only variables. In production set them in
+Vercel (Project Settings > Environment Variables); locally put them in a `.env` file,
+which is git-ignored.
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | API key from https://resend.com/api-keys (starts with `re_`). Never commit it. |
+| `CONTACT_TO_EMAIL` | Inbox that receives the messages, e.g. `matuserafini@gmail.com`. |
+| `CONTACT_FROM_EMAIL` | Sender, e.g. `Portafolio <contacto@matuserafini.com>`. The domain must be verified in Resend; `onboarding@resend.dev` works for testing but only delivers to the Resend account owner. |
+
+Without them the endpoint answers `503 not_configured` and the form suggests writing by email.
 
 ## Layout
 
