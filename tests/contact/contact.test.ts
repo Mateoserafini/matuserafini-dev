@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const sendMock = vi.hoisted(() => vi.fn());
 vi.mock('resend', () => ({
@@ -185,5 +185,94 @@ describe('POST /api/contact hardening', () => {
   it('caps the number of tracked clients', () => {
     for (let i = 0; i < RATE_LIMIT.maxKeys + 500; i++) consume(`k${i}`);
     expect(trackedKeys()).toBeLessThanOrEqual(RATE_LIMIT.maxKeys);
+  });
+});
+
+describe('client address fallback', () => {
+  function callWith(headers: Record<string, string>, clientAddress?: string) {
+    const request = new Request('http://localhost/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify(valid),
+    });
+    return POST({ request, clientAddress } as never) as Promise<Response>;
+  }
+  async function exhaust(headers: Record<string, string>, clientAddress?: string) {
+    for (let i = 0; i < RATE_LIMIT.max; i++) expect((await callWith(headers, clientAddress)).status).toBe(200);
+  }
+
+  it('clientAddress wins over headers', async () => {
+    await exhaust({ 'x-vercel-forwarded-for': '7.7.7.7' }, '5.5.5.5');
+    expect((await callWith({ 'x-vercel-forwarded-for': '8.8.8.8' }, '5.5.5.5')).status).toBe(429);
+    expect((await callWith({}, '6.6.6.6')).status).toBe(200);
+  });
+
+  it('uses the first x-vercel-forwarded-for value when there is no clientAddress', async () => {
+    await exhaust({ 'x-vercel-forwarded-for': ' 7.7.7.7 , 10.0.0.1', 'x-real-ip': '1.2.3.4' });
+    expect((await callWith({ 'x-vercel-forwarded-for': '7.7.7.7' })).status).toBe(429);
+    expect((await callWith({ 'x-vercel-forwarded-for': '7.7.7.8' })).status).toBe(200);
+  });
+
+  it('falls back to x-real-ip, ignoring x-forwarded-for', async () => {
+    await exhaust({ 'x-real-ip': '7.7.7.9', 'x-forwarded-for': '1.1.1.1' });
+    expect((await callWith({ 'x-real-ip': '7.7.7.9', 'x-forwarded-for': '2.2.2.2' })).status).toBe(429);
+    expect((await callWith({ 'x-real-ip': '7.7.7.10' })).status).toBe(200);
+  });
+
+  it('shares the unknown bucket when nothing identifies the client', async () => {
+    await exhaust({ 'x-forwarded-for': '1.1.1.1' });
+    expect((await callWith({ 'x-forwarded-for': '2.2.2.2' })).status).toBe(429);
+  });
+});
+
+describe('rate limit accounting', () => {
+  it('counts failed sends toward the limit', async () => {
+    sendMock.mockResolvedValue({ data: null, error: { message: 'boom' } });
+    for (let i = 0; i < RATE_LIMIT.max; i++) expect((await call(valid, '8.8.4.4')).status).toBe(500);
+    expect((await call(valid, '8.8.4.4')).status).toBe(429);
+  });
+
+  it('does not count requests rejected before the limiter (not configured)', async () => {
+    vi.stubEnv('RESEND_API_KEY', '');
+    for (let i = 0; i < RATE_LIMIT.max + 1; i++) expect((await call(valid, '8.8.4.5')).status).toBe(503);
+    vi.stubEnv('RESEND_API_KEY', 're_test');
+    expect((await call(valid, '8.8.4.5')).status).toBe(200);
+  });
+});
+
+describe('rate limiter pruning', () => {
+  it('runs the full prune at most once per minute but filters stale hits on read', () => {
+    const t = 5_000_000;
+    consume('b', t); // full prune runs here
+    // 'a' is already stale relative to t but is added with no prune pending
+    for (let i = 0; i < RATE_LIMIT.max; i++) consume('a', t - RATE_LIMIT.windowMs - 1);
+    consume('c', t + 1_000); // < 60 s since the last prune: stale 'a' stays tracked
+    expect(trackedKeys()).toBe(3);
+    expect(consume('a', t + 1_000)).toBe(true); // stale hits ignored on read
+    consume('d', t + 61_000); // a minute later the prune runs again
+    expect(trackedKeys()).toBe(4); // a, b, c, d are all within the window now
+    consume('e', t + RATE_LIMIT.windowMs + 120_000);
+    expect(trackedKeys()).toBe(1);
+  });
+});
+
+describe('send timeout', () => {
+  afterEach(() => vi.useRealTimers());
+
+  it('returns 500 send_failed when Resend hangs past 10 s', async () => {
+    vi.useFakeTimers();
+    sendMock.mockReturnValue(new Promise(() => {}));
+    const pending = call(valid, '8.8.8.8');
+    await vi.advanceTimersByTimeAsync(10_001);
+    const res = await pending;
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ ok: false, error: 'send_failed' });
+  });
+
+  it('clears the timer when Resend answers in time', async () => {
+    vi.useFakeTimers();
+    const res = await call(valid, '8.8.8.9');
+    expect(res.status).toBe(200);
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

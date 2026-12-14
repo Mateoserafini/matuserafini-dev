@@ -93,6 +93,32 @@ test.describe('contact form', () => {
     await expect(page.locator('#c-name')).toHaveValue('Ada');
   });
 
+  test('400 with server fields marks the email field invalid', async ({ page }) => {
+    await page.route('**/api/contact', (r) =>
+      r.fulfill({ status: 400, contentType: 'application/json', body: '{"ok":false,"error":"invalid","fields":["email"]}' }));
+    await page.goto('/');
+    await fill(page);
+    await page.locator('form[data-contact] button[type=submit]').click();
+    await expect(page.locator('#c-email')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#c-email-err')).toBeVisible();
+    await expect(page.locator('#c-email-err')).not.toBeEmpty();
+    await expect(page.locator('#c-name')).toHaveAttribute('aria-invalid', 'false');
+    await expect(page.locator('#form-status')).toContainText('Hay campos para corregir');
+  });
+
+  test('a hanging request is aborted after 15 s and re-enables the button', async ({ page }) => {
+    await page.clock.install();
+    await page.route('**/api/contact', () => new Promise(() => {}));
+    await page.goto('/');
+    await fill(page);
+    const button = page.locator('form[data-contact] button[type=submit]');
+    await button.click();
+    await expect(button).toBeDisabled();
+    await page.clock.fastForward(16_000);
+    await expect(page.locator('#form-status')).toContainText('matuserafini@gmail.com');
+    await expect(button).toBeEnabled();
+  });
+
   test('503 suggests the fallback email', async ({ page }) => {
     await page.route('**/api/contact', (r) =>
       r.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false}' }));

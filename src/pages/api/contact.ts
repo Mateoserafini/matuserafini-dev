@@ -14,10 +14,15 @@ function reply(status: number, body: { ok: boolean; error?: ErrorCode; fields?: 
   });
 }
 
-// clientAddress comes from the platform; x-forwarded-for is client-controlled, so
-// without a platform address every request shares one bucket instead of trusting it.
-function clientKey(clientAddress?: string): string {
-  return clientAddress || 'unknown';
+// clientAddress comes from the platform. Without it, only headers Vercel overwrites at its
+// edge are trusted; plain x-forwarded-for is client-controlled and is ignored.
+function clientKey(clientAddress: string | undefined, headers: Headers): string {
+  if (clientAddress) return clientAddress;
+  for (const name of ['x-vercel-forwarded-for', 'x-real-ip']) {
+    const first = headers.get(name)?.split(',')[0].trim();
+    if (first) return first;
+  }
+  return 'unknown';
 }
 
 // Reads at most LIMITS.body bytes, aborting the stream as soon as it grows past it.
@@ -77,7 +82,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const env = readEnv();
   if (!env) return reply(503, { ok: false, error: 'not_configured' });
 
-  if (!consume(clientKey(ip))) return reply(429, { ok: false, error: 'rate_limited' });
+  if (!consume(clientKey(ip, request.headers))) return reply(429, { ok: false, error: 'rate_limited' });
 
   const sent = await sendContactEmail(parsed.data, env);
   if (!sent) console.error('contact: Resend did not accept the message');

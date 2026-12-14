@@ -59,8 +59,8 @@ const t = dict[lang];
     return '';
   }
 
-  function show(f: Field): boolean {
-    const problem = check(f);
+  function show(f: Field, server = false): boolean {
+    const problem = check(f) || (server ? (f.name === 'email' ? 'emailBad' : f.name) : '');
     const err = document.getElementById(f.id + '-err');
     f.dataset.problem = problem;
     f.setAttribute('aria-invalid', problem ? 'true' : 'false');
@@ -116,6 +116,7 @@ const t = dict[lang];
             website: data.get('website'),
             lang: lang(),
           }),
+          signal: AbortSignal.timeout(15_000),
         });
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {
@@ -128,7 +129,7 @@ const t = dict[lang];
         } else if (res.status === 429) {
           say('rateLimited', 'error');
         } else if (res.status === 400 && Array.isArray(body.fields)) {
-          fields.filter((f) => body.fields.includes(f.name)).forEach((f) => show(f));
+          fields.filter((f) => body.fields.includes(f.name)).forEach((f) => show(f, true));
           say('summary', 'error');
         } else {
           say('unavailable', 'error');

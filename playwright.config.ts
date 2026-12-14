@@ -1,5 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
+const channel = process.env.PW_CHANNEL ?? 'msedge';
+
 export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: '**/*.spec.ts',
@@ -8,7 +10,7 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:4321',
-    channel: 'msedge',
+    channel: channel === 'chromium' ? undefined : channel,
     viewport: { width: 1440, height: 900 },
   },
   webServer: {

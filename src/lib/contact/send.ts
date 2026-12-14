@@ -26,13 +26,21 @@ export function buildEmail(input: ContactInput, env: ContactEnv) {
   };
 }
 
-/** Returns true when Resend accepted the message. Never throws. */
+export const SEND_TIMEOUT_MS = 10_000;
+
+/** Returns true when Resend accepted the message. Never throws; false after SEND_TIMEOUT_MS. */
 export async function sendContactEmail(input: ContactInput, env: ContactEnv): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const resend = new Resend(env.apiKey);
-    const { error } = await resend.emails.send(buildEmail(input, env));
-    return !error;
+    const timeout = new Promise<null>((resolve) => {
+      timer = setTimeout(() => resolve(null), SEND_TIMEOUT_MS);
+    });
+    const result = await Promise.race([resend.emails.send(buildEmail(input, env)), timeout]);
+    return result !== null && !result.error;
   } catch {
     return false;
+  } finally {
+    clearTimeout(timer);
   }
 }

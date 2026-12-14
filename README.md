@@ -19,6 +19,8 @@ pnpm test       # unit tests (Vitest)
 pnpm build      # production build
 ```
 
+E2E (`pnpm test:e2e`) runs on Edge by default; set `PW_CHANNEL=chromium` for the bundled browser (or any other Playwright channel).
+
 ## Environment variables
 
 The contact form needs three server-only variables. In production set them in
