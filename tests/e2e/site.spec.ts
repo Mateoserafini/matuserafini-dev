@@ -1,0 +1,166 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const IGNORED = /GPU|gpu|GL Driver|GL_|swiftshader|ReadPixels|WebGL.*(performance|fallback)|Automatic fallback|\[vite\]|Download the/i;
+
+function collectErrors(page: Page) {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !IGNORED.test(m.text())) errors.push(`console: ${m.text()}`);
+  });
+  return errors;
+}
+
+test.describe('languages', () => {
+  test('ES home, SEO links, switch to EN and back', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('#h1')).toHaveText(/Mateo\s*Serafini/);
+    await expect(page.getByText('Desarrollador principal').first()).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
+
+    await page.locator('header .lang a[hreflang="en"]').click();
+    await expect(page).toHaveURL(/\/en\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('link', { name: 'View projects' })).toBeVisible();
+
+    await page.locator('header .lang a[hreflang="es"]').click();
+    await expect(page).toHaveURL(/localhost:4321\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  });
+});
+
+test.describe('external links', () => {
+  test('open in a new tab and name project plus notice', async ({ page }) => {
+    await page.goto('/');
+    const code = page.locator('a[href="https://github.com/Mateoserafini/cumpa"]');
+    await expect(code).toHaveAttribute('target', '_blank');
+    await expect(code).toHaveAttribute('rel', /noopener/);
+    await expect(code).toHaveAccessibleName(/Ver código.*Cumpa.*se abre en una pestaña nueva/);
+
+    const external = page.locator('main a[href^="http"]');
+    const n = await external.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) {
+      await expect(external.nth(i)).toHaveAttribute('target', '_blank');
+      await expect(external.nth(i)).toHaveAccessibleName(/pestaña nueva/);
+    }
+  });
+});
+
+test.describe('contact form', () => {
+  const fill = async (page: Page) => {
+    await page.fill('#c-name', 'Ada');
+    await page.fill('#c-email', 'ada@example.com');
+    await page.fill('#c-msg', 'Hola, me gustaría hablar.');
+  };
+
+  test('empty submit shows errors, focuses first field, sends nothing', async ({ page }) => {
+    let requests = 0;
+    await page.route('**/api/contact', (r) => { requests++; return r.abort(); });
+    await page.goto('/');
+    await page.locator('form[data-contact] button[type=submit]').click();
+    for (const id of ['#c-name', '#c-email', '#c-msg']) {
+      await expect(page.locator(id)).toHaveAttribute('aria-invalid', 'true');
+      await expect(page.locator(`${id}-err`)).toBeVisible();
+    }
+    await expect(page.locator('#c-name')).toBeFocused();
+    await expect(page.locator('#form-status')).toContainText('Hay campos para corregir');
+    expect(requests).toBe(0);
+  });
+
+  test('200 shows success and resets the form', async ({ page }) => {
+    await page.route('**/api/contact', (r) =>
+      r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+    await page.goto('/');
+    await fill(page);
+    await page.locator('form[data-contact] button[type=submit]').click();
+    await expect(page.locator('#form-status')).toContainText('Mensaje enviado');
+    await expect(page.locator('#c-name')).toHaveValue('');
+    await expect(page.locator('#c-email')).toHaveValue('');
+    await expect(page.locator('#c-msg')).toHaveValue('');
+  });
+
+  test('429 shows the rate-limit message', async ({ page }) => {
+    await page.route('**/api/contact', (r) =>
+      r.fulfill({ status: 429, contentType: 'application/json', body: '{"ok":false}' }));
+    await page.goto('/');
+    await fill(page);
+    await page.locator('form[data-contact] button[type=submit]').click();
+    await expect(page.locator('#form-status')).toContainText('varios mensajes seguidos');
+    await expect(page.locator('#c-name')).toHaveValue('Ada');
+  });
+
+  test('503 suggests the fallback email', async ({ page }) => {
+    await page.route('**/api/contact', (r) =>
+      r.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false}' }));
+    await page.goto('/');
+    await fill(page);
+    await page.locator('form[data-contact] button[type=submit]').click();
+    await expect(page.locator('#form-status')).toContainText('matuserafini@gmail.com');
+  });
+});
+
+test.describe('scene', () => {
+  test('canvas becomes visible and HUD jump moves focus', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#world-canvas')).toBeVisible({ timeout: 10_000 });
+    const btn = page.locator('[data-chapter-btn="background"]');
+    await btn.click();
+    await expect(page.locator('#trayectoria')).toBeFocused();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById('trayectoria')!.getBoundingClientRect().top)))
+      .toBeLessThan(400);
+  });
+
+  test('without WebGL the SVG fallback stays and content is readable', async ({ page }) => {
+    await page.addInitScript(() => {
+      const orig = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type: string, ...rest: unknown[]) {
+        if (/webgl/i.test(type)) return null;
+        // @ts-expect-error forwarding arbitrary args
+        return orig.call(this, type, ...rest);
+      } as typeof orig;
+    });
+    await page.goto('/');
+    await page.waitForTimeout(2500);
+    await expect(page.locator('#world-fallback')).toBeVisible();
+    await expect(page.locator('#world-canvas')).toBeHidden();
+    await expect(page.locator('#h1')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Ver proyectos' })).toBeVisible();
+  });
+
+  test('reduced motion loads without errors and still renders', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('#world-canvas')).toBeVisible({ timeout: 10_000 });
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('mobile', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test('no horizontal overflow, brand name hidden, nav visible', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await expect(page.locator('.brand-name')).toBeHidden();
+    for (const key of ['proyectos', 'sobre', 'contacto']) {
+      await expect(page.locator(`nav a[data-nav="${key}"]`)).toBeVisible();
+    }
+  });
+});
+
+test.describe('console', () => {
+  for (const path of ['/', '/en/']) {
+    test(`no console errors on ${path}`, async ({ page }) => {
+      const errors = collectErrors(page);
+      await page.goto(path);
+      await expect(page.locator('#world-canvas')).toBeVisible({ timeout: 10_000 });
+      expect(errors).toEqual([]);
+    });
+  }
+});
