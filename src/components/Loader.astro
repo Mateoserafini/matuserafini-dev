@@ -1,0 +1,79 @@
+---
+import { type Lang } from '../i18n/ui';
+
+// Full-screen loading cover shown while the 3D scene boots. Only rendered visible
+// when JS runs (the `.js` class); Scene.astro dismisses it on the first frame,
+// on the SVG fallback, or after a safety timeout.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const label = lang === 'es' ? 'Cargando el rincón de Mateo' : "Loading Mateo's corner";
+---
+<div class="loader" id="loader" role="status">
+  <span class="sr-only">{label}</span>
+  <svg class="loader-mate" viewBox="0 -10 64 74" fill="none" aria-hidden="true" focusable="false">
+    <g class="loader-steam" fill="#B9C2B4">
+      <rect class="s1" x="24" y="14" width="4" height="4" />
+      <rect class="s2" x="29" y="12" width="4" height="4" />
+      <rect class="s3" x="26" y="15" width="3" height="3" />
+    </g>
+    <path d="M14 17C10.8 17 9.8 19.5 9.8 23V29C9.8 31.8 8.3 33.5 6 34.5C8.3 35.5 9.8 37.2 9.8 40V46C9.8 49.5 10.8 52 14 52" stroke="#2D5A36" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M50 17C53.2 17 54.2 19.5 54.2 23V29C54.2 31.8 55.7 33.5 58 34.5C55.7 35.5 54.2 37.2 54.2 40V46C54.2 49.5 53.2 52 50 52" stroke="#2D5A36" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M35 24.5L43 12C44 10.6 45.5 10.2 47.5 10.5" stroke="#8F98A1" stroke-width="3.8" stroke-linecap="round" />
+    <ellipse cx="32" cy="25.5" rx="10" ry="2.8" fill="#5D8C42" />
+    <path d="M20.8 29.2C17.2 32.8 17.4 43 22.8 48.2C25.2 50.5 28.4 51.5 32 51.5C35.6 51.5 38.8 50.5 41.2 48.2C46.6 43 46.8 32.8 43.2 29.2H20.8Z" fill="#1E1E1C" />
+    <rect x="20" y="24.5" width="24" height="6.2" rx="3" fill="#CBD1D8" />
+    <circle cx="32" cy="27.6" r="2.3" fill="#E5B842" />
+    <path d="M26 36.8L30.2 40L26 43.2" stroke="#85D66B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="loader-cursor" d="M33 43.2H38.2" stroke="#85D66B" stroke-width="2.8" stroke-linecap="round" />
+  </svg>
+</div>
+
+<style>
+  .loader {
+    display: none;
+  }
+  :global(.js) .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse 68% 58% at 50% 45%, var(--cream-hi) 0%, var(--cream) 58%, var(--cream-deep) 100%);
+    transition: opacity 0.45s var(--ease), visibility 0s linear 0.45s;
+  }
+  :global(.js) .loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .loader-mate {
+    width: clamp(88px, 14vw, 128px);
+    height: auto;
+    animation: bob 1.8s var(--ease) infinite alternate;
+  }
+  .loader-steam rect {
+    transform-box: fill-box;
+    animation: steam 1.6s linear infinite;
+    opacity: 0;
+  }
+  .loader-steam .s2 { animation-delay: 0.5s; }
+  .loader-steam .s3 { animation-delay: 1.05s; }
+  .loader-cursor {
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes steam {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 0.9; }
+    100% { transform: translateY(-20px); opacity: 0; }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @keyframes bob {
+    to { transform: translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-mate, .loader-steam rect, .loader-cursor { animation: none; }
+    .loader-steam rect { opacity: 0.7; }
+  }
+</style>

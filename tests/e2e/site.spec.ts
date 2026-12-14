@@ -190,3 +190,30 @@ test.describe('console', () => {
     });
   }
 });
+
+test.describe('loader', () => {
+  test('covers the page and fades out once the scene renders', async ({ page }) => {
+    await page.goto('/');
+    const loader = page.locator('#loader');
+    await expect(loader).toHaveCount(1);
+    await expect(page.locator('#world-canvas')).toBeVisible({ timeout: 10_000 });
+    await expect(loader).toHaveClass(/is-done/);
+    await expect(loader).toBeHidden();
+    await expect(loader).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('fades out when WebGL is unavailable', async ({ page }) => {
+    await page.addInitScript(() => {
+      const orig = HTMLCanvasElement.prototype.getContext;
+      // @ts-expect-error test override
+      HTMLCanvasElement.prototype.getContext = function (type: string, ...args: unknown[]) {
+        if (/webgl/i.test(type)) return null;
+        // @ts-expect-error passthrough
+        return orig.call(this, type, ...args);
+      };
+    });
+    await page.goto('/');
+    await expect(page.locator('#loader')).toBeHidden({ timeout: 10_000 });
+    await expect(page.locator('#world-fallback')).toBeVisible();
+  });
+});

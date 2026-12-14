@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
+import Loader from './Loader.astro';
 import Scene from './Scene.astro';
 import Sections from './Sections.astro';
 import Footer from './Footer.astro';
@@ -12,6 +13,7 @@ const t = dict[lang];
 ---
 <Base lang={lang}>
   <a class="skip" href="#main">{t.skip}</a>
+  <Loader lang={lang} />
   <Scene lang={lang} />
   <Header lang={lang} />
   <Sections lang={lang} />

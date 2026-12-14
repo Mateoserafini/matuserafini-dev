@@ -36,14 +36,28 @@ const t = dict[lang];
     });
   });
 
-  // Load the 3D scene once the page is idle; keep the SVG fallback if WebGL is unavailable.
+  // Load the 3D scene right away (the loading cover is up) and dismiss the cover on
+  // the first rendered frame, on the SVG fallback, or after a safety timeout.
   const stage = document.getElementById('world-stage');
   const canvas = document.getElementById('world-canvas') as HTMLCanvasElement | null;
   const fallback = document.getElementById('world-fallback');
+  const loader = document.getElementById('loader');
+
+  const hideLoader = () => {
+    if (!loader || loader.classList.contains('is-done')) return;
+    loader.classList.add('is-done');
+    loader.setAttribute('aria-hidden', 'true');
+  };
+  const safety = window.setTimeout(hideLoader, 8000);
+  const done = () => {
+    window.clearTimeout(safety);
+    hideLoader();
+  };
 
   const showFallback = () => {
     if (canvas) canvas.hidden = true;
     if (fallback) fallback.hidden = false;
+    done();
   };
 
   const start = async () => {
@@ -51,11 +65,12 @@ const t = dict[lang];
     try {
       const { initScene } = await import('../scene/stage');
       initScene({ stage, canvas, fallback });
+      // Two frames: the scene schedules its first render on the next one.
+      requestAnimationFrame(() => requestAnimationFrame(done));
     } catch {
       showFallback();
     }
   };
 
-  if ('requestIdleCallback' in window) window.requestIdleCallback(() => void start(), { timeout: 2000 });
-  else setTimeout(() => void start(), 200);
+  void start();
 </script>
