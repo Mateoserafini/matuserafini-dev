@@ -48,13 +48,13 @@ Rama: `feat/astro-site`. Decisiones del usuario en L2. Push, dominio y producci�
 
 ## Tasks
 
-- T1 · S1 · inline · higiene del repo
-- T2 · S2 S3 S4 S5 · inline · scaffold Astro, contenido e i18n
-- T3 · S6 · writer · port de la escena
-- T4 · S7 · writer · endpoint de contacto + formulario + tests
-- T5 · S8 · inline · SEO
-- T6 · S9 · inline · capturas
-- T7 · S10 · inline · verificación
+- T1 · S1 · inline · higiene del repo · e142c12 ✅
+- T2 · S2 S3 S4 S5 · inline · scaffold Astro, contenido e i18n · 82a760c ✅
+- T3 · S6 · writer · port de la escena · 7402c8e ✅
+- T4 · S7 · writer · endpoint de contacto + formulario + tests · 8ee76f0, fa1e440 ✅ (revisión nativa aprobada, review-ffeb87422b929c90)
+- T5 · S8 · inline · SEO · 2fe29f9 ✅
+- T6 · S9 · inline · capturas · 2fe29f9 (Cumpa) ⏳ Modular Hub: producción solo muestra el login; espera captura del usuario
+- T7 · S10 · worker · verificación · bc10474 ✅ (Vitest 20/20, Playwright 12/12, astro check 0)
 
 ## Log
 
@@ -66,3 +66,6 @@ Rama: `feat/astro-site`. Decisiones del usuario en L2. Push, dominio y producci�
   - Repo público: ignorar `img/` e `Info-vieja/`.
 - **L3:** "darle arranca en tu rol como en modular hub, yo soy el desarrollador principal, la verdad que no tengo ni idea de como ponerlo, el desarrollador principal, la verdad que no tengo nada y le hice para mi mismo, así que ponle algo que se te ocurra, la verdad que no se como ponerlo y bueno eso, y generame las API key en Vercell y yo ya las completo con las cosas de Resend también dame un formato con el cual querés que yo las rellene y avísame cuando querés que estén cargados Y las capturas de Modular Hub Hazlas vos Y me fijo yo de buscar alguna captura más Y también igual le tengo que implementar un par de cosas más Todavía no está lista, lista del todo Que sería como una página de inicio Para que la gente no salte directamente al login sino como que entiendo un poco el proyecto y demás, pero eso lo voy a hacer por otro lado. Primero quiero terminar de armar mejor el portafolio y después ir haciendo las últimas terminaciones."
 - **L4:** El CLI de Vercel no está instalado ni logueado, así que no se pueden crear variables en Vercel desde acá. Se entrega `.env.example` con el formato y las instrucciones.
+- **L5:** `.env.example` bloqueado por la política de seguridad; el formato de variables quedó en README.
+- **L6:** `pnpm build` local falla en Windows con EPERM al crear symlinks (adaptador de Vercel). En Vercel (Linux) no aplica. Solución local: activar el Modo desarrollador de Windows.
+- **L7:** Hallazgos no bloqueantes de la revisión (seguimiento): no hay timeout en Resend ni en el fetch del cliente; el bucket compartido `unknown` si no hay clientAddress; Playwright fijado a Edge.
