@@ -74,12 +74,13 @@ const es: Dict = {
         id: 'modular-hub',
         name: 'Modular Hub',
         badge: 'Destacado',
-        lead: 'App web multiusuario (PWA) con gestor de gastos que contempla dólar e impuestos de tarjeta, tracker de hábitos y calculadoras para dividir cuentas o decidir cómo pagar.',
+        lead: 'App web multiusuario (PWA) para el día a día: gastos con dólar e impuestos de tarjeta, hábitos, recordatorios con fecha o rutinas, y calculadoras para dividir cuentas o decidir cómo pagar. Tiene una cuenta demo para recorrerla sin registrarse.',
         facts: [
           { dt: 'Rol', dd: 'Desarrollador principal. Lo diseñé, lo construí y lo mantengo de punta a punta, porque lo necesitaba para ordenar mis propios gastos y hábitos.' },
           { dt: 'Arquitectura', dd: 'Monorepo pnpm con <code>@hub/shared</code> para esquemas Zod y aritmética compartida.' },
           { dt: 'Stack', dd: 'React 19, TypeScript, Tailwind 4 y Vite en el frontend; Express 5, PostgreSQL y Drizzle en el backend.' },
-          { dt: 'Acceso', dd: 'JWT, Google OAuth y verificación por email con Resend.' },
+          { dt: 'Notificaciones', dd: 'Web Push por dispositivo con claves VAPID: recordatorios a su hora, aviso si no cargaste gastos y hábitos pendientes, con horario silencioso. Upstash QStash dispara los envíos cada 5 minutos.' },
+          { dt: 'Acceso', dd: 'JWT (access en memoria y refresh en cookie httpOnly), Google OAuth, verificación por email con Resend y cuenta demo que se borra a las 24 horas.' },
           { dt: 'Calidad y deploy', dd: 'Vitest, Supertest y Playwright; CI en GitHub Actions; desplegado en Vercel.' },
         ],
         links: [
@@ -181,12 +182,13 @@ const en: Dict = {
         id: 'modular-hub',
         name: 'Modular Hub',
         badge: 'Featured',
-        lead: 'Multi-user PWA with an expense manager (USD rate and card taxes), a habit tracker, and calculators for splitting bills or choosing how to pay.',
+        lead: 'Multi-user PWA for everyday life: expenses with the USD rate and card taxes, habits, dated or recurring reminders, and calculators for splitting bills or choosing how to pay. A demo account lets you try it without signing up.',
         facts: [
           { dt: 'Role', dd: 'Lead developer. I designed, built, and maintain it end to end because I needed it to keep my own expenses and habits in order.' },
           { dt: 'Architecture', dd: 'pnpm monorepo with <code>@hub/shared</code> for shared Zod schemas and arithmetic.' },
           { dt: 'Stack', dd: 'React 19, TypeScript, Tailwind 4 and Vite on the frontend; Express 5, PostgreSQL and Drizzle on the backend.' },
-          { dt: 'Auth', dd: 'JWT, Google OAuth and email verification via Resend.' },
+          { dt: 'Notifications', dd: 'Per-device Web Push with VAPID keys: reminders on time, a nudge when no expenses were logged, and pending habits, with quiet hours. Upstash QStash triggers the sends every 5 minutes.' },
+          { dt: 'Auth', dd: 'JWT (in-memory access token and httpOnly refresh cookie), Google OAuth, email verification via Resend, and a demo account deleted after 24 hours.' },
           { dt: 'Quality and deploy', dd: 'Vitest, Supertest and Playwright; GitHub Actions CI; hosted on Vercel.' },
         ],
         links: [
