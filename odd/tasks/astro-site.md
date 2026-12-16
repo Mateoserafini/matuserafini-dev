@@ -57,8 +57,8 @@ Rama: `feat/astro-site`. Decisiones del usuario en L2. Push, dominio y producci�
 - T5 · S8 · inline · SEO · 2fe29f9 ✅
 - T6 · S9 · inline · capturas · 2fe29f9 (Cumpa) ⏳ Modular Hub: producción solo muestra el login; espera captura del usuario
 - T7 · S10 · worker · verificación · bc10474 ✅ (Vitest 20/20, Playwright 12/12, astro check 0)
-- T8 · S11 · worker · botón de descarga del CV + endpoint
-- T9 · S12 · inline · "marzo de 2027" / "March 2027"
+- T8 · S11 · worker · botón de descarga del CV + endpoint · 0477b6d ✅ (revisión nativa aprobada review-574833850448cf0c; prod 200)
+- T9 · S12 · inline · "marzo de 2027" / "March 2027" · 0477b6d ✅
 
 ## Log
 
