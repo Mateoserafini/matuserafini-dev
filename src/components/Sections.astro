@@ -9,6 +9,7 @@ import { dict, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = dict[lang];
+const cvHref = `/api/cv/${lang}`;
 ---
 <main id="main" tabindex="-1">
   <section class="chapter chapter-hero align-left" id="inicio" data-chapter="hero" aria-labelledby="h1" tabindex="-1">
@@ -20,6 +21,7 @@ const t = dict[lang];
       <div class="ctas">
         <a class="btn" href="#proyectos">{t.hero.ctaProjects}</a>
         <a class="btn alt" href="#contacto">{t.hero.ctaContact}</a>
+        <a class="btn alt" href={cvHref} download><Icon name="download" /><span>{t.hero.ctaCv}</span></a>
       </div>
       <div class="social">
         <ExtLink class="slink" href="https://github.com/Mateoserafini" lang={lang}><Icon name="github" /><span>GitHub</span></ExtLink>
@@ -99,6 +101,7 @@ const t = dict[lang];
       <h2 id="h-cont">{t.contact.title}</h2>
       <p class="contact-lead">{t.contact.lead}</p>
       <ul class="clinks">
+        <li><a class="slink" href={cvHref} download><Icon name="download" /><span>{t.hero.ctaCv}</span></a></li>
         <li><a class="slink" href="mailto:matuserafini@gmail.com"><Icon name="mail" /><span>matuserafini@gmail.com</span></a></li>
         <li><ExtLink class="slink" href="https://wa.me/5493515497398" lang={lang} ariaLabel={t.contact.phoneLabel}><Icon name="phone" /><span>+54 9 351 5497398</span></ExtLink></li>
         <li><ExtLink class="slink" href="https://www.linkedin.com/in/mateo-serafini/" lang={lang}><Icon name="linkedin" /><span>LinkedIn</span></ExtLink></li>

@@ -28,7 +28,7 @@ export interface Dict {
   langLabel: string;
   newTab: string;
   sceneLabel: string;
-  hero: { role: string; vp: string; ctaProjects: string; ctaContact: string };
+  hero: { role: string; vp: string; ctaProjects: string; ctaContact: string; ctaCv: string };
   projects: { title: string; items: Project[] };
   about: { title: string; intro: string; body: string; stack: { color: string; name: string; items: string }[] };
   background: { title: string; items: { title: string; org: string; text: string }[] };
@@ -65,6 +65,7 @@ const es: Dict = {
     vp: 'Diseño, construyo y llevo a producción aplicaciones web completas, combinando ingeniería de software, criterio de producto y flujos de trabajo con IA.',
     ctaProjects: 'Ver proyectos',
     ctaContact: 'Contactame',
+    ctaCv: 'Descargar CV',
   },
   projects: {
     title: 'Proyectos',
@@ -110,7 +111,7 @@ const es: Dict = {
     title: 'Sobre mí',
     intro:
       'Soy Mateo, de Córdoba, Argentina. Me gusta agarrar una idea desde cero y llevarla hasta producción: pensar el producto, modelar la base de datos, armar la API y pulir la interfaz.',
-    body: 'Ya terminé de cursar la carrera de Técnico Superior en Programación en la UTN y en marzo rindo el examen final. Hoy trabajo con flujos de desarrollo asistidos por IA y casi siempre con el mate cerca de la compu.',
+    body: 'Ya terminé de cursar la carrera de Técnico Superior en Programación en la UTN y en marzo de 2027 rindo el examen final. Hoy trabajo con flujos de desarrollo asistidos por IA y casi siempre con el mate cerca de la compu.',
     stack: [
       { color: 'var(--orange)', name: 'Frontend', items: 'TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.' },
       { color: 'var(--amber)', name: 'Backend y datos', items: 'Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon, Docker), Drizzle, Prisma, Zod, SQL.' },
@@ -122,7 +123,7 @@ const es: Dict = {
   background: {
     title: 'Trayectoria',
     items: [
-      { title: 'Técnico Superior en Programación', org: 'UTN, Córdoba', text: 'Cursada finalizada. En instancia de examen final, que rindo en marzo.' },
+      { title: 'Técnico Superior en Programación', org: 'UTN, Córdoba', text: 'Cursada finalizada. En instancia de examen final, que rindo en marzo de 2027.' },
       {
         title: 'Técnico en Programación',
         org: 'Instituto Técnico La Falda (2016 a 2022)',
@@ -171,6 +172,7 @@ const en: Dict = {
     vp: 'I design, build, and ship full-stack web applications end to end, combining software engineering, product thinking, and AI-assisted workflows.',
     ctaProjects: 'View projects',
     ctaContact: 'Get in touch',
+    ctaCv: 'Download CV',
   },
   projects: {
     title: 'Projects',
@@ -216,7 +218,7 @@ const en: Dict = {
     title: 'About me',
     intro:
       'I am Mateo, from Córdoba, Argentina. I enjoy taking a product from an early idea to production: shaping the UX, modeling the database, writing the API and polishing the frontend.',
-    body: 'I finished all coursework for the Higher Technician degree in Programming at UTN and take my final exam in March. I work daily with AI-assisted development workflows, usually with a mate right next to my laptop.',
+    body: 'I finished all coursework for the Higher Technician degree in Programming at UTN and take my final exam in March 2027. I work daily with AI-assisted development workflows, usually with a mate right next to my laptop.',
     stack: [
       { color: 'var(--orange)', name: 'Frontend', items: 'TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.' },
       { color: 'var(--amber)', name: 'Backend and data', items: 'Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon, Docker), Drizzle, Prisma, Zod, SQL.' },
@@ -228,7 +230,7 @@ const en: Dict = {
   background: {
     title: 'Background',
     items: [
-      { title: 'Higher Technician in Programming', org: 'UTN, Córdoba', text: 'Coursework completed; final exam scheduled for March.' },
+      { title: 'Higher Technician in Programming', org: 'UTN, Córdoba', text: 'Coursework completed; final exam scheduled for March 2027.' },
       {
         title: 'Technician in Programming',
         org: 'Instituto Técnico La Falda (2016 to 2022)',

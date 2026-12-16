@@ -208,12 +208,40 @@ test.describe('loader', () => {
       // @ts-expect-error test override
       HTMLCanvasElement.prototype.getContext = function (type: string, ...args: unknown[]) {
         if (/webgl/i.test(type)) return null;
-        // @ts-expect-error passthrough
         return orig.call(this, type, ...args);
       };
     });
     await page.goto('/');
     await expect(page.locator('#loader')).toBeHidden({ timeout: 10_000 });
     await expect(page.locator('#world-fallback')).toBeVisible();
+  });
+});
+
+test.describe('CV download', () => {
+  test('ES hero link points to the Spanish CV', async ({ page }) => {
+    await page.goto('/');
+    const link = page.locator('.ctas').getByRole('link', { name: 'Descargar CV' });
+    await expect(link).toHaveAttribute('href', '/api/cv/es');
+    await expect(link).toHaveAttribute('download', '');
+    await expect(page.locator('.clinks a[href="/api/cv/es"]')).toHaveCount(1);
+  });
+
+  test('EN hero link points to the English CV', async ({ page }) => {
+    await page.goto('/en/');
+    const link = page.locator('.ctas').getByRole('link', { name: 'Download CV' });
+    await expect(link).toHaveAttribute('href', '/api/cv/en');
+    await expect(link).toHaveAttribute('download', '');
+    await expect(page.locator('.clinks a[href="/api/cv/en"]')).toHaveCount(1);
+  });
+
+  test('EN link downloads the English PDF', async ({ page, request }) => {
+    const probe = await request.get('/api/cv/en');
+    test.skip(probe.status() === 503, 'BLOB_READ_WRITE_TOKEN is not available to the dev server');
+    await page.goto('/en/');
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('.ctas').getByRole('link', { name: 'Download CV' }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe('CV_Mateo_Serafini_Product_Engineer_EN.pdf');
   });
 });

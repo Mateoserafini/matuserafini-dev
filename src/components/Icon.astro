@@ -1,5 +1,5 @@
 ---
-export interface Props { name: 'github' | 'linkedin' | 'mail' | 'phone' | 'ext' }
+export interface Props { name: 'github' | 'linkedin' | 'mail' | 'phone' | 'ext' | 'download' }
 const { name } = Astro.props;
 ---
 {name === 'github' && (
@@ -16,4 +16,7 @@ const { name } = Astro.props;
 )}
 {name === 'ext' && (
   <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg>
+)}
+{name === 'download' && (
+  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>
 )}

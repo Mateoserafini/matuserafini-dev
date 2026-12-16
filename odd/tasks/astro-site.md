@@ -45,6 +45,8 @@ Rama: `feat/astro-site`. Decisiones del usuario en L2. Push, dominio y producci�
   - Playwright: ES/EN, formulario, reduced-motion, fallback sin WebGL, mobile.
   - Linters del proyecto.
   - Build OK.
+- **S11 CV:** "crees un botón en algún un lado para que si un reclutador entra en mi portafolio, puede descargar automáticamente mi CV. Si el reclutador entra en inglés, en la pantalla que está en inglés, que descargue el que está en inglés. Si entra el que está en español, que descargue el que está en español." The CVs live in `CVs/` and must not reach GitHub ("no quiero que los publiques en github así que agregalos al gitignore"), so they are served from a private Vercel Blob store (`cv/es.pdf`, `cv/en.pdf`).
+- **S12 Fecha UTN:** "pone que voy a rendirlo en marzo del 2027, no en marzo así solo".
 
 ## Tasks
 
@@ -55,6 +57,8 @@ Rama: `feat/astro-site`. Decisiones del usuario en L2. Push, dominio y producci�
 - T5 · S8 · inline · SEO · 2fe29f9 ✅
 - T6 · S9 · inline · capturas · 2fe29f9 (Cumpa) ⏳ Modular Hub: producción solo muestra el login; espera captura del usuario
 - T7 · S10 · worker · verificación · bc10474 ✅ (Vitest 20/20, Playwright 12/12, astro check 0)
+- T8 · S11 · worker · botón de descarga del CV + endpoint
+- T9 · S12 · inline · "marzo de 2027" / "March 2027"
 
 ## Log
 
@@ -69,3 +73,4 @@ Rama: `feat/astro-site`. Decisiones del usuario en L2. Push, dominio y producci�
 - **L5:** `.env.example` bloqueado por la política de seguridad; el formato de variables quedó en README.
 - **L6:** `pnpm build` local falla en Windows con EPERM al crear symlinks (adaptador de Vercel). En Vercel (Linux) no aplica. Solución local: activar el Modo desarrollador de Windows.
 - **L7:** Hallazgos no bloqueantes de la revisión (seguimiento): no hay timeout en Resend ni en el fetch del cliente; el bucket compartido `unknown` si no hay clientAddress; Playwright fijado a Edge.
+- **L8:** "Te comento, acabo de cargarte acá una nueva carpeta que se llama CVs ... no quiero que los publiques en github así que agregalos al gitignore." / "en marzo del 2027 también". Decisión técnica: un store privado de Vercel Blob (`matuserafini-cvs`), porque los archivos ignorados no llegan a los deploys desde Git.

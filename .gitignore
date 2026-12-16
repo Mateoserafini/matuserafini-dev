@@ -22,3 +22,6 @@ dist/
 # Test artifacts
 test-results/
 playwright-report/
+
+# CVs: served from Vercel Blob, never committed
+CVs/

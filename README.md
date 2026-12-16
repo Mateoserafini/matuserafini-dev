@@ -35,6 +35,19 @@ which is git-ignored.
 
 Without them the endpoint answers `503 not_configured` and the form suggests writing by email.
 
+## Updating the CV
+
+The CV PDFs are never committed (`CVs/` is git-ignored). They are served by
+`/api/cv/es` and `/api/cv/en` from a private Vercel Blob store (`cv/es.pdf`, `cv/en.pdf`).
+To publish a new version, replace `CVs/CV_Mateo_Serafini_Product_Engineer_{ES,EN}.pdf`, then:
+
+```sh
+vercel env pull .env.local   # once, to get BLOB_READ_WRITE_TOKEN
+pnpm cv:upload
+```
+
+Without `BLOB_READ_WRITE_TOKEN` the endpoint answers `503`.
+
 ## Layout
 
 - `src/pages/` routes (`/`, `/en/`, `/api/contact`)
