@@ -59,7 +59,7 @@
    - Adopción, tránsito y seguimiento fotográfico post-adopción (6 meses).
    - Rol principal en frontend e integración; validación de cuentas institucionales, notificaciones, cron jobs,
      Prisma + PostgreSQL (Neon), documentación técnica y 340 tests (30 archivos).
-3. **Kit Korean Translation** — **pospuesto**: todavía no está mostrable. Sumarlo cuando lo esté.
+3. **Kit Korean Translation** — [repo](https://github.com/Mateoserafini/kit-korean-translation). App de escritorio (Electron) que arma glosarios por lote de novelas web coreanas con Gemini y traduce los capítulos al español. Sumado al sitio el 2026-12-16.
 
 **Capturas:** se toman directamente de los sitios en producción.
 

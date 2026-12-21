@@ -22,7 +22,7 @@ Instrucciones y contexto permanente del proyecto para Antigravity (y cualquier a
 - **Proyectos activos a mostrar:**
   1. **Modular Hub** (proyecto estrella) — `https://modular-hub.matuserafini.com` · `https://github.com/Mateoserafini/utilities-modular-hub`
   2. **Cumpa** (TFI UTN con Gonzalo Vega) — `https://cumpa.vercel.app/` · `https://github.com/Mateoserafini/cumpa` · `https://youtu.be/pB1uiBZF01Y`
-  3. **Kit Korean Translation** está **pospuesto** hasta estar mostrable — no incluirlo todavía.
+  3. **Kit Korean Translation** (app de escritorio, glosarios y traducción de novelas coreanas con Gemini) — `https://github.com/Mateoserafini/kit-korean-translation` · sumado al sitio el 2026-12-16 a pedido de Mateo.
 - **Formación:**
   - Técnico Superior en Programación — UTN Córdoba (*"Cursada finalizada / En instancia de examen final"* — se rinde en marzo).
   - Técnico en Programación — Instituto Técnico La Falda (2016–2022), incluyendo ayudantía de cátedra 2022 en 1–2 líneas.
