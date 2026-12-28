@@ -26,13 +26,13 @@ Sitio portafolio bilingüe (ES por defecto / EN con selector) de Mateo Serafini 
 ## Operating Context
 
 - Visitantes en escritorio (reclutadores, tech leads, clientes revisando desde oficina/navegador diurno) y mobile (enlaces desde LinkedIn, CV o WhatsApp).
-- Proyectos reales en producción verificables por enlace (`modular-hub.matuserafini.com`, `cumpa.vercel.app`) y repositorios públicos en GitHub.
+- Proyectos reales en producción verificables por enlace (`modular-hub.matuserafini.com`, `cumpa.vercel.app`, `gestora-alumnos.matuserafini.com`) y repositorios públicos en GitHub.
 
 ## Capabilities and Constraints
 
 - **Idiomas:** ES por defecto + selector EN que traduce toda la interfaz y validaciones.
-- **Secciones requeridas:** Navbar (isotipo + Proyectos, Sobre mí, Contacto + ES/EN), Hero (escena voxel + nombre + Product Engineer + propuesta de valor + CTAs + GitHub/LinkedIn), Proyectos (Modular Hub destacado + Cumpa), Sobre mí & Stack agrupado (sin barras de porcentaje), Trayectoria (UTN Córdoba en instancia de examen final en marzo + Instituto Técnico La Falda con ayudantía 2022), Contacto (formulario validado para Resend + links directos) y Footer con firma del mate.
-- **Exclusiones explícitas:** no incluir Kit Korean Translation (pospuesto), hobbies, Olimpiadas INET, CoderZ, edad, listas de soft skills, Office, Canva, Photoshop ni Bootstrap.
+- **Secciones requeridas:** Navbar (isotipo + Proyectos, Sobre mí, Contacto + ES/EN), Hero (escena voxel + nombre + Product Engineer + propuesta de valor + CTAs + GitHub/LinkedIn), Proyectos (Modular Hub destacado + Cumpa + Gestora de Alumnos), Sobre mí & Stack agrupado (sin barras de porcentaje), Trayectoria (UTN Córdoba en instancia de examen final en marzo + Instituto Técnico La Falda con ayudantía 2022), Contacto (formulario validado para Resend + links directos) y Footer con firma del mate.
+- **Exclusiones explícitas:** no incluir Kit Korean Translation (retirado el 2026-12-27), hobbies, Olimpiadas INET, CoderZ, edad, listas de soft skills, Office, Canva, Photoshop ni Bootstrap.
 - **Restricciones 3D:** modelos construidos proceduralmente en código con Three.js (`InstancedMesh`) en estilo voxel; sin dependencias pagas ni generadores Image-to-3D. La escena no debe estar encerrada en un recuadro ni separada del contenido.
 - **Pendientes por cerrar:** capturas reales de Modular Hub y Cumpa; rol en una línea para Modular Hub; fuentes self-hosted finales en Astro.
 

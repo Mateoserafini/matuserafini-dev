@@ -45,13 +45,14 @@
 - **Backend & datos:** Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon / Docker), Drizzle, Prisma, Zod, SQL.
 - **Auth, integraciones e IA:** JWT (access + refresh httpOnly), Google OAuth, Gemini API, Resend, Cloudinary.
 - **Calidad & deploy:** Vitest, Supertest, Testing Library, Playwright, GitHub Actions, pnpm workspaces, Vercel, Docker, Git/GitHub.
-- **Idiomas:** español (nativo), inglés (intermedio).
+- **Idiomas:** español (nativo), inglés (A2, B1 en curso).
 
 ## 6. Proyectos a mostrar
 
 1. **Modular Hub** *(proyecto estrella)* — [modular-hub.matuserafini.com](https://modular-hub.matuserafini.com) ·
    [repo](https://github.com/Mateoserafini/utilities-modular-hub)
-   - PWA multi-usuario: gestor de gastos (dólar + impuestos de tarjeta), habit tracker, calculadoras (dividir gastos, cómo pagar).
+   - PWA multi-usuario: gestor de gastos (dólar + impuestos de tarjeta), habit tracker, recordatorios con calendario, grupos de gastos compartidos,
+     notificaciones push y calculadoras (dividir gastos, cómo pagar).
    - Monorepo pnpm con `@hub/shared` (Zod + aritmética), React 19 + TS + Tailwind 4 + Vite, Express 5 + PostgreSQL + Drizzle,
      JWT + Google OAuth + verificación por email (Resend), Vitest/Supertest/Playwright, CI en GitHub Actions, deploy en Vercel.
 2. **Cumpa** *(TFI UTN, en equipo con Gonzalo Vega)* — [cumpa.vercel.app](https://cumpa.vercel.app/) ·
@@ -59,7 +60,10 @@
    - Adopción, tránsito y seguimiento fotográfico post-adopción (6 meses).
    - Rol principal en frontend e integración; validación de cuentas institucionales, notificaciones, cron jobs,
      Prisma + PostgreSQL (Neon), documentación técnica y 340 tests (30 archivos).
-3. **Kit Korean Translation** — [repo](https://github.com/Mateoserafini/kit-korean-translation). App de escritorio (Electron) que arma glosarios por lote de novelas web coreanas con Gemini y traduce los capítulos al español. Sumado al sitio el 2026-12-16.
+3. **Gestora de Alumnos** — [gestora-alumnos.matuserafini.com](https://gestora-alumnos.matuserafini.com) ·
+   [repo](https://github.com/Mateoserafini/gestor-alumnos)
+   - PWA para que profesoras de secundario lleven cursos, alumnos y notas por núcleo. Hecha para una profesora que trabaja en varios colegios.
+   - Reemplaza a Kit Korean Translation, que se sacó del sitio el 2026-12-27.
 
 **Capturas:** se toman directamente de los sitios en producción.
 

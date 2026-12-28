@@ -245,3 +245,14 @@ test.describe('CV download', () => {
     expect(download.suggestedFilename()).toBe('CV_Mateo_Serafini_Product_Engineer_EN.pdf');
   });
 });
+
+test.describe('projects', () => {
+  for (const path of ['/', '/en/']) {
+    test(`shows exactly the three current projects with screenshots on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const cards = page.locator('#proyectos article');
+      await expect(cards.locator('h3')).toHaveText(['Modular Hub', 'Cumpa', 'Gestora de Alumnos']);
+      await expect(cards.locator('.shot img')).toHaveCount(3);
+    });
+  }
+});
