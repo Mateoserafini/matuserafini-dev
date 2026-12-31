@@ -38,7 +38,6 @@ const t = dict[lang];
 
   // Load the 3D scene right away (the loading cover is up) and dismiss the cover on
   // the first rendered frame, on the SVG fallback, or after a safety timeout.
-  const stage = document.getElementById('world-stage');
   const canvas = document.getElementById('world-canvas') as HTMLCanvasElement | null;
   const fallback = document.getElementById('world-fallback');
   const loader = document.getElementById('loader');
@@ -63,10 +62,10 @@ const t = dict[lang];
   };
 
   const start = async () => {
-    if (!stage || !canvas) return showFallback();
+    if (!canvas) return showFallback();
     try {
       const { initScene } = await import('../scene/stage');
-      initScene({ stage, canvas, fallback });
+      initScene({ canvas, fallback });
       // Two frames: the scene schedules its first render on the next one.
       requestAnimationFrame(() => requestAnimationFrame(done));
     } catch {

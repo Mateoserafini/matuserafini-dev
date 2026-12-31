@@ -14,6 +14,7 @@ const cvHref = `/api/cv/${lang}`;
 <main id="main" tabindex="-1">
   <section class="chapter chapter-hero align-left" id="inicio" data-chapter="hero" aria-labelledby="h1" tabindex="-1">
     <div class="mobile-stage-spacer" aria-hidden="true">
+      <canvas class="scene-window"></canvas>
       <span class="scene-tip spacer-tip" id="spacer-tip" hidden>{t.hud.tapTip}</span>
     </div>
     <div class="panel">
@@ -33,7 +34,7 @@ const cvHref = `/api/cv/${lang}`;
   </section>
 
   <section class="chapter chapter-sec align-right" id="proyectos" data-chapter="projects" aria-labelledby="h-proy" tabindex="-1">
-    <div class="mobile-stage-spacer" aria-hidden="true"></div>
+    <div class="mobile-stage-spacer" aria-hidden="true"><canvas class="scene-window"></canvas></div>
     <div class="panel">
       <VoxRule />
       <h2 id="h-proy">{t.projects.title}</h2>
@@ -64,7 +65,7 @@ const cvHref = `/api/cv/${lang}`;
   </section>
 
   <section class="chapter chapter-sec align-left" id="sobre" data-chapter="about" aria-labelledby="h-sobre" tabindex="-1">
-    <div class="mobile-stage-spacer" aria-hidden="true"></div>
+    <div class="mobile-stage-spacer" aria-hidden="true"><canvas class="scene-window"></canvas></div>
     <div class="panel">
       <VoxRule />
       <h2 id="h-sobre">{t.about.title}</h2>
@@ -84,7 +85,7 @@ const cvHref = `/api/cv/${lang}`;
   </section>
 
   <section class="chapter chapter-sec align-right" id="trayectoria" data-chapter="background" aria-labelledby="h-tray" tabindex="-1">
-    <div class="mobile-stage-spacer" aria-hidden="true"></div>
+    <div class="mobile-stage-spacer" aria-hidden="true"><canvas class="scene-window"></canvas></div>
     <div class="panel">
       <VoxRule />
       <h2 id="h-tray">{t.background.title}</h2>
@@ -101,7 +102,7 @@ const cvHref = `/api/cv/${lang}`;
   </section>
 
   <section class="chapter chapter-contact align-left" id="contacto" data-chapter="contact" aria-labelledby="h-cont" tabindex="-1">
-    <div class="mobile-stage-spacer" aria-hidden="true"></div>
+    <div class="mobile-stage-spacer" aria-hidden="true"><canvas class="scene-window"></canvas></div>
     <div class="panel">
       <VoxRule />
       <h2 id="h-cont">{t.contact.title}</h2>

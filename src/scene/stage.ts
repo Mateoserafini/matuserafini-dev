@@ -35,8 +35,8 @@ const CHAPTERS: Chapter[] = [
   { id: 'contact', p: [-0.48, 1.32, 4.55], t: [0.02, 0.22, -0.04], shift: 0.23, W: 3.15, H: 2.6, termoTilt: 0, lidAngle: -0.24 },
 ];
 
-// Below DESKTOP_MIN each section has its own scene window (.mobile-stage-spacer), so these
-// framings have no horizontal shift and are sized for that wide-ish window.
+// Below DESKTOP_MIN each section has its own scene window (.mobile-stage-spacer) with a 2D
+// canvas, so these framings have no horizontal shift and are sized for that wide-ish window.
 const MOBILE_FRAMES: Pick<Chapter, 'p' | 't' | 'W' | 'H'>[] = [
   { p: [0.45, 1.32, 5.15], t: [0, 0.14, -0.04], W: 3.2, H: 2.65 },
   { p: [1.05, 1.1, 3.45], t: [0.1, 0.15, -0.25], W: 1.9, H: 1.75 },
@@ -50,11 +50,10 @@ const DESKTOP_MIN = 960;
 const INTERACTIVE = 'a,button,input,textarea,label,.scene-hud';
 const STEAM_COUNT = 8;
 const TORSO_Y = 24 * 0.028;
-// Mobile: how far the stage reaches above and below its window (never more than the gap to
-// the text), the camera orbit while a window crosses the screen, and the crossfade time.
-const BLEED = 8;
+// Mobile: camera orbit while a window crosses the screen, and how close to the screen a
+// window has to be to stay alive.
 const ORBIT = 0.25;
-const FADE_MS = 180;
+const NEAR = 100;
 // A touch that moves further than this is a scroll or a drag, not a tap.
 const TAP_SLOP = 10;
 const UP = new THREE.Vector3(0, 1, 0);
@@ -67,14 +66,24 @@ const TRAVEL_END = 0.25;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
 
+/** A mobile scene window: its copy of the rendered scene and its own eased state. */
+interface SceneWindow {
+  spacer: HTMLElement;
+  canvas: HTMLCanvasElement;
+  ctx: CanvasRenderingContext2D;
+  top: number;
+  height: number;
+  orbit: number;
+  joints: THREE.Euler[];
+}
+
 export interface SceneOptions {
-  stage: HTMLElement;
   canvas: HTMLCanvasElement;
   fallback: HTMLElement | null;
 }
 
 /** Builds the scene and starts the on-demand render loop. Throws if WebGL is unavailable. */
-export function initScene({ stage, canvas, fallback }: SceneOptions): void {
+export function initScene({ canvas, fallback }: SceneOptions): void {
   const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarseQuery = window.matchMedia('(pointer: coarse)');
   const isWide = () => window.innerWidth >= DESKTOP_MIN;
@@ -138,7 +147,13 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
   }
 
   const sections = CHAPTERS.map((c) => document.querySelector<HTMLElement>(`[data-chapter="${c.id}"]`));
-  const spacers = sections.map((s) => s?.querySelector<HTMLElement>('.mobile-stage-spacer') ?? null);
+  // Joints that ease towards their goal; each window keeps its own copy.
+  const eased = [mateo.head, mateo.armR.shoulder, mateo.armR.elbow, mateo.armL.shoulder, mateo.armL.elbow].map((g) => g.rotation);
+  const windows: SceneWindow[] = sections.map((s) => {
+    const spacer = s!.querySelector<HTMLElement>('.mobile-stage-spacer')!;
+    const view = spacer.querySelector('canvas')!;
+    return { spacer, canvas: view, ctx: view.getContext('2d')!, top: 0, height: 0, orbit: 0, joints: eased.map((e) => e.clone()) };
+  });
   const main = document.querySelector('main');
   const hintEl = document.getElementById('spacer-tip');
   const navLinks = document.querySelectorAll<HTMLElement>('[data-nav]');
@@ -170,18 +185,11 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
   let raf = 0;
   let lastNow: number | null = null;
   let resizePending = true;
-  // One frame is owed after the stage moves or resizes, even if it is off screen.
-  let needsFrame = true;
 
   // Mobile layout: document positions cached until the layout changes.
   let wide = isWide();
-  let windows: { top: number; height: number }[] = [];
   let sectionTops: number[] = [];
-  let shown = -1;
-  let offscreen = false;
-  let fadeTimer = 0;
   let orbit = 0;
-  let orbitGoal = 0;
 
   // Pointer work is coalesced and handled once per frame.
   let pendingMove: { x: number; y: number; target: EventTarget | null } | null = null;
@@ -207,70 +215,84 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     cur.lidAngle = goal.lidAngle;
   }
 
-  const onScreen = (i: number) => {
-    const win = windows[i];
-    return win.top + win.height > window.scrollY && win.top < window.scrollY + window.innerHeight;
-  };
+  const isNear = (win: SceneWindow) =>
+    win.top + win.height > window.scrollY - NEAR && win.top < window.scrollY + window.innerHeight + NEAR;
 
-  function nearestWindow() {
-    const centre = window.scrollY + window.innerHeight / 2;
-    const distance = windows.map((win) => Math.abs(win.top + win.height / 2 - centre));
-    return distance.indexOf(Math.min(...distance));
-  }
-
-  function placeStage() {
-    stage.style.top = `${windows[shown].top - BLEED}px`;
-    stage.style.height = `${windows[shown].height + 2 * BLEED}px`;
-  }
-
-  /** Points the camera at the chapter whose window holds the stage. */
-  function aimWindow() {
-    const c = MOBILE_CHAPTERS[shown];
-    goal.p.set(...c.p);
-    goal.t.set(...c.t);
-    goal.shift = 0;
-    goal.W = c.W;
-    goal.H = c.H;
-    goal.termoTilt = c.termoTilt;
-    goal.lidAngle = c.lidAngle;
-    scrollProgress = shown;
-    // -1 as the window enters from below, +1 as it leaves above.
-    const win = windows[shown];
+  // -ORBIT as the window enters from below, +ORBIT as it leaves above.
+  function orbitGoal(win: SceneWindow) {
     const across = (window.scrollY + window.innerHeight / 2 - win.top - win.height / 2) / ((window.innerHeight + win.height) / 2);
-    orbitGoal = reduced ? 0 : Math.max(-1, Math.min(1, across)) * ORBIT;
+    return reduced ? 0 : Math.max(-1, Math.min(1, across)) * ORBIT;
   }
 
-  function moveStage(index: number) {
-    shown = index;
-    placeStage();
-    aimWindow();
-    snapPose();
-    orbit = orbitGoal;
-    stage.style.opacity = '1';
-    resizePending = true;
-    needsFrame = true;
+  /** Sets camera, props and joints as that window last had them. */
+  function aimWindow(index: number) {
+    const c = MOBILE_CHAPTERS[index];
+    const win = windows[index];
+    cur.p.set(...c.p);
+    cur.t.set(...c.t);
+    cur.shift = 0;
+    cur.W = c.W;
+    cur.H = c.H;
+    cur.termoTilt = c.termoTilt;
+    cur.lidAngle = c.lidAngle;
+    scrollProgress = index;
+    orbit = win.orbit;
+    eased.forEach((e, n) => e.copy(win.joints[n]));
+    termo.rotation.z = cur.termoTilt;
+    notebook.hinge.rotation.x = cur.lidAngle;
+    cam.aspect = win.canvas.width / win.canvas.height;
+    cam.updateProjectionMatrix();
+    frameCamera();
   }
 
-  function sampleWindows() {
-    const nearest = nearestWindow();
-    if (nearest !== shown && !fadeTimer) {
-      // Both windows on screen: fade out before moving so the jump is not seen.
-      if (!reduced && onScreen(shown) && onScreen(nearest)) {
-        stage.style.opacity = '0';
-        fadeTimer = window.setTimeout(() => {
-          fadeTimer = 0;
-          moveStage(nearestWindow());
-          sampleScroll();
-          schedule();
-        }, FADE_MS);
-      } else {
-        moveStage(nearest);
-      }
+  /** Renders one chapter and copies it into its window. A damping of 1 settles the pose. */
+  function paintWindow(index: number, now: number, damp: number) {
+    const win = windows[index];
+    const { width, height } = win.canvas;
+    // A lost context renders nothing; keep the picture the window already has.
+    if (renderer.getContext().isContextLost() || !width || !height) return;
+    win.orbit = lerp(win.orbit, orbitGoal(win), damp);
+    aimWindow(index);
+    if (reduced) applyStaticPose();
+    else {
+      poseScene(now, damp);
+      win.joints.forEach((joint, n) => joint.copy(eased[n]));
     }
-    aimWindow();
-    offscreen = !onScreen(shown);
+    const ratio = renderer.getPixelRatio();
+    renderer.setViewport(0, 0, width / ratio, height / ratio);
+    renderer.render(scene, cam);
+    win.ctx.clearRect(0, 0, width, height);
+    // The viewport starts at the bottom left of the buffer, drawImage at the top left.
+    win.ctx.drawImage(canvas, 0, canvas.height - height, width, height, 0, 0, width, height);
+  }
 
-    // Navigation follows the section being read, not the closest window.
+  function resizeRenderer(width: number, height: number, ratio: number) {
+    if (width === w && height === h && ratio === renderer.getPixelRatio()) return;
+    w = width;
+    h = height;
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(w, h, false);
+  }
+
+  /** Fits every window canvas to its box. Resizing clears it, so it is repainted at once. */
+  function sizeWindows(repaint: boolean) {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const boxes = windows.map(({ canvas: view }) => [view.clientWidth, view.clientHeight]);
+    resizeRenderer(Math.max(1, ...boxes.map((b) => b[0])), Math.max(1, ...boxes.map((b) => b[1])), ratio);
+    windows.forEach((win, i) => {
+      const width = Math.floor(boxes[i][0] * ratio);
+      const height = Math.floor(boxes[i][1] * ratio);
+      const resized = win.canvas.width !== width || win.canvas.height !== height;
+      if (resized) Object.assign(win.canvas, { width, height });
+      if (resized || repaint) {
+        win.orbit = orbitGoal(win);
+        paintWindow(i, performance.now(), 1);
+      }
+    });
+  }
+
+  // Navigation follows the section being read.
+  function sampleReading() {
     const centre = window.scrollY + window.innerHeight / 2;
     const reading = Math.max(0, sectionTops.filter((top) => top <= centre).length - 1);
     if (reading !== activeIndex) {
@@ -280,10 +302,8 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
   }
 
   function sampleScroll() {
-    if (!wide) return sampleWindows();
+    if (!wide) return sampleReading();
     const vh = window.innerHeight || 900;
-
-    stage.style.opacity = '1';
 
     // Hold each chapter's pose while its section is read, however long it is, and travel
     // to the next one only while the boundary between both sections crosses the viewport.
@@ -330,25 +350,30 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     hudEl?.classList.toggle('hud-left', chId === 'projects' || chId === 'background');
   }
 
+  // Only the full-screen canvas gives way to the fallback; windows keep their picture.
+  function syncContext() {
+    const blank = contextLost && wide;
+    canvas.hidden = blank;
+    if (fallback) fallback.hidden = !blank;
+  }
+
   /** Re-reads the layout: viewport size, breakpoint and the position of every scene window. */
   function measure() {
+    const crossed = wide !== isWide();
     wide = isWide();
-    if (wide) {
-      window.clearTimeout(fadeTimer);
-      fadeTimer = 0;
-      shown = -1;
-      offscreen = false;
-      stage.style.top = stage.style.height = '';
-    } else {
+    syncContext();
+    if (!wide) {
       const docTop = (el: Element | null) => (el?.getBoundingClientRect().top ?? 0) + window.scrollY;
-      windows = spacers.map((el) => ({ top: docTop(el), height: el?.offsetHeight ?? 0 }));
       sectionTops = sections.map(docTop);
-      if (shown < 0) moveStage(nearestWindow());
-      else placeStage();
+      for (const win of windows) {
+        win.top = docTop(win.spacer);
+        win.height = win.spacer.offsetHeight;
+      }
+      if (!contextLost) sizeWindows(crossed);
     }
     resizePending = true;
     sampleScroll();
-    redraw();
+    schedule();
   }
 
   function frameCamera() {
@@ -366,22 +391,29 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
 
   function applySize() {
     resizePending = false;
-    // On mobile the stage is sized to its window, so a sliding address bar leaves it alone.
-    const nextW = Math.max(1, wide ? window.innerWidth : stage.clientWidth);
-    const nextH = Math.max(1, wide ? window.innerHeight : stage.clientHeight);
-    // Full-viewport touch screens get fewer pixels; the small mobile window can afford sharp ones.
-    const ratio = Math.min(window.devicePixelRatio || 1, wide && isLite() ? 1.5 : 2);
-    if (nextW === w && nextH === h && ratio === renderer.getPixelRatio()) return;
-    w = nextW;
-    h = nextH;
-    renderer.setPixelRatio(ratio);
-    renderer.setSize(w, h, false);
+    // Full-viewport touch screens get fewer pixels.
+    const ratio = Math.min(window.devicePixelRatio || 1, isLite() ? 1.5 : 2);
+    resizeRenderer(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight), ratio);
+    // Mobile painting leaves its own viewport and aspect behind.
+    renderer.setViewport(0, 0, w, h);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
   }
 
   function hitTest(clientX: number, clientY: number): string | null {
-    const rect = canvas.getBoundingClientRect();
+    let target = canvas;
+    if (!wide) {
+      const index = windows.findIndex(({ canvas: view }) => {
+        const r = view.getBoundingClientRect();
+        return clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+      });
+      if (index < 0) return null;
+      aimWindow(index);
+      scene.updateMatrixWorld();
+      cam.updateMatrixWorld();
+      target = windows[index].canvas;
+    }
+    const rect = target.getBoundingClientRect();
     pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     if (Math.abs(pointer.x) > 1 || Math.abs(pointer.y) > 1) return null;
@@ -457,10 +489,14 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     cur.H = lerp(cur.H, goal.H, damp);
     cur.termoTilt = lerp(cur.termoTilt, goal.termoTilt, damp);
     cur.lidAngle = lerp(cur.lidAngle, goal.lidAngle, damp);
-    orbit = lerp(orbit, orbitGoal, damp);
 
     frameCamera();
+    advance(dt);
+    poseScene(now, damp);
+  }
 
+  /** What happens once per frame however many windows are painted. */
+  function advance(dt: number) {
     yaw += (ptx * 0.1 - yaw) * (1 - Math.exp(-4.5 * dt));
     pitch += (pty * 0.028 - pitch) * (1 - Math.exp(-4.5 * dt));
     root.rotation.y = yaw;
@@ -469,7 +505,9 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     wavePulse = Math.max(0, wavePulse - dt);
     catBounce = Math.max(0, catBounce - dt);
     steamBoost = Math.max(0, steamBoost - dt);
+  }
 
+  function poseScene(now: number, damp: number) {
     const t = now * 0.001;
 
     mateo.torso.position.y = TORSO_Y + Math.sin(t * 2.0) * 0.007;
@@ -495,17 +533,17 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     const waveRElZ = -1.24 + Math.sin(t * 7.2) * 0.26;
 
     const aR = mateo.armR;
-    aR.shoulder.rotation.x = lerp(aR.shoulder.rotation.x, lerp(restRShX, waveRShX, waveAmt), damp * 1.6);
-    aR.shoulder.rotation.z = lerp(aR.shoulder.rotation.z, lerp(restRShZ, waveRShZ, waveAmt), damp * 1.6);
-    aR.elbow.rotation.x = lerp(aR.elbow.rotation.x, lerp(restRElX, waveRElX, waveAmt), damp * 1.7);
-    aR.elbow.rotation.z = lerp(aR.elbow.rotation.z, lerp(restRElZ, waveRElZ, waveAmt), damp * 1.7);
+    aR.shoulder.rotation.x = lerp(aR.shoulder.rotation.x, lerp(restRShX, waveRShX, waveAmt), Math.min(1, damp * 1.6));
+    aR.shoulder.rotation.z = lerp(aR.shoulder.rotation.z, lerp(restRShZ, waveRShZ, waveAmt), Math.min(1, damp * 1.6));
+    aR.elbow.rotation.x = lerp(aR.elbow.rotation.x, lerp(restRElX, waveRElX, waveAmt), Math.min(1, damp * 1.7));
+    aR.elbow.rotation.z = lerp(aR.elbow.rotation.z, lerp(restRElZ, waveRElZ, waveAmt), Math.min(1, damp * 1.7));
 
     const leftElX = -1.16 + Math.sin(t * 10.5 + 1.2) * 0.045 * isProjects;
     const aL = mateo.armL;
-    aL.shoulder.rotation.x = lerp(aL.shoulder.rotation.x, -0.58, damp * 1.4);
-    aL.shoulder.rotation.z = lerp(aL.shoulder.rotation.z, 0.14, damp * 1.4);
-    aL.elbow.rotation.x = lerp(aL.elbow.rotation.x, leftElX, damp * 1.5);
-    aL.elbow.rotation.z = lerp(aL.elbow.rotation.z, -0.2, damp * 1.5);
+    aL.shoulder.rotation.x = lerp(aL.shoulder.rotation.x, -0.58, Math.min(1, damp * 1.4));
+    aL.shoulder.rotation.z = lerp(aL.shoulder.rotation.z, 0.14, Math.min(1, damp * 1.4));
+    aL.elbow.rotation.x = lerp(aL.elbow.rotation.x, leftElX, Math.min(1, damp * 1.5));
+    aL.elbow.rotation.z = lerp(aL.elbow.rotation.z, -0.2, Math.min(1, damp * 1.5));
 
     notebook.hinge.rotation.x = cur.lidAngle;
     const boost = steamBoost > 0 ? Math.sin(Math.min(1, steamBoost) * Math.PI) : 0;
@@ -528,16 +566,18 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     });
   }
 
-  const canRender = () => !document.hidden && !contextLost && (!offscreen || needsFrame);
+  // On mobile only windows near the screen move, and none does under reduced motion.
+  const canRender = () => !document.hidden && !contextLost && (wide || (!reduced && windows.some(isNear)));
 
   function tick(now: number) {
     raf = 0;
     if (!canRender()) {
+      // Pointer positions are stale once the page has moved on.
+      pendingMove = pendingDown = null;
       lastNow = null;
       return;
     }
-    if (resizePending) applySize();
-    needsFrame = false;
+    if (wide && resizePending) applySize();
 
     const dt = lastNow === null ? 1 / 60 : Math.min(0.05, (now - lastNow) / 1000);
     lastNow = now;
@@ -546,7 +586,7 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
       // Static pose and instant camera: one frame per event, no loop.
       pendingMove = null;
       pendingDown = null;
-      ptx = pty = yaw = pitch = orbit = 0;
+      ptx = pty = yaw = pitch = 0;
       wavePulse = catBounce = steamBoost = 0;
       snapPose();
       frameCamera();
@@ -557,19 +597,22 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     }
 
     processPointer();
-    animate(now, dt);
-    renderer.render(scene, cam);
-    // Idle breathing, tail and steam keep running while the stage is on screen.
+    if (wide) {
+      animate(now, dt);
+      renderer.render(scene, cam);
+    } else {
+      advance(dt);
+      const damp = 1 - Math.exp(-5.8 * dt);
+      windows.forEach((win, i) => {
+        if (isNear(win)) paintWindow(i, now, damp);
+      });
+    }
+    // Idle breathing, tail and steam keep running while the scene is on screen.
     raf = requestAnimationFrame(tick);
   }
 
   function schedule() {
     if (!raf && canRender()) raf = requestAnimationFrame(tick);
-  }
-
-  function redraw() {
-    needsFrame = true;
-    schedule();
   }
 
   window.addEventListener(
@@ -605,7 +648,7 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     (e) => {
       const start = touchStart;
       touchStart = null;
-      if (!start || reduced || offscreen || Math.hypot(e.clientX - start.x, e.clientY - start.y) > TAP_SLOP) return;
+      if (!start || reduced || Math.hypot(e.clientX - start.x, e.clientY - start.y) > TAP_SLOP) return;
       pendingDown = start;
       schedule();
     },
@@ -625,14 +668,20 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
   document.addEventListener('visibilitychange', schedule);
   coarseQuery.addEventListener('change', () => {
     resizePending = true;
-    redraw();
+    schedule();
   });
   reducedQuery.addEventListener('change', (e) => {
     reduced = e.matches;
     if (reduced) document.body.classList.remove('scene-hover');
     syncHint();
     sampleScroll();
-    redraw();
+    if (!wide && !contextLost) {
+      // Windows are painted up front, so each needs the pose of the new setting now.
+      ptx = pty = yaw = pitch = wavePulse = catBounce = steamBoost = 0;
+      root.rotation.set(0, 0, 0);
+      sizeWindows(true);
+    }
+    schedule();
   });
 
   // Keyboard-accessible equivalent of clicking a model.
@@ -650,18 +699,17 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     contextLost = true;
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    canvas.hidden = true;
-    if (fallback) fallback.hidden = false;
+    syncContext();
     syncHint();
   });
   // three.js re-uploads GPU resources on its own restore handler; we resume rendering.
   canvas.addEventListener('webglcontextrestored', () => {
     contextLost = false;
-    canvas.hidden = false;
-    if (fallback) fallback.hidden = true;
+    syncContext();
     syncHint();
     resizePending = true;
-    redraw();
+    if (!wide) sizeWindows(true);
+    schedule();
   });
 
   if (hudEl && footEl && 'IntersectionObserver' in window) {
@@ -671,8 +719,7 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     ).observe(footEl);
   }
 
-  canvas.hidden = false;
-  if (fallback) fallback.hidden = true;
+  syncContext();
   syncHint();
   measure();
   syncUI();
