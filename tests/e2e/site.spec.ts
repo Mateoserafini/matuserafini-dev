@@ -251,7 +251,7 @@ test.describe('projects', () => {
     test(`shows exactly the three current projects with screenshots on ${path}`, async ({ page }) => {
       await page.goto(path);
       const cards = page.locator('#proyectos article');
-      await expect(cards.locator('h3')).toHaveText(['Modular Hub', 'Cumpa', 'Gestora de Alumnos']);
+      await expect(cards.locator('h3')).toHaveText(['Modular Hub', 'Gestora de Alumnos', 'Cumpa']);
       await expect(cards.locator('.shot img')).toHaveCount(3);
     });
   }

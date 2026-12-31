@@ -21,9 +21,9 @@ Instrucciones y contexto permanente del proyecto para Antigravity (y cualquier a
 - **Idiomas:** Español (ES) por defecto + selector a Inglés (EN).
 - **Proyectos activos a mostrar:**
   1. **Modular Hub** (proyecto estrella) — `https://modular-hub.matuserafini.com` · `https://github.com/Mateoserafini/utilities-modular-hub`
-  2. **Cumpa** (TFI UTN con Gonzalo Vega) — `https://cumpa.vercel.app/` · `https://github.com/Mateoserafini/cumpa` · `https://youtu.be/pB1uiBZF01Y`
-  3. **Gestora de Alumnos** (PWA para profesoras de secundario) — `https://gestora-alumnos.matuserafini.com` · `https://github.com/Mateoserafini/gestor-alumnos`. No decir que ya se usa con alumnos reales hasta que Mateo lo confirme.
-  - Solo estos tres. **Kit Korean Translation** se sacó del sitio el 2026-12-27.
+  2. **Gestora de Alumnos** (PWA para profesoras de secundario) — `https://gestora-alumnos.matuserafini.com` · `https://github.com/Mateoserafini/gestor-alumnos`. No decir que ya se usa con alumnos reales hasta que Mateo lo confirme.
+  3. **Cumpa** (TFI UTN con Gonzalo Vega) — `https://cumpa.vercel.app/` · `https://github.com/Mateoserafini/cumpa` · `https://youtu.be/pB1uiBZF01Y`
+  - Solo estos tres y en este orden, igual que en el CV. **Kit Korean Translation** se sacó del sitio el 2026-12-27.
 - **Nivel de inglés:** A2, B1 en curso.
 - **Fuente de verdad del perfil:** `C:\dev\Actualizador-de-contexto\documentacion\perfil-tecnico-general.md` (Hoja de Verdad). La página y los CVs se alinean a ella.
 - **Skills:** no listar Gemini API; la IA se menciona solo como flujo de trabajo.
