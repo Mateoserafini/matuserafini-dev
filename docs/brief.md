@@ -16,7 +16,7 @@
 
 ## 2. Posicionamiento
 
-- **Rol:** Product Engineer *(alternativa: Full-Stack Product Engineer)*.
+- **Rol:** Full-Stack Developer | Product Engineer.
 - **Propuesta de valor:**
   - **ES:** *"Diseño, construyo y llevo a producción aplicaciones web completas — combinando ingeniería de software, criterio de producto y flujos de trabajo con IA."*
   - **EN:** *"I design, build, and ship full-stack web applications end to end — combining software engineering, product thinking, and AI-assisted workflows."*
@@ -32,7 +32,7 @@
 
 ## 4. Formación y experiencia
 
-- **Técnico Superior en Programación — UTN (Córdoba).** Cursada finalizada; examen final en **marzo**.
+- **Tecnicatura Universitaria en Programación — UTN (Córdoba).** Cursada finalizada; examen final en **marzo de 2027**.
   Mostrar como *"Cursada finalizada / En instancia de examen final"* y actualizar a *"Egresado"* al rendir.
 - **Técnico en Programación** — Instituto Técnico La Falda (2016–2022).
 - *(Opcional / secundario: Desarrollo Full Stack — CoderHouse, 2023–2024.)*
@@ -43,7 +43,7 @@
 
 - **Frontend:** TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.
 - **Backend & datos:** Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon / Docker), Drizzle, Prisma, Zod, SQL.
-- **Auth, integraciones e IA:** JWT (access + refresh httpOnly), Google OAuth, Gemini API, Resend, Cloudinary.
+- **Auth e integraciones:** JWT (access + refresh httpOnly), Google OAuth, Upstash QStash (Web Push), Resend, Cloudinary.
 - **Calidad & deploy:** Vitest, Supertest, Testing Library, Playwright, GitHub Actions, pnpm workspaces, Vercel, Docker, Git/GitHub.
 - **Idiomas:** español (nativo), inglés (A2, B1 en curso).
 
@@ -123,7 +123,7 @@ con mate, termo, notebook, el gato y, más adelante, el avatar de Mateo. La esce
 ## 10. Secciones
 
 1. **Navbar:** isotipo + `Proyectos`, `Sobre mí`, `Contacto` + selector `ES / EN`.
-2. **Hero:** diorama voxel + nombre + Product Engineer + propuesta de valor + CTAs (`Ver proyectos`, `Contactame`, GitHub, LinkedIn).
+2. **Hero:** diorama voxel + nombre + Full-Stack Developer | Product Engineer + propuesta de valor + CTAs (`Ver proyectos`, `Contactame`, GitHub, LinkedIn).
 3. **Proyectos:** Modular Hub y Cumpa (capturas reales, problema, rol, stack, demo y repo).
 4. **Sobre mí & stack:** presentación breve y humana + stack agrupado (sin barras de porcentaje).
 5. **Trayectoria:** UTN y Técnico La Falda (incluye ayudantía).

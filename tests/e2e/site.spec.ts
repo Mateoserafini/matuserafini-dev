@@ -242,7 +242,7 @@ test.describe('CV download', () => {
       page.waitForEvent('download'),
       page.locator('.ctas').getByRole('link', { name: 'Download CV' }).click(),
     ]);
-    expect(download.suggestedFilename()).toBe('CV_Mateo_Serafini_Product_Engineer_EN.pdf');
+    expect(download.suggestedFilename()).toBe('CV_Mateo_Serafini_FullStack_EN.pdf');
   });
 });
 
@@ -253,6 +253,37 @@ test.describe('projects', () => {
       const cards = page.locator('#proyectos article');
       await expect(cards.locator('h3')).toHaveText(['Modular Hub', 'Cumpa', 'Gestora de Alumnos']);
       await expect(cards.locator('.shot img')).toHaveCount(3);
+    });
+  }
+});
+
+test.describe('profile facts match the CV', () => {
+  const role = 'Full-Stack Developer | Product Engineer';
+  const cases = [
+    {
+      path: '/',
+      degree: 'Tecnicatura Universitaria en Programación',
+      oldDegree: 'Técnico Superior',
+      tests: '1.373 tests unitarios/integración y 40 tests E2E en Playwright',
+    },
+    {
+      path: '/en/',
+      degree: 'University Technician in Programming',
+      oldDegree: 'Higher Technician',
+      tests: '1,373 unit/integration tests and 40 Playwright E2E tests',
+    },
+  ];
+  for (const c of cases) {
+    test(`role, degree, skills and test counts on ${c.path}`, async ({ page }) => {
+      await page.goto(c.path);
+      await expect(page.locator('.hero-role')).toHaveText(role);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', new RegExp(role.replace('|', '\\|')));
+      await expect(page.locator('#sobre')).toContainText(c.degree);
+      await expect(page.locator('#trayectoria')).toContainText(c.degree);
+      await expect(page.locator('main')).not.toContainText(c.oldDegree);
+      await expect(page.locator('#sobre .stack')).toContainText('Upstash QStash (Web Push)');
+      await expect(page.locator('main')).not.toContainText('Gemini');
+      await expect(page.locator('#gestora-alumnos')).toContainText(c.tests);
     });
   }
 });

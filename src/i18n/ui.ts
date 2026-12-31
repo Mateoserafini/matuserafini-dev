@@ -49,9 +49,9 @@ export interface Dict {
 const es: Dict = {
   htmlLang: 'es',
   locale: 'es_AR',
-  title: 'Mateo Serafini, Product Engineer',
+  title: 'Mateo Serafini, Full-Stack Developer | Product Engineer',
   description:
-    'Portafolio de Mateo Serafini, Product Engineer en Córdoba, Argentina. Proyectos full-stack en producción, arquitectura web y flujos de trabajo con IA.',
+    'Portafolio de Mateo Serafini, Full-Stack Developer | Product Engineer en Córdoba, Argentina. Proyectos full-stack en producción, arquitectura web y flujos de trabajo con IA.',
   skip: 'Saltar al contenido',
   brandLabel: 'Mateo Serafini, inicio',
   navLabel: 'Principal',
@@ -61,7 +61,7 @@ const es: Dict = {
   sceneLabel:
     'Escena voxel del rincón de Mateo: Mateo con buzo verde bosque, su gato gris, mate imperial, termo Stanley con stickers y notebook con código',
   hero: {
-    role: 'Product Engineer',
+    role: 'Full-Stack Developer | Product Engineer',
     vp: 'Diseño, construyo y llevo a producción aplicaciones web completas, combinando ingeniería de software, criterio de producto y flujos de trabajo con IA.',
     ctaProjects: 'Ver proyectos',
     ctaContact: 'Contactame',
@@ -116,7 +116,7 @@ const es: Dict = {
           { dt: 'Arquitectura', dd: 'Monorepo pnpm con <code>@gestora/shared</code> para los esquemas Zod y el cálculo de la nota final, y la API como una sola función en Vercel.' },
           { dt: 'Stack', dd: 'React 19, TypeScript, Tailwind 4 y Vite en el frontend; Express 5, PostgreSQL (Neon) y Drizzle en el backend.' },
           { dt: 'Acceso', dd: 'JWT (access en memoria y refresh rotativo en cookie httpOnly), Google, verificación por email con Resend y demos que vencen a las 24 horas.' },
-          { dt: 'Calidad y deploy', dd: 'Vitest, Supertest y Playwright; CI en GitHub Actions; desplegado en Vercel.' },
+          { dt: 'Calidad y deploy', dd: 'Vitest y Supertest: 1.373 tests unitarios/integración y 40 tests E2E en Playwright; CI en GitHub Actions; desplegado en Vercel.' },
         ],
         links: [
           { href: 'https://gestora-alumnos.matuserafini.com', label: 'Ver app en vivo' },
@@ -130,11 +130,11 @@ const es: Dict = {
     title: 'Sobre mí',
     intro:
       'Soy Mateo, de Córdoba, Argentina. Me gusta agarrar una idea desde cero y llevarla hasta producción: pensar el producto, modelar la base de datos, armar la API y pulir la interfaz.',
-    body: 'Ya terminé de cursar la carrera de Técnico Superior en Programación en la UTN y en marzo de 2027 rindo el examen final. Hoy trabajo con flujos de desarrollo asistidos por IA y casi siempre con el mate cerca de la compu.',
+    body: 'Ya terminé de cursar la Tecnicatura Universitaria en Programación en la UTN y en marzo de 2027 rindo el examen final. Hoy trabajo con flujos de desarrollo asistidos por IA y casi siempre con el mate cerca de la compu.',
     stack: [
       { color: 'var(--orange)', name: 'Frontend', items: 'TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.' },
       { color: 'var(--amber)', name: 'Backend y datos', items: 'Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon, Docker), Drizzle, Prisma, Zod, SQL.' },
-      { color: 'var(--pink)', name: 'Auth, integraciones e IA', items: 'JWT (access + refresh httpOnly), Google OAuth, Gemini API, Resend, Cloudinary.' },
+      { color: 'var(--pink)', name: 'Auth e integraciones', items: 'JWT (access + refresh httpOnly), Google OAuth, Upstash QStash (Web Push), Resend, Cloudinary.' },
       { color: 'var(--teal)', name: 'Calidad y deploy', items: 'Vitest, Supertest, Testing Library, Playwright, GitHub Actions, pnpm workspaces, Vercel, Docker, Git/GitHub.' },
       { color: 'var(--blue)', name: 'Idiomas', items: 'Español (nativo), inglés (A2, B1 en curso).' },
     ],
@@ -142,7 +142,7 @@ const es: Dict = {
   background: {
     title: 'Trayectoria',
     items: [
-      { title: 'Técnico Superior en Programación', org: 'UTN, Córdoba', text: 'Cursada finalizada. En instancia de examen final, que rindo en marzo de 2027.' },
+      { title: 'Tecnicatura Universitaria en Programación', org: 'UTN, Córdoba', text: 'Cursada finalizada. En instancia de examen final, que rindo en marzo de 2027.' },
       {
         title: 'Técnico en Programación',
         org: 'Instituto Técnico La Falda (2016 a 2022)',
@@ -175,9 +175,9 @@ const es: Dict = {
 const en: Dict = {
   htmlLang: 'en',
   locale: 'en_US',
-  title: 'Mateo Serafini, Product Engineer',
+  title: 'Mateo Serafini, Full-Stack Developer | Product Engineer',
   description:
-    'Portfolio of Mateo Serafini, Product Engineer in Córdoba, Argentina. Full-stack projects in production, web architecture and AI-assisted workflows.',
+    'Portfolio of Mateo Serafini, Full-Stack Developer | Product Engineer in Córdoba, Argentina. Full-stack projects in production, web architecture and AI-assisted workflows.',
   skip: 'Skip to content',
   brandLabel: 'Mateo Serafini, home',
   navLabel: 'Main',
@@ -187,7 +187,7 @@ const en: Dict = {
   sceneLabel:
     "Voxel scene of Mateo's corner: Mateo in a forest-green hoodie, his grey tabby cat, imperial mate, Stanley thermos with stickers and laptop with code",
   hero: {
-    role: 'Product Engineer',
+    role: 'Full-Stack Developer | Product Engineer',
     vp: 'I design, build, and ship full-stack web applications end to end, combining software engineering, product thinking, and AI-assisted workflows.',
     ctaProjects: 'View projects',
     ctaContact: 'Get in touch',
@@ -242,7 +242,7 @@ const en: Dict = {
           { dt: 'Architecture', dd: 'pnpm monorepo with <code>@gestora/shared</code> for Zod schemas and the final grade rule, and the API as a single function on Vercel.' },
           { dt: 'Stack', dd: 'React 19, TypeScript, Tailwind 4 and Vite on the frontend; Express 5, PostgreSQL (Neon) and Drizzle on the backend.' },
           { dt: 'Auth', dd: 'JWT (in-memory access token and rotating httpOnly refresh cookie), Google sign-in, email verification via Resend, and demos that expire after 24 hours.' },
-          { dt: 'Quality and deploy', dd: 'Vitest, Supertest and Playwright; GitHub Actions CI; hosted on Vercel.' },
+          { dt: 'Quality and deploy', dd: 'Vitest and Supertest: 1,373 unit/integration tests and 40 Playwright E2E tests; GitHub Actions CI; hosted on Vercel.' },
         ],
         links: [
           { href: 'https://gestora-alumnos.matuserafini.com', label: 'Live app' },
@@ -256,11 +256,11 @@ const en: Dict = {
     title: 'About me',
     intro:
       'I am Mateo, from Córdoba, Argentina. I enjoy taking a product from an early idea to production: shaping the UX, modeling the database, writing the API and polishing the frontend.',
-    body: 'I finished all coursework for the Higher Technician degree in Programming at UTN and take my final exam in March 2027. I work daily with AI-assisted development workflows, usually with a mate right next to my laptop.',
+    body: 'I finished all coursework for the University Technician in Programming degree at UTN and take my final exam in March 2027. I work daily with AI-assisted development workflows, usually with a mate right next to my laptop.',
     stack: [
       { color: 'var(--orange)', name: 'Frontend', items: 'TypeScript, React 19, Vite, Tailwind CSS, Astro, Zustand, TanStack Query.' },
       { color: 'var(--amber)', name: 'Backend and data', items: 'Node.js, Express 5, Python, FastAPI, PostgreSQL (Neon, Docker), Drizzle, Prisma, Zod, SQL.' },
-      { color: 'var(--pink)', name: 'Auth, APIs and AI', items: 'JWT (access + httpOnly refresh), Google OAuth, Gemini API, Resend, Cloudinary.' },
+      { color: 'var(--pink)', name: 'Auth and integrations', items: 'JWT (access + httpOnly refresh), Google OAuth, Upstash QStash (Web Push), Resend, Cloudinary.' },
       { color: 'var(--teal)', name: 'Quality and deploy', items: 'Vitest, Supertest, Testing Library, Playwright, GitHub Actions, pnpm workspaces, Vercel, Docker, Git/GitHub.' },
       { color: 'var(--blue)', name: 'Languages', items: 'Spanish (native), English (A2, B1 in progress).' },
     ],
@@ -268,7 +268,7 @@ const en: Dict = {
   background: {
     title: 'Background',
     items: [
-      { title: 'Higher Technician in Programming', org: 'UTN, Córdoba', text: 'Coursework completed; final exam scheduled for March 2027.' },
+      { title: 'University Technician in Programming', org: 'UTN, Córdoba', text: 'Coursework completed; final exam scheduled for March 2027.' },
       {
         title: 'Technician in Programming',
         org: 'Instituto Técnico La Falda (2016 to 2022)',

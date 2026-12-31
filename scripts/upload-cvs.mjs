@@ -8,7 +8,7 @@ if (!token) {
 }
 
 for (const lang of ['es', 'en']) {
-  const file = `CVs/CV_Mateo_Serafini_Product_Engineer_${lang.toUpperCase()}.pdf`;
+  const file = `CVs/CV_Mateo_Serafini_FullStack_${lang.toUpperCase()}.pdf`;
   const body = await readFile(file);
   const blob = await put(`cv/${lang}.pdf`, body, {
     access: 'private',

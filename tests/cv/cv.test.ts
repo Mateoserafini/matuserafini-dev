@@ -40,7 +40,7 @@ describe('GET /api/cv/[lang]', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('application/pdf');
     expect(res.headers.get('content-disposition')).toBe(
-      `attachment; filename="CV_Mateo_Serafini_Product_Engineer_${suffix}.pdf"`,
+      `attachment; filename="CV_Mateo_Serafini_FullStack_${suffix}.pdf"`,
     );
     expect(res.headers.get('cache-control')).toBe('public, max-age=0, s-maxage=3600');
     expect(new Uint8Array(await res.arrayBuffer())).toEqual(bytes);

@@ -252,6 +252,7 @@ main{position:relative;z-index:2}
   font:700 clamp(1.35rem,2.3vw,1.85rem)/1.15 var(--display);
   letter-spacing:-.02em;
   color:var(--verde);
+  text-wrap:balance;
 }
 .hero-vp{
   margin-top:20px;

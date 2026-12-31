@@ -1,6 +1,6 @@
 # matuserafini.com
 
-Personal portfolio of Mateo Serafini, Product Engineer from Córdoba, Argentina.
+Personal portfolio of Mateo Serafini, Full-Stack Developer | Product Engineer from Córdoba, Argentina.
 Spanish at `/`, English at `/en/`, with a voxel diorama of Mateo's desk built in Three.js.
 
 ## Stack
@@ -39,7 +39,7 @@ Without them the endpoint answers `503 not_configured` and the form suggests wri
 
 The CV PDFs are never committed (`CVs/` is git-ignored). They are served by
 `/api/cv/es` and `/api/cv/en` from a private Vercel Blob store (`cv/es.pdf`, `cv/en.pdf`).
-To publish a new version, replace `CVs/CV_Mateo_Serafini_Product_Engineer_{ES,EN}.pdf`, then:
+To publish a new version, replace `CVs/CV_Mateo_Serafini_FullStack_{ES,EN}.pdf`, then:
 
 ```sh
 vercel env pull .env.local   # once, to get BLOB_READ_WRITE_TOKEN

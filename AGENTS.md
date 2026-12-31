@@ -14,7 +14,7 @@ Instrucciones y contexto permanente del proyecto para Antigravity (y cualquier a
 
 ## 2. Reglas de contenido y posicionamiento (no negociables)
 
-- **Rol:** `Product Engineer` (nunca "Junior", "Estudiante de...", ni "AI Engineer" puro).
+- **Rol:** `Full-Stack Developer | Product Engineer` (nunca "Junior", "Estudiante de...", ni "AI Engineer" puro).
 - **Propuesta de valor:**
   - ES: *"Diseño, construyo y llevo a producción aplicaciones web completas — combinando ingeniería de software, criterio de producto y flujos de trabajo con IA."*
   - EN: *"I design, build, and ship full-stack web applications end to end — combining software engineering, product thinking, and AI-assisted workflows."*
@@ -25,9 +25,10 @@ Instrucciones y contexto permanente del proyecto para Antigravity (y cualquier a
   3. **Gestora de Alumnos** (PWA para profesoras de secundario) — `https://gestora-alumnos.matuserafini.com` · `https://github.com/Mateoserafini/gestor-alumnos`. No decir que ya se usa con alumnos reales hasta que Mateo lo confirme.
   - Solo estos tres. **Kit Korean Translation** se sacó del sitio el 2026-12-27.
 - **Nivel de inglés:** A2, B1 en curso.
-- **La página es la fuente de verdad** para el CV y los demás perfiles.
+- **Fuente de verdad del perfil:** `C:\dev\Actualizador-de-contexto\documentacion\perfil-tecnico-general.md` (Hoja de Verdad). La página y los CVs se alinean a ella.
+- **Skills:** no listar Gemini API; la IA se menciona solo como flujo de trabajo.
 - **Formación:**
-  - Técnico Superior en Programación — UTN Córdoba (*"Cursada finalizada / En instancia de examen final"* — se rinde en marzo).
+  - Tecnicatura Universitaria en Programación (EN: University Technician in Programming) — UTN Córdoba (*"Cursada finalizada / En instancia de examen final"* — se rinde en marzo de 2027).
   - Técnico en Programación — Instituto Técnico La Falda (2016–2022), incluyendo ayudantía de cátedra 2022 en 1–2 líneas.
 - **Excluido del sitio (nunca agregar):** hobbies, Olimpiadas INET, CoderZ, edad, listas genéricas de soft skills, Office/Canva/Photoshop, Bootstrap.
 - **Firma de footer:** isotipo mate+código + *"Hecho con mate y código por Mateo Serafini"* (EN: *"Made with mate and code by Mateo Serafini"*), linkeando a `https://matuserafini.com`.

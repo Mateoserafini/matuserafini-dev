@@ -4,8 +4,8 @@ import { BlobNotFoundError, get } from '@vercel/blob';
 export const prerender = false;
 
 const FILENAMES: Record<string, string> = {
-  es: 'CV_Mateo_Serafini_Product_Engineer_ES.pdf',
-  en: 'CV_Mateo_Serafini_Product_Engineer_EN.pdf',
+  es: 'CV_Mateo_Serafini_FullStack_ES.pdf',
+  en: 'CV_Mateo_Serafini_FullStack_EN.pdf',
 };
 
 function text(status: number, body: string) {

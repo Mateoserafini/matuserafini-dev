@@ -21,7 +21,7 @@ Sitio portafolio bilingüe (ES por defecto / EN con selector) de Mateo Serafini 
 
 ## Positioning
 
-**Product Engineer** (Córdoba, Argentina) que diseña, construye y lleva a producción aplicaciones web completas de punta a punta — combinando ingeniería de software, criterio de producto y flujos de trabajo con IA — presentado mediante una escena 3D voxel propia y genuina en lugar de un portafolio tech oscuro con foto estática.
+**Full-Stack Developer | Product Engineer** (Córdoba, Argentina) que diseña, construye y lleva a producción aplicaciones web completas de punta a punta — combinando ingeniería de software, criterio de producto y flujos de trabajo con IA — presentado mediante una escena 3D voxel propia y genuina en lugar de un portafolio tech oscuro con foto estática.
 
 ## Operating Context
 
@@ -31,7 +31,7 @@ Sitio portafolio bilingüe (ES por defecto / EN con selector) de Mateo Serafini 
 ## Capabilities and Constraints
 
 - **Idiomas:** ES por defecto + selector EN que traduce toda la interfaz y validaciones.
-- **Secciones requeridas:** Navbar (isotipo + Proyectos, Sobre mí, Contacto + ES/EN), Hero (escena voxel + nombre + Product Engineer + propuesta de valor + CTAs + GitHub/LinkedIn), Proyectos (Modular Hub destacado + Cumpa + Gestora de Alumnos), Sobre mí & Stack agrupado (sin barras de porcentaje), Trayectoria (UTN Córdoba en instancia de examen final en marzo + Instituto Técnico La Falda con ayudantía 2022), Contacto (formulario validado para Resend + links directos) y Footer con firma del mate.
+- **Secciones requeridas:** Navbar (isotipo + Proyectos, Sobre mí, Contacto + ES/EN), Hero (escena voxel + nombre + Full-Stack Developer | Product Engineer + propuesta de valor + CTAs + GitHub/LinkedIn), Proyectos (Modular Hub destacado + Cumpa + Gestora de Alumnos), Sobre mí & Stack agrupado (sin barras de porcentaje), Trayectoria (UTN Córdoba en instancia de examen final en marzo + Instituto Técnico La Falda con ayudantía 2022), Contacto (formulario validado para Resend + links directos) y Footer con firma del mate.
 - **Exclusiones explícitas:** no incluir Kit Korean Translation (retirado el 2026-12-27), hobbies, Olimpiadas INET, CoderZ, edad, listas de soft skills, Office, Canva, Photoshop ni Bootstrap.
 - **Restricciones 3D:** modelos construidos proceduralmente en código con Three.js (`InstancedMesh`) en estilo voxel; sin dependencias pagas ni generadores Image-to-3D. La escena no debe estar encerrada en un recuadro ni separada del contenido.
 - **Pendientes por cerrar:** capturas reales de Modular Hub y Cumpa; rol en una línea para Modular Hub; fuentes self-hosted finales en Astro.
