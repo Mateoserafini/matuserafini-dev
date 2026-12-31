@@ -586,10 +586,23 @@ main{position:relative;z-index:2}
 
 .mobile-stage-spacer{display:none}
 
+/* Mobile: the scene scrolls with the page and is shown in one open window per section.
+   The stage sits over the hero window by default; stage.ts moves it to the others. */
 @media (max-width:959px){
+  :root{--hero-window:clamp(310px,46svh,420px)}
   .world-stage{
-    position:fixed;
-    inset:0;
+    position:absolute;
+    inset:calc(var(--hdr) + 8px) 0 auto;
+    height:var(--hero-window);
+    transition:opacity .18s linear;
+  }
+  .world-stage canvas{
+    -webkit-mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 40px),transparent);
+    mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 40px),transparent);
+  }
+  .world-fallback{
+    right:50%;
+    transform:translate(50%,-50%);
   }
   .chapter{
     grid-template-columns:minmax(0,1fr);
@@ -602,17 +615,30 @@ main{position:relative;z-index:2}
   }
   .mobile-stage-spacer{
     display:block;
-    height:clamp(310px,46svh,420px);
+    position:relative;
+    height:clamp(260px,38svh,360px);
     pointer-events:none;
+  }
+  .chapter-hero .mobile-stage-spacer{height:var(--hero-window)}
+  html:not(.js) .chapter:not(.chapter-hero) .mobile-stage-spacer,
+  .no-scene .chapter:not(.chapter-hero) .mobile-stage-spacer{display:none}
+  .spacer-tip{
+    position:absolute;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+    white-space:nowrap;
   }
   .align-left .panel,.align-right .panel{
     grid-column:1;
     justify-self:start;
     max-width:100%;
   }
-  .panel::before{inset:-20px -16px}
+  /* The scene is never behind text here, and the scrim would tint its window. */
+  .panel::before{display:none}
+  /* The scene window opens each section, so it needs little room above it. */
   .chapter-sec,.chapter-contact{
-    padding-block:64px;
+    padding-block:16px 48px;
   }
   .scene-hud{display:none}
   .facts>div,.sg{grid-template-columns:1fr}

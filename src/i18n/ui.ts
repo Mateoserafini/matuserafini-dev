@@ -42,7 +42,7 @@ export interface Dict {
     message: string;
     send: string;
   };
-  hud: { label: string; desk: string; laptop: string; mate: string; cat: string; hi: string; tip: string };
+  hud: { label: string; desk: string; laptop: string; mate: string; cat: string; hi: string; tip: string; tapTip: string };
   footer: { sig: string };
 }
 
@@ -168,6 +168,7 @@ const es: Dict = {
     cat: 'Gato',
     hi: 'Saludo',
     tip: 'Hacé clic en Mateo, el gato o el mate',
+    tapTip: 'Tocá a Mateo, al gato o al mate',
   },
   footer: { sig: 'Hecho con mate y código por Mateo Serafini' },
 };
@@ -294,6 +295,7 @@ const en: Dict = {
     cat: 'Cat',
     hi: 'Say hi',
     tip: 'Click Mateo, the cat, or the mate',
+    tapTip: 'Tap Mateo, the cat, or the mate',
   },
   footer: { sig: 'Made with mate and code by Mateo Serafini' },
 };

@@ -36,14 +36,14 @@ Instrucciones y contexto permanente del proyecto para Antigravity (y cualquier a
 ## 3. Identidad visual y dirección 3D (Voxel integrado)
 
 - **Modo claro obligatorio:** fondos claros cálidos (hueso / crema), tipografía carbón de alto contraste, acento verde yerba / verde bosque. Descartar estética tech oscura genérica.
-- **Sin recuadro:** la escena 3D **nunca** debe quedar encerrada en una tarjeta, ventana con borde ni columna rígida separada. El canvas WebGL va integrado a pantalla completa con fondo transparente (`position: fixed; inset: 0`), proyectando sombra suave directamente sobre el fondo crema de la página, y la cámara/objetos se coreografían con el scroll alrededor del contenido.
+- **Sin recuadro:** la escena 3D **nunca** debe quedar encerrada en una tarjeta, ventana con borde ni columna rígida separada. El canvas WebGL va integrado a pantalla completa con fondo transparente (`position: fixed; inset: 0`), proyectando sombra suave directamente sobre el fondo crema de la página, y la cámara/objetos se coreografían con el scroll alrededor del contenido. En mobile (<960px) cada sección abre una ventana sin borde (`.mobile-stage-spacer`) y el canvas pasa a `position: absolute`, scrolleando con la página sobre la ventana activa: la escena acompaña todo el recorrido y nunca queda detrás del texto.
 - **Estilo 3D elegido:** **voxel procedural en código** (Three.js / React Three Fiber) usando un `InstancedMesh` por modelo/grupo articulado, cubos de `0.035–0.05` unidades y variación determinista de luminosidad HSL por cubo (`hash`).
 - **Personajes y props obligatorios en escena:**
   1. **Avatar voxel de Mateo:** mullet (flequillo texturizado, laterales rebajados, largo atrás), cejas marcadas, bigote sutil, arito plateado en la oreja izquierda, buzo verde bosque, jean gris oscuro, zapatillas crema.
   2. **Gato voxel:** gris atigrado en cabeza/lomo/cola, pecho/panza/patas blancas, mancha blanca triangular en el hocico, ojos verde-amarillentos, nariz rosada y muesca en la punta de la oreja izquierda.
   3. **Props:** escritorio de madera (abierto/con patas para que se vea el avatar completo), mate imperial negro con virola plateada, Sol de Mayo dorado, yerba y bombilla con vapor; termo Stanley gris con pico cebador, manija y stickers de colores; notebook con código en pantalla.
 - **Descartado (no repetir):** Image-to-3D (TRELLIS, Tripo, Meshy), chibi, fotorrealismo, estilo facetado caricaturesco.
-- **Accesibilidad y rendimiento:** respetar `prefers-reduced-motion: reduce`, ofrecer fallback SVG limpio si WebGL no está disponible, y simplificar la escena en mobile para mantener lectura impecable.
+- **Accesibilidad y rendimiento:** respetar `prefers-reduced-motion: reduce`, ofrecer fallback SVG limpio si WebGL no está disponible, y simplificar la escena en mobile para mantener lectura impecable. En mobile se puede tocar a Mateo, al gato y al mate (un swipe no dispara nada), solo se renderiza con la ventana en pantalla, y sin WebGL o con movimiento reducido no hay aviso de toque.
 
 ## 4. Stack objetivo de producción
 

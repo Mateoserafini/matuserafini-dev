@@ -314,3 +314,186 @@ test.describe('scene follows the section being read', () => {
     });
   }
 });
+
+const SECTIONS = ['hero', 'projects', 'about', 'background', 'contact'] as const;
+const PHONE = { width: 390, height: 844 };
+const TAP_HINT = 'Tocá a Mateo, al gato o al mate';
+
+const spacerOf = (key: string) => `[data-chapter="${key}"] .mobile-stage-spacer`;
+
+const centerOn = (page: Page, selector: string) =>
+  page.locator(selector).first().evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+
+/** Where the canvas sits relative to one section's scene window and to the page text. */
+const sceneWindow = (page: Page, key: string) =>
+  page.evaluate((selector) => {
+    const canvas = document.getElementById('world-canvas')!.getBoundingClientRect();
+    const spacer = document.querySelector(selector)!.getBoundingClientRect();
+    const text = document.querySelectorAll('.panel :is(h1, h2, h3, p, dt, dd, a, label)');
+    return {
+      covers:
+        spacer.height >= 200 &&
+        canvas.top <= spacer.top + 1 &&
+        canvas.bottom >= spacer.bottom - 1 &&
+        canvas.height <= spacer.height + 64 &&
+        canvas.left <= 1 &&
+        canvas.right >= innerWidth - 1,
+      overText: [...text]
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.height > 0 && Math.min(r.bottom, canvas.bottom) - Math.max(r.top, canvas.top) > 10;
+        })
+        .map((el) => el.textContent!.trim().slice(0, 40)),
+      opacity: getComputedStyle(document.getElementById('world-stage')!).opacity,
+    };
+  }, spacerOf(key));
+
+const IN_WINDOW = { covers: true, overText: [], opacity: '1' };
+
+const disableWebGL = (page: Page) =>
+  page.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext;
+    // @ts-expect-error test override
+    HTMLCanvasElement.prototype.getContext = function (type: string, ...args: unknown[]) {
+      if (/webgl/i.test(type)) return null;
+      return orig.call(this, type, ...args);
+    };
+  });
+
+const ready = async (page: Page) => {
+  await page.goto('/');
+  await expect(page.locator('#loader')).toBeHidden({ timeout: 10_000 });
+};
+
+test.describe('mobile scene', () => {
+  test.use({ viewport: PHONE });
+
+  test('every section has its own scene window, away from the text', async ({ page }) => {
+    const errors = collectErrors(page);
+    await ready(page);
+    for (const key of SECTIONS) {
+      await centerOn(page, spacerOf(key));
+      await expect(page.locator('#world-canvas')).toBeVisible();
+      await expect.poll(() => sceneWindow(page, key), { message: key }).toEqual(IN_WINDOW);
+      await expect(page.locator('[data-chapter-btn][aria-pressed="true"]')).toHaveAttribute('data-chapter-btn', key);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('the nav stays on projects until its last card is read', async ({ page }) => {
+    await ready(page);
+    for (const selector of ['#modular-hub .links', '#cumpa h3', '#cumpa .links']) {
+      await centerOn(page, selector);
+      await expect(page.locator('nav a[data-nav="proyectos"]')).toHaveAttribute('aria-current', 'true');
+    }
+  });
+
+  test('renders only while the scene window is on screen', async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { draws: number };
+      w.draws = 0;
+      const orig = WebGL2RenderingContext.prototype.drawElementsInstanced;
+      WebGL2RenderingContext.prototype.drawElementsInstanced = function (...args) {
+        w.draws++;
+        return orig.apply(this, args);
+      };
+    });
+    await ready(page);
+    const draws = () => page.evaluate(() => (window as unknown as { draws: number }).draws);
+    const atTop = await draws();
+    await expect.poll(draws).toBeGreaterThan(atTop);
+
+    await centerOn(page, '#gestora-alumnos h3');
+    await page.waitForTimeout(600);
+    const away = await draws();
+    await page.waitForTimeout(600);
+    expect(await draws()).toBe(away);
+
+    await centerOn(page, spacerOf('about'));
+    await expect.poll(draws).toBeGreaterThan(away);
+  });
+
+  test('keeps the pose per section under reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await ready(page);
+    for (const key of SECTIONS) {
+      await centerOn(page, spacerOf(key));
+      await expect.poll(() => sceneWindow(page, key), { message: key }).toEqual(IN_WINDOW);
+    }
+  });
+
+  test('without WebGL the fallback sits in the hero window and no other window is left empty', async ({ page }) => {
+    await disableWebGL(page);
+    await ready(page);
+    const fallback = (await page.locator('#world-fallback').boundingBox())!;
+    const hero = (await page.locator(spacerOf('hero')).boundingBox())!;
+    expect(fallback.y).toBeGreaterThanOrEqual(hero.y - 1);
+    expect(fallback.y + fallback.height).toBeLessThanOrEqual(hero.y + hero.height + 1);
+    for (const key of SECTIONS.slice(1)) await expect(page.locator(spacerOf(key))).toBeHidden();
+    await expect(page.getByText(TAP_HINT)).toBeHidden();
+  });
+
+  test('no tap hint under reduced motion, also when it changes live', async ({ page }) => {
+    await ready(page);
+    await expect(page.getByText(TAP_HINT)).toBeVisible();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.getByText(TAP_HINT)).toBeHidden();
+    await page.reload();
+    await expect(page.locator('#loader')).toBeHidden({ timeout: 10_000 });
+    await expect(page.getByText(TAP_HINT)).toBeHidden();
+  });
+});
+
+test.describe('mobile touch', () => {
+  test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
+
+  test('a swipe over the scene scrolls without triggering it, a tap on Mateo does', async ({ page }) => {
+    await ready(page);
+    const hint = page.getByText(TAP_HINT);
+    await expect(hint).toBeVisible();
+    const box = (await page.locator('#world-canvas').boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', dy = 0) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: y - dy }] });
+    await touch('touchStart');
+    for (let dy = 20; dy <= 200; dy += 20) await touch('touchMove', dy);
+    await touch('touchEnd');
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    await expect(hint).toBeVisible();
+
+    await page.touchscreen.tap(x, y);
+    await expect(hint).toBeHidden();
+  });
+});
+
+test.describe('scene layout across sizes', () => {
+  for (const viewport of [PHONE, { width: 768, height: 1024 }]) {
+    test(`no horizontal overflow at the end of the page at ${viewport.width}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await ready(page);
+      await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+      await page.waitForTimeout(500);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+    });
+  }
+
+  test('resizing desktop, phone, desktop keeps the canvas in the right layout', async ({ page }) => {
+    const full = () => page.locator('#world-canvas').boundingBox();
+    await ready(page);
+    await expect.poll(full).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
+
+    await page.setViewportSize(PHONE);
+    await centerOn(page, spacerOf('about'));
+    await expect.poll(() => sceneWindow(page, 'about')).toEqual(IN_WINDOW);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(page.locator('#world-canvas')).toBeVisible();
+    await expect.poll(full).toEqual({ x: 0, y: 0, width: 1440, height: 900 });
+    await expect.poll(() => page.locator('#world-stage').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+  });
+});

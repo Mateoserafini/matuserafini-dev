@@ -35,14 +35,29 @@ const CHAPTERS: Chapter[] = [
   { id: 'contact', p: [-0.48, 1.32, 4.55], t: [0.02, 0.22, -0.04], shift: 0.23, W: 3.15, H: 2.6, termoTilt: 0, lidAngle: -0.24 },
 ];
 
-const MOBILE_HERO = { p: [0.45, 1.32, 5.15] as V3, t: [0, 0.14, -0.04] as V3, shift: 0, W: 3.2, H: 2.65 };
+// Below DESKTOP_MIN each section has its own scene window (.mobile-stage-spacer), so these
+// framings have no horizontal shift and are sized for that wide-ish window.
+const MOBILE_FRAMES: Pick<Chapter, 'p' | 't' | 'W' | 'H'>[] = [
+  { p: [0.45, 1.32, 5.15], t: [0, 0.14, -0.04], W: 3.2, H: 2.65 },
+  { p: [1.05, 1.1, 3.45], t: [0.1, 0.15, -0.25], W: 1.9, H: 1.75 },
+  { p: [-0.95, 1.13, 2.85], t: [-0.52, 0.32, -0.1], W: 1.75, H: 1.7 },
+  { p: [1.75, 0.87, 3.05], t: [0.55, 0.16, -0.12], W: 1.75, H: 1.6 },
+  { p: [-0.48, 1.32, 4.55], t: [0, 0.14, -0.04], W: 3.2, H: 2.45 },
+];
+const MOBILE_CHAPTERS: Chapter[] = CHAPTERS.map((c, i) => ({ ...c, ...MOBILE_FRAMES[i], shift: 0 }));
 
 const DESKTOP_MIN = 960;
 const INTERACTIVE = 'a,button,input,textarea,label,.scene-hud';
 const STEAM_COUNT = 8;
 const TORSO_Y = 24 * 0.028;
-// Below this stage opacity (mobile, scrolled past the hero) nothing is worth rendering.
-const FADED_OPACITY = 0.15;
+// Mobile: how far the stage reaches above and below its window (never more than the gap to
+// the text), the camera orbit while a window crosses the screen, and the crossfade time.
+const BLEED = 8;
+const ORBIT = 0.25;
+const FADE_MS = 180;
+// A touch that moves further than this is a scroll or a drag, not a tap.
+const TAP_SLOP = 10;
+const UP = new THREE.Vector3(0, 1, 0);
 
 // Section boundary position, as a fraction of the viewport height, where the camera
 // leaves the current chapter and where it settles on the next one.
@@ -62,7 +77,8 @@ export interface SceneOptions {
 export function initScene({ stage, canvas, fallback }: SceneOptions): void {
   const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarseQuery = window.matchMedia('(pointer: coarse)');
-  const isLite = () => window.innerWidth < DESKTOP_MIN || coarseQuery.matches;
+  const isWide = () => window.innerWidth >= DESKTOP_MIN;
+  const isLite = () => !isWide() || coarseQuery.matches;
 
   const lite = isLite();
   const renderer = new THREE.WebGLRenderer({
@@ -122,6 +138,9 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
   }
 
   const sections = CHAPTERS.map((c) => document.querySelector<HTMLElement>(`[data-chapter="${c.id}"]`));
+  const spacers = sections.map((s) => s?.querySelector<HTMLElement>('.mobile-stage-spacer') ?? null);
+  const main = document.querySelector('main');
+  const hintEl = document.getElementById('spacer-tip');
   const navLinks = document.querySelectorAll<HTMLElement>('[data-nav]');
   const hudBtns = document.querySelectorAll<HTMLButtonElement>('[data-chapter-btn]');
   const hudEl = document.getElementById('scene-hud');
@@ -145,17 +164,29 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
   let catBounce = 0;
   let steamBoost = 0;
   let tipHidden = false;
-  let stageFaded = false;
   let contextLost = false;
   let reduced = reducedQuery.matches;
 
   let raf = 0;
   let lastNow: number | null = null;
   let resizePending = true;
+  // One frame is owed after the stage moves or resizes, even if it is off screen.
+  let needsFrame = true;
+
+  // Mobile layout: document positions cached until the layout changes.
+  let wide = isWide();
+  let windows: { top: number; height: number }[] = [];
+  let sectionTops: number[] = [];
+  let shown = -1;
+  let offscreen = false;
+  let fadeTimer = 0;
+  let orbit = 0;
+  let orbitGoal = 0;
 
   // Pointer work is coalesced and handled once per frame.
   let pendingMove: { x: number; y: number; target: EventTarget | null } | null = null;
   let pendingDown: { x: number; y: number; target: EventTarget | null } | null = null;
+  let touchStart: { x: number; y: number; target: EventTarget | null } | null = null;
 
   const v1 = new THREE.Vector3();
   const v2 = new THREE.Vector3();
@@ -176,30 +207,83 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     cur.lidAngle = goal.lidAngle;
   }
 
+  const onScreen = (i: number) => {
+    const win = windows[i];
+    return win.top + win.height > window.scrollY && win.top < window.scrollY + window.innerHeight;
+  };
+
+  function nearestWindow() {
+    const centre = window.scrollY + window.innerHeight / 2;
+    const distance = windows.map((win) => Math.abs(win.top + win.height / 2 - centre));
+    return distance.indexOf(Math.min(...distance));
+  }
+
+  function placeStage() {
+    stage.style.top = `${windows[shown].top - BLEED}px`;
+    stage.style.height = `${windows[shown].height + 2 * BLEED}px`;
+  }
+
+  /** Points the camera at the chapter whose window holds the stage. */
+  function aimWindow() {
+    const c = MOBILE_CHAPTERS[shown];
+    goal.p.set(...c.p);
+    goal.t.set(...c.t);
+    goal.shift = 0;
+    goal.W = c.W;
+    goal.H = c.H;
+    goal.termoTilt = c.termoTilt;
+    goal.lidAngle = c.lidAngle;
+    scrollProgress = shown;
+    // -1 as the window enters from below, +1 as it leaves above.
+    const win = windows[shown];
+    const across = (window.scrollY + window.innerHeight / 2 - win.top - win.height / 2) / ((window.innerHeight + win.height) / 2);
+    orbitGoal = reduced ? 0 : Math.max(-1, Math.min(1, across)) * ORBIT;
+  }
+
+  function moveStage(index: number) {
+    shown = index;
+    placeStage();
+    aimWindow();
+    snapPose();
+    orbit = orbitGoal;
+    stage.style.opacity = '1';
+    resizePending = true;
+    needsFrame = true;
+  }
+
+  function sampleWindows() {
+    const nearest = nearestWindow();
+    if (nearest !== shown && !fadeTimer) {
+      // Both windows on screen: fade out before moving so the jump is not seen.
+      if (!reduced && onScreen(shown) && onScreen(nearest)) {
+        stage.style.opacity = '0';
+        fadeTimer = window.setTimeout(() => {
+          fadeTimer = 0;
+          moveStage(nearestWindow());
+          sampleScroll();
+          schedule();
+        }, FADE_MS);
+      } else {
+        moveStage(nearest);
+      }
+    }
+    aimWindow();
+    offscreen = !onScreen(shown);
+
+    // Navigation follows the section being read, not the closest window.
+    const centre = window.scrollY + window.innerHeight / 2;
+    const reading = Math.max(0, sectionTops.filter((top) => top <= centre).length - 1);
+    if (reading !== activeIndex) {
+      activeIndex = reading;
+      syncUI();
+    }
+  }
+
   function sampleScroll() {
+    if (!wide) return sampleWindows();
     const vh = window.innerHeight || 900;
 
-    if (window.innerWidth < DESKTOP_MIN) {
-      const fade = Math.max(0.1, 1 - Math.max(0, window.scrollY - 40) / (vh * 0.55));
-      stage.style.opacity = fade.toFixed(3);
-      stageFaded = fade < FADED_OPACITY;
-      goal.p.set(...MOBILE_HERO.p);
-      goal.t.set(...MOBILE_HERO.t);
-      goal.shift = 0;
-      goal.W = MOBILE_HERO.W;
-      goal.H = MOBILE_HERO.H;
-      goal.termoTilt = 0;
-      goal.lidAngle = -0.24;
-      scrollProgress = 0;
-      if (activeIndex !== 0) {
-        activeIndex = 0;
-        syncUI();
-      }
-      return;
-    }
-
     stage.style.opacity = '1';
-    stageFaded = false;
 
     // Hold each chapter's pose while its section is read, however long it is, and travel
     // to the next one only while the boundary between both sections crosses the viewport.
@@ -246,33 +330,61 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     hudEl?.classList.toggle('hud-left', chId === 'projects' || chId === 'background');
   }
 
+  /** Re-reads the layout: viewport size, breakpoint and the position of every scene window. */
+  function measure() {
+    wide = isWide();
+    if (wide) {
+      window.clearTimeout(fadeTimer);
+      fadeTimer = 0;
+      shown = -1;
+      offscreen = false;
+      stage.style.top = stage.style.height = '';
+    } else {
+      const docTop = (el: Element | null) => (el?.getBoundingClientRect().top ?? 0) + window.scrollY;
+      windows = spacers.map((el) => ({ top: docTop(el), height: el?.offsetHeight ?? 0 }));
+      sectionTops = sections.map(docTop);
+      if (shown < 0) moveStage(nearestWindow());
+      else placeStage();
+    }
+    resizePending = true;
+    sampleScroll();
+    redraw();
+  }
+
   function frameCamera() {
-    const sh = w >= DESKTOP_MIN ? cur.shift : 0;
+    const sh = wide ? cur.shift : 0;
     const d0 = v1.copy(cur.p).sub(cur.t).length();
     const Weff = cur.W * (sh ? 0.5 / Math.max(0.2, 0.5 - Math.abs(sh)) : 1);
     const k = Math.max(1, Weff / (0.536 * cam.aspect * d0), cur.H / (0.536 * d0));
-    cam.position.copy(cur.t).addScaledVector(v2.copy(cur.p).sub(cur.t), k);
+    v2.copy(cur.p).sub(cur.t);
+    if (!wide) v2.applyAxisAngle(UP, orbit);
+    cam.position.copy(cur.t).addScaledVector(v2, k);
     cam.lookAt(cur.t);
     if (sh) cam.setViewOffset(w, h, -sh * w, 0, w, h);
-    else if (w < DESKTOP_MIN) cam.setViewOffset(w, h, 0, h * 0.24, w, h);
     else cam.clearViewOffset();
   }
 
   function applySize() {
     resizePending = false;
-    w = Math.max(1, window.innerWidth);
-    h = Math.max(1, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLite() ? 1.5 : 2));
+    // On mobile the stage is sized to its window, so a sliding address bar leaves it alone.
+    const nextW = Math.max(1, wide ? window.innerWidth : stage.clientWidth);
+    const nextH = Math.max(1, wide ? window.innerHeight : stage.clientHeight);
+    // Full-viewport touch screens get fewer pixels; the small mobile window can afford sharp ones.
+    const ratio = Math.min(window.devicePixelRatio || 1, wide && isLite() ? 1.5 : 2);
+    if (nextW === w && nextH === h && ratio === renderer.getPixelRatio()) return;
+    w = nextW;
+    h = nextH;
+    renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
-    sampleScroll();
   }
 
   function hitTest(clientX: number, clientY: number): string | null {
-    if (window.innerWidth < DESKTOP_MIN) return null;
-    pointer.x = (clientX / window.innerWidth) * 2 - 1;
-    pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    if (Math.abs(pointer.x) > 1 || Math.abs(pointer.y) > 1) return null;
     raycaster.setFromCamera(pointer, cam);
     const hits = raycaster.intersectObjects(pickTargets, false);
     return hits.length ? (hits[0].object.userData.hitTag as string) : null;
@@ -284,10 +396,16 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     else if (tag === 'mate') steamBoost = 2.6;
   }
 
+  // The mobile hint only shows while a tap can do something.
+  function syncHint() {
+    if (hintEl) hintEl.hidden = tipHidden || reduced || contextLost;
+  }
+
   function hideTip() {
-    if (tipHidden || !tipEl) return;
+    if (tipHidden) return;
     tipHidden = true;
-    tipEl.style.opacity = '0';
+    if (tipEl) tipEl.style.opacity = '0';
+    syncHint();
   }
 
   function processPointer() {
@@ -300,7 +418,8 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
       const onUi = (down.target as Element | null)?.closest?.(INTERACTIVE);
       if (!onUi) {
         const tag = hitTest(down.x, down.y);
-        if (tag) {
+        // The laptop has no reaction, so on mobile tapping it keeps the hint.
+        if (tag && (wide || tag !== 'notebook')) {
           trigger(tag);
           hideTip();
         }
@@ -338,6 +457,7 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     cur.H = lerp(cur.H, goal.H, damp);
     cur.termoTilt = lerp(cur.termoTilt, goal.termoTilt, damp);
     cur.lidAngle = lerp(cur.lidAngle, goal.lidAngle, damp);
+    orbit = lerp(orbit, orbitGoal, damp);
 
     frameCamera();
 
@@ -408,7 +528,7 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     });
   }
 
-  const canRender = () => !document.hidden && !contextLost && !stageFaded;
+  const canRender = () => !document.hidden && !contextLost && (!offscreen || needsFrame);
 
   function tick(now: number) {
     raf = 0;
@@ -417,6 +537,7 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
       return;
     }
     if (resizePending) applySize();
+    needsFrame = false;
 
     const dt = lastNow === null ? 1 / 60 : Math.min(0.05, (now - lastNow) / 1000);
     lastNow = now;
@@ -425,7 +546,7 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
       // Static pose and instant camera: one frame per event, no loop.
       pendingMove = null;
       pendingDown = null;
-      ptx = pty = yaw = pitch = 0;
+      ptx = pty = yaw = pitch = orbit = 0;
       wavePulse = catBounce = steamBoost = 0;
       snapPose();
       frameCamera();
@@ -438,12 +559,17 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     processPointer();
     animate(now, dt);
     renderer.render(scene, cam);
-    // Idle breathing, tail and steam keep running while the stage is visible.
+    // Idle breathing, tail and steam keep running while the stage is on screen.
     raf = requestAnimationFrame(tick);
   }
 
   function schedule() {
     if (!raf && canRender()) raf = requestAnimationFrame(tick);
+  }
+
+  function redraw() {
+    needsFrame = true;
+    schedule();
   }
 
   window.addEventListener(
@@ -457,11 +583,30 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     },
     { passive: true },
   );
+  // A mouse acts on press. Touch and pen wait for the release of a still pointer, so a
+  // scroll that starts on the scene (which also fires pointercancel) never triggers it.
   window.addEventListener(
     'pointerdown',
     (e) => {
       if (reduced) return;
-      pendingDown = { x: e.clientX, y: e.clientY, target: e.target };
+      const press = { x: e.clientX, y: e.clientY, target: e.target };
+      if (e.pointerType !== 'mouse') {
+        touchStart = press;
+        return;
+      }
+      pendingDown = press;
+      schedule();
+    },
+    { passive: true },
+  );
+  window.addEventListener('pointercancel', () => (touchStart = null), { passive: true });
+  window.addEventListener(
+    'pointerup',
+    (e) => {
+      const start = touchStart;
+      touchStart = null;
+      if (!start || reduced || offscreen || Math.hypot(e.clientX - start.x, e.clientY - start.y) > TAP_SLOP) return;
+      pendingDown = start;
       schedule();
     },
     { passive: true },
@@ -474,23 +619,20 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     },
     { passive: true },
   );
-  window.addEventListener(
-    'resize',
-    () => {
-      resizePending = true;
-      schedule();
-    },
-    { passive: true },
-  );
+  window.addEventListener('resize', measure, { passive: true });
+  // Fonts, lazy images and form messages move the scene windows without a window resize.
+  if (main) new ResizeObserver(measure).observe(main);
   document.addEventListener('visibilitychange', schedule);
   coarseQuery.addEventListener('change', () => {
     resizePending = true;
-    schedule();
+    redraw();
   });
   reducedQuery.addEventListener('change', (e) => {
     reduced = e.matches;
     if (reduced) document.body.classList.remove('scene-hover');
-    schedule();
+    syncHint();
+    sampleScroll();
+    redraw();
   });
 
   // Keyboard-accessible equivalent of clicking a model.
@@ -510,14 +652,16 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     raf = 0;
     canvas.hidden = true;
     if (fallback) fallback.hidden = false;
+    syncHint();
   });
   // three.js re-uploads GPU resources on its own restore handler; we resume rendering.
   canvas.addEventListener('webglcontextrestored', () => {
     contextLost = false;
     canvas.hidden = false;
     if (fallback) fallback.hidden = true;
+    syncHint();
     resizePending = true;
-    schedule();
+    redraw();
   });
 
   if (hudEl && footEl && 'IntersectionObserver' in window) {
@@ -529,7 +673,7 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
 
   canvas.hidden = false;
   if (fallback) fallback.hidden = true;
-  applySize();
+  syncHint();
+  measure();
   syncUI();
-  schedule();
 }

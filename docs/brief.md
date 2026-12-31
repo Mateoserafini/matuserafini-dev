@@ -156,7 +156,7 @@ con mate, termo, notebook, el gato y, más adelante, el avatar de Mateo. La esce
   - **Trayectoria:** cámara sobre el gato y Mateo a la izquierda, contenido a la derecha.
   - **Contacto:** plano amplio cálido con Mateo saludando a la derecha y formulario a la izquierda.
   - Interacciones directas al clic sobre Mateo (saludo), gato (saltito + cola) y mate/termo (vapor + inclinación).
-  - En mobile, escena abierta sin recuadro en el hero que se atenúa suavemente al scrollear; en `prefers-reduced-motion`, pose estática limpia sin vuelo continuo.
+  - En mobile, cada sección tiene su ventana de escena sin recuadro, con su propio encuadre, y se puede tocar a Mateo, al gato y al mate; en `prefers-reduced-motion`, pose estática limpia sin vuelo continuo.
 - Impeccable instalado en `.pi/skills/impeccable` (telemetría apagada) y registrado también para Antigravity mediante `.agents/skills.json`, `AGENTS.md` y `PRODUCT.md`.
 - three.js vendorizado como build clásico r159 (`design/home/vendor/`): el canvas aísla los artboards y bloquea
   los imports de módulos ES.

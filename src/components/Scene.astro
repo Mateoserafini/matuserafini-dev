@@ -55,6 +55,8 @@ const t = dict[lang];
   };
 
   const showFallback = () => {
+    // Without a scene the mobile windows other than the hero one would stay empty.
+    document.documentElement.classList.add('no-scene');
     if (canvas) canvas.hidden = true;
     if (fallback) fallback.hidden = false;
     done();
