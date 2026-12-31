@@ -287,3 +287,30 @@ test.describe('profile facts match the CV', () => {
     });
   }
 });
+
+test.describe('scene follows the section being read', () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 700 }]) {
+    test(`camera stays on projects through every card at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/');
+      await expect(page.locator('#world-canvas')).toBeVisible({ timeout: 10_000 });
+      const pressed = page.locator('[data-chapter-btn][aria-pressed="true"]');
+      const center = (selector: string) =>
+        page.locator(selector).evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+
+      for (const id of ['modular-hub', 'cumpa', 'gestora-alumnos']) {
+        await center(`#${id} h3`);
+        await expect(pressed).toHaveAttribute('data-chapter-btn', 'projects');
+        await center(`#${id} .links`);
+        await expect(pressed).toHaveAttribute('data-chapter-btn', 'projects');
+      }
+      await center('#sobre .stack');
+      await expect(pressed).toHaveAttribute('data-chapter-btn', 'about');
+      await center('#trayectoria .tl');
+      await expect(pressed).toHaveAttribute('data-chapter-btn', 'background');
+      await center('#contacto form');
+      await expect(pressed).toHaveAttribute('data-chapter-btn', 'contact');
+    });
+  }
+});

@@ -44,6 +44,11 @@ const TORSO_Y = 24 * 0.028;
 // Below this stage opacity (mobile, scrolled past the hero) nothing is worth rendering.
 const FADED_OPACITY = 0.15;
 
+// Section boundary position, as a fraction of the viewport height, where the camera
+// leaves the current chapter and where it settles on the next one.
+const TRAVEL_START = 0.7;
+const TRAVEL_END = 0.25;
+
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
 
@@ -196,21 +201,16 @@ export function initScene({ stage, canvas, fallback }: SceneOptions): void {
     stage.style.opacity = '1';
     stageFaded = false;
 
-    const centers = sections.map((el) => (el ? window.scrollY + el.getBoundingClientRect().top + el.offsetHeight * 0.42 : 0));
-    const probe = window.scrollY + vh * 0.48;
-
+    // Hold each chapter's pose while its section is read, however long it is, and travel
+    // to the next one only while the boundary between both sections crosses the viewport.
     let idx = 0;
     let frac = 0;
-    if (probe >= centers[centers.length - 1]) {
-      idx = centers.length - 1;
-    } else if (probe > centers[0]) {
-      for (let i = 0; i < centers.length - 1; i++) {
-        if (probe >= centers[i] && probe <= centers[i + 1]) {
-          idx = i;
-          frac = (probe - centers[i]) / Math.max(1, centers[i + 1] - centers[i]);
-          break;
-        }
-      }
+    for (let i = 1; i < sections.length; i++) {
+      const top = sections[i]?.getBoundingClientRect().top ?? Infinity;
+      const travel = (vh * TRAVEL_START - top) / (vh * (TRAVEL_START - TRAVEL_END));
+      if (travel <= 0) break;
+      idx = i - 1;
+      frac = travel;
     }
 
     const nextIdx = Math.min(CHAPTERS.length - 1, idx + 1);
