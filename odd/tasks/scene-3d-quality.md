@@ -33,7 +33,7 @@ No se publica en `main` hasta que Mateo vea el resultado en un preview. Referenc
 
 ## Tasks
 
-- T1 · S1 S5 · worker · motor de voxels: malla con solo caras visibles + AO horneado, y el gato en su propio archivo
+- T1 · S1 S5 · worker · motor de voxels: malla con solo caras visibles + AO horneado, y el gato en su propio archivo · 0036bea ✅
 - T2 · S1 S2 · worker · modelo de Mateo
 - T3 · S1 S3 · worker · modelo del gato
 - T4 · S4 · worker · animaciones
