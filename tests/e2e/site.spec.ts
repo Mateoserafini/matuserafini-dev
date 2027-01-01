@@ -353,8 +353,8 @@ const countDraws = (page: Page) =>
   page.addInitScript(() => {
     const w = window as unknown as { draws: number };
     w.draws = 0;
-    const orig = WebGL2RenderingContext.prototype.drawElementsInstanced;
-    WebGL2RenderingContext.prototype.drawElementsInstanced = function (...args) {
+    const orig = WebGL2RenderingContext.prototype.drawElements;
+    WebGL2RenderingContext.prototype.drawElements = function (...args) {
       w.draws++;
       return orig.apply(this, args);
     };
@@ -440,6 +440,7 @@ test.describe('mobile scene', () => {
     await ready(page);
     await expectEveryWindowPainted(page);
     const painted = await draws(page);
+    expect(painted).toBeGreaterThan(0);
     await centerOn(page, spacerOf('about'));
     await page.waitForTimeout(600);
     expect(await draws(page)).toBe(painted);
@@ -515,6 +516,7 @@ test.describe('mobile scene', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await ready(page);
     const painted = await draws(page);
+    expect(painted).toBeGreaterThan(0);
     await page.locator('#inicio .panel').evaluate((el) => el.append(Object.assign(document.createElement('div'), { style: 'height:600px' })));
     await page.waitForTimeout(600);
     expect(await draws(page)).toBe(painted);

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { FLOOR_Y } from './voxels';
-import { buildDesk, buildChair, buildMate, buildTermo, buildNotebook, buildCat } from './models';
+import { buildDesk, buildChair, buildMate, buildTermo, buildNotebook } from './models';
+import { buildCat } from './cat';
 import { buildMateo } from './mateo';
 
 type V3 = [number, number, number];

@@ -131,7 +131,7 @@ export function buildMateo() {
 
   function paintFront(i: number, j: number, col: number, offsetZ = 0) {
     for (let k = 9; k >= 0; k--) {
-      if (head.m.has(i + ',' + j + ',' + k)) {
+      if (head.has(i, j, k)) {
         head.set(i, j, k + offsetZ, col);
         return k;
       }
